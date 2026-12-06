@@ -48,6 +48,11 @@ static void cleanLogOnce(NSString *key, NSString *fmt, ...) {
 static void hideMallEntries(void);
 static void dumpBottomArea(NSString *tag);
 static void reflowBars(void);
+static void installVipHooks(void);
+static void patchVipObjectGetters(void);
+static void dumpVipClasses(void);
+static int genericPatchNamed(BOOL log);
+static void installLayoutSwizzles(void);
 
 static BOOL cfgBool(NSString *k, BOOL d) { id v = gCfg[k]; return v ? [v boolValue] : d; }
 static NSArray *cfgArray(NSString *k, NSArray *d) { id v = gCfg[k]; return [v isKindOfClass:[NSArray class]] ? v : d; }
@@ -65,6 +70,7 @@ static void loadCfg(void) {
         @"BlockPopupPatterns"   : @[@"SplashAd", @"Interstitial", @"RewardAd", @"BDInstallPopup",
                                     @"InstallPop", @"UpdatePop", @"GuidePop", @"UpgradePop", @"AdPop"],
         @"DumpRuntime"          : @NO,
+        @"DumpVip"              : @YES,
         @"UnlockVIP"            : @YES,
     } mutableCopy];
     NSString *p = [gDocs stringByAppendingPathComponent:@"Clean.plist"];
@@ -298,66 +304,158 @@ static void hideMallEntries(void) {
 // 不依赖父视图尺寸猜测，直接以 tabBar 宽度做 n 等分。
 static BOOL gInReflow = NO;
 
-static void collectButtons(UIView *v, NSMutableDictionary *groups, int depth) {
-    if (!v || depth > 8) return;
+// 收集某个容器下所有“条目按钮”（任意类名含 Button，且有一定尺寸）
+static void collectEntryButtons(UIView *v, NSMutableArray *out, int depth) {
+    if (!v || depth > 4) return;
     const char *cn = class_getName([v class]);
-    if (strstr(cn, "Button")) {
-        NSString *k = [NSString stringWithUTF8String:cn];
-        NSMutableArray *arr = groups[k];
-        if (!arr) { arr = [NSMutableArray array]; groups[k] = arr; }
-        [arr addObject:v];
+    BOOL nameHit = (strstr(cn, "Button") || strstr(cn, "Item") || strstr(cn, "Tab"));
+    if (depth > 0 && nameHit && v.frame.size.height > 10 && v.frame.size.width > 4) [out addObject:v];
+    for (UIView *c in v.subviews) collectEntryButtons(c, out, depth + 1);
+}
+
+static BOOL viewIsMallEntry(UIView *v) {
+    if (viewHasMallText(v)) return YES;
+    for (NSString *p in cfgArray(@"MallTabClassPatterns", @[])) {
+        if (![p isKindOfClass:[NSString class]] || !p.length) continue;
+        NSString *cn = NSStringFromClass([v class]);
+        if ([cn rangeOfString:p options:NSCaseInsensitiveSearch].location != NSNotFound) return YES;
     }
-    for (UIView *c in v.subviews) collectButtons(c, groups, depth + 1);
+    return NO;
+}
+
+// 对一个容器内的按钮做 n 等分（n = 可见按钮数），商城按钮彻底收走
+static BOOL reflowContainer(UIView *container) {
+    if (!container) return NO;
+    NSMutableArray *btns = [NSMutableArray array];
+    collectEntryButtons(container, btns, 0);
+    if (btns.count < 2 || btns.count > 10) return NO;
+    CGFloat W = container.bounds.size.width;
+    if (W < 120) return NO;
+
+    NSMutableArray *vis = [NSMutableArray array];
+    for (UIView *b in btns) {
+        if (viewIsMallEntry(b)) {
+            if (!b.hidden || b.alpha > 0.01 || b.frame.size.width > 1) {
+                CGRect f = b.frame; f.size.width = 0; f.origin.x = -1000; b.frame = f;
+                b.hidden = YES; b.alpha = 0; b.userInteractionEnabled = NO;
+                cleanLogOnce([NSString stringWithFormat:@"hidemall-%p", b],
+                             @"MALLEBTN cleared cls=%@", NSStringFromClass([b class]));
+            }
+            continue;
+        }
+        if (b.hidden || b.alpha < 0.05 || b.frame.size.height < 10) continue;
+        [vis addObject:b];
+    }
+    if (vis.count < 2) return NO;
+    [vis sortUsingComparator:^NSComparisonResult(UIView *a, UIView *b) {
+        CGFloat ax = a.frame.origin.x, bx = b.frame.origin.x;
+        if (ax < bx) return NSOrderedAscending;
+        if (ax > bx) return NSOrderedDescending;
+        return NSOrderedSame;
+    }];
+    CGFloat nw = W / vis.count;
+    BOOL changed = NO;
+    for (NSUInteger i = 0; i < vis.count; i++) {
+        UIView *b = vis[i];
+        CGFloat wantX = i * nw;
+        if (fabs(b.frame.origin.x - wantX) > 0.5 || fabs(b.frame.size.width - nw) > 0.5) {
+            CGRect f = b.frame;
+            f.origin.x = wantX; f.size.width = nw;
+            b.frame = f;
+            changed = YES;
+        }
+    }
+    if (changed) {
+        static int n = 0;
+        if (n < 40) {
+            n++;
+            cleanLog(@"REFLOW %@ n=%lu W=%.0f -> %.1f each (#%d)",
+                     NSStringFromClass([container class]), (unsigned long)vis.count, W, nw, n);
+        }
+    }
+    return YES;
+}
+
+static BOOL containerLooksLikeTabBar(UIView *v) {
+    if (!v) return NO;
+    if (v.frame.size.height < 30 || v.frame.size.height > 140) return NO;
+    if (v.frame.size.width < 250) return NO;
+    NSString *cn = NSStringFromClass([v class]);
+    if ([cn containsString:@"TabBar"] || [cn containsString:@"Tabbar"]) return YES;
+    return NO;
+}
+
+// 全窗口扫描：任何“看起来是 tab 条”的容器都重排
+static void reflowAllIn(UIView *v, int depth) {
+    if (!v || depth > 30) return;
+    if (containerLooksLikeTabBar(v)) reflowContainer(v);
+    for (UIView *c in v.subviews) reflowAllIn(c, depth + 1);
+}
+
+static void reflowAll(void) {
+    UIApplication *app = [UIApplication sharedApplication];
+    NSMutableArray *wins = [NSMutableArray array];
+    for (UIWindow *w in app.windows) [wins addObject:w];
+    if (app.keyWindow && ![wins containsObject:app.keyWindow]) [wins addObject:app.keyWindow];
+    for (UIWindow *w in wins) reflowAllIn(w, 0);
 }
 
 static void reflowBars(void) {
-    if (gInReflow || gInLayout) return;
+    if (gInLayout) return;
+    if (gInReflow) return;
     gInReflow = YES;
-    UIApplication *app = [UIApplication sharedApplication];
-    UIWindow *w = app.keyWindow;
-    if (!w && app.windows.count) w = app.windows.firstObject;
-    UITabBarController *t = findTabController(w.rootViewController);
-    if (!t) { cleanLogOnce(@"reflownil", @"REFLOW no tab controller"); gInReflow = NO; return; }
-    UITabBar *bar = t.tabBar;
-    if (!bar) { gInReflow = NO; return; }
-    CGFloat W = bar.bounds.size.width;
-    if (W < 100) W = w.bounds.size.width;
-    cleanLogOnce(@"reflowenter", @"REFLOW enter bar=%@ W=%.0f", NSStringFromClass([bar class]), W);
-    NSMutableDictionary *groups = [NSMutableDictionary dictionary];
-    collectButtons(bar, groups, 0);
-    for (NSString *k in groups) {
-        NSMutableArray *vis = [NSMutableArray array];
-        for (UIView *b in groups[k]) if (!b.hidden && b.alpha > 0.05 && b.frame.size.height > 10) [vis addObject:b];
-        if (vis.count < 2 || vis.count > 6) continue;
-        [vis sortUsingComparator:^NSComparisonResult(UIView *a, UIView *b) {
-            return a.frame.origin.x <= b.frame.origin.x ? NSOrderedAscending : NSOrderedDescending;
-        }];
-        CGFloat nw = W / vis.count;
-        BOOL changed = NO;
-        for (NSUInteger i = 0; i < vis.count; i++) {
-            UIView *b = vis[i];
-            CGFloat wantX = i * nw;
-            if (fabs(b.frame.origin.x - wantX) > 0.5 || fabs(b.frame.size.width - nw) > 0.5) {
-                CGRect f = b.frame; f.origin.x = wantX; f.size.width = nw; b.frame = f;
-                changed = YES;
-            }
-        }
-        if (changed) {
-            static int n = 0;
-            if (n < 30) { n++; cleanLog(@"REFLOW %@ n=%lu W=%.0f -> %.1f each (#%d)", k, (unsigned long)vis.count, W, nw, n); }
-        }
-    }
+    reflowAll();
     gInReflow = NO;
 }
 
-static IMP gOrigSSTabLayout = NULL;
-static void mySSTabLayout(id self, SEL _cmd) {
-    cleanLogOnce(@"layouthook", @"LAYOUTHOOK fired cls=%@", NSStringFromClass([self class]));
-    ((void(*)(id, SEL))gOrigSSTabLayout)(self, _cmd);
-    applyMallHidden();
-    reflowBars();
+// —— 对“拥有这些按钮的那个视图类”动态挂 layoutSubviews，布局一结束就立刻重排 ——
+static NSMutableDictionary *gLayoutOrig = nil;
+
+static void myLayoutSwizzle(id self, SEL _cmd) {
+    NSString *cn = NSStringFromClass([self class]);
+    NSValue *v = gLayoutOrig[cn];
+    if (v) ((void(*)(id, SEL))[v pointerValue])(self, _cmd);
+    if (gInReflow || gInLayout) return;
+    gInReflow = YES;
+    reflowContainer((UIView *)self);
+    gInReflow = NO;
 }
 
+static void swizzleLayoutOf(Class c) {
+    if (!c) return;
+    NSString *cn = NSStringFromClass(c);
+    if ([cn hasPrefix:@"UI"] || [cn hasPrefix:@"NS"] || [cn hasPrefix:@"_UI"]) return;
+    if (!gLayoutOrig) gLayoutOrig = [NSMutableDictionary dictionary];
+    if (gLayoutOrig[cn]) return;
+    unsigned int mc = 0;
+    Method *ms = class_copyMethodList(c, &mc);
+    Method hit = NULL;
+    SEL ls = @selector(layoutSubviews);
+    for (unsigned int i = 0; i < mc; i++)
+        if (method_getName(ms[i]) == ls) { hit = ms[i]; break; }
+    if (ms) free(ms);
+    if (!hit) return;                       // 没自己实现布局就不碰，免得改到 UIView
+    IMP o = method_getImplementation(hit);
+    gLayoutOrig[cn] = [NSValue valueWithPointer:o];
+    method_setImplementation(hit, (IMP)myLayoutSwizzle);
+    cleanLog(@"[layoutswz] %@ layoutSubviews", cn);
+}
+
+// 给每个 tab 条容器及其父类挂布局钩子
+static void installLayoutSwizzles(void) {
+    for (UIWindow *w in [UIApplication sharedApplication].windows) {
+        NSMutableArray *stack = [NSMutableArray arrayWithObject:w];
+        int guard = 0;
+        while (stack.count && guard++ < 4000) {
+            UIView *v = stack.lastObject; [stack removeLastObject];
+            if (containerLooksLikeTabBar(v)) {
+                swizzleLayoutOf([v class]);
+                if (v.superview) swizzleLayoutOf([v.superview class]);
+            }
+            for (UIView *c in v.subviews) [stack addObject:c];
+        }
+    }
+}
 
 static IMP gOrigBarItems = NULL, gOrigBarItemsAnim = NULL;
 static void myBarSetItems(id self, SEL _cmd, NSArray *items) {
@@ -391,13 +489,7 @@ static void mySetVCsLog(id self, SEL _cmd, NSArray *vcs) {
 static void installTabHooks(void) {
     // 真类是 UITabBar（日志里按钮 cls=UITabBarButton），SSTabBar 只是子类或无实体
     const char *barCls[] = {"SSTabBar", "UITabBar"};
-    for (int i = 0; i < 2 && !gOrigSSTabLayout; i++) {
-        Class sst = objc_getClass(barCls[i]);
-        if (!sst) continue;
-        Method m = class_getInstanceMethod(sst, @selector(layoutSubviews));
-        if (m) { gOrigSSTabLayout = method_setImplementation(m, (IMP)mySSTabLayout);
-                 cleanLog(@"[hook] %s layoutSubviews", barCls[i]); }
-    }
+    for (int i = 0; i < 2; i++) swizzleLayoutOf(objc_getClass(barCls[i]));
     // 服务端下发后 UIKit 会 setItems: 重建按钮，钩住它立刻压掉商城
     for (int i = 0; i < 2; i++) {
         Class sst = objc_getClass(barCls[i]);
@@ -747,10 +839,127 @@ static void installVipHooks(void) {
         if (m) { gOrigJSON = method_setImplementation(m, (IMP)myJSON);
                  cleanLog(@"[hook] NSJSONSerialization JSONObjectWithData:options:error:"); }
     }
+    patchVipObjectGetters();
+    if (cfgBool(@"DumpVip", YES)) {
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(6 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            @autoreleasepool { dumpVipClasses(); }
+        });
+    }
     int n = genericPatchNamed(YES);
     cleanLog(@"VIP install done, generic=%d", n);
 }
 
+
+#pragma mark - 4b. VIP 强化：整数/对象 getter + 运行时类型清单
+
+// 万能哑对象：任何 selector 都接得住，按名字猜返回值
+@interface CleanDummy : NSObject
++ (instancetype)shared;
+@end
+@implementation CleanDummy
++ (instancetype)shared {
+    static CleanDummy *d; static dispatch_once_t once;
+    dispatch_once(&once, ^{ d = [CleanDummy new]; });
+    return d;
+}
+- (BOOL)respondsToSelector:(SEL)s { return YES; }
+- (NSMethodSignature *)methodSignatureForSelector:(SEL)s {
+    const char *n = sel_getName(s);
+    if (!strncmp(n, "is", 2) || !strncmp(n, "has", 3) || !strncmp(n, "should", 6) || !strncmp(n, "can", 3))
+        return [NSMethodSignature signatureWithObjCTypes:"B@:"];
+    if (strstr(n, "Count") || strstr(n, "Time") || strstr(n, "Type") || strstr(n, "Status") || strstr(n, "Level"))
+        return [NSMethodSignature signatureWithObjCTypes:"q@:"];
+    return [NSMethodSignature signatureWithObjCTypes:"@@:"];
+}
+- (void)forwardInvocation:(NSInvocation *)inv {
+    const char *rt = [[inv methodSignature] methodReturnType];
+    if (rt[0] == 'B' || rt[0] == 'c') { BOOL y = YES; [inv setReturnValue:&y]; }
+    else if (rt[0] == 'q' || rt[0] == 'i' || rt[0] == 'l') { long long v = 1; [inv setReturnValue:&v]; }
+    else if (rt[0] == 'd') { double v = 1; [inv setReturnValue:&v]; }
+    else if (rt[0] == '@') { id o = [CleanDummy shared]; [inv setReturnValue:&o]; }
+}
+@end
+
+// 名字带 vip 的对象 getter：nil 时给个哑对象，免得 UI 直接短路
+static NSMutableDictionary *gOrigObjGetters = nil;
+static id myVipObjGetter(id self, SEL _cmd) {
+    NSString *key = [NSString stringWithFormat:@"%@-%@", NSStringFromClass(object_getClass(self)), NSStringFromSelector(_cmd)];
+    NSValue *v = gOrigObjGetters[key];
+    id r = v ? ((id(*)(id, SEL))[v pointerValue])(self, _cmd) : nil;
+    if (!r) {
+        cleanLogOnce([@"vipnil-" stringByAppendingString:key], @"VIPOBJ nil -> dummy  %@", key);
+        return [CleanDummy shared];
+    }
+    return r;
+}
+
+static void patchVipObjectGetters(void) {
+    if (!gOrigObjGetters) gOrigObjGetters = [NSMutableDictionary dictionary];
+    int n = objc_getClassList(NULL, 0);
+    if (n <= 0) return;
+    Class *cs = (Class *)malloc(sizeof(Class) * n);
+    n = objc_getClassList(cs, n);
+    int hooked = 0;
+    for (int i = 0; i < n; i++) {
+        Class c = cs[i];
+        if (!classIsInApp(c)) continue;
+        unsigned int mc = 0;
+        Method *ms = class_copyMethodList(c, &mc);
+        if (!ms) continue;
+        for (unsigned int k = 0; k < mc; k++) {
+            SEL sel = method_getName(ms[k]);
+            const char *sn = sel_getName(sel);
+            if (!sn || strchr(sn, ':')) continue;
+            if (!strcasestr(sn, "vip")) continue;
+            // 只碰「用户/账号模型」上的 vip 对象属性，且限定白名单，避免把 view 类也喂哑对象
+            const char *cname = class_getName(c);
+            if (!strcasestr(cname, "user") && !strcasestr(cname, "account")) continue;
+            NSString *lsn = [[NSString stringWithUTF8String:sn] lowercaseString];
+            NSArray *wl = @[@"vipinfo", @"vip_info", @"vipmodel", @"vipmodel", @"vipuserinfo",
+                            @"vipentity", @"vipdata", @"vip_status_model", @"vipcardinfo"];
+            if (![wl containsObject:lsn]) continue;
+            const char *enc = method_getTypeEncoding(ms[k]);
+            if (!enc || enc[0] != '@' || enc[1] == '?') continue;
+            NSString *key = [NSString stringWithFormat:@"%@-%s", NSStringFromClass(c), sn];
+            if (gOrigObjGetters[key]) continue;
+            IMP o = method_getImplementation(ms[k]);
+            if (o == (IMP)myVipObjGetter) continue;
+            gOrigObjGetters[key] = [NSValue valueWithPointer:o];
+            method_setImplementation(ms[k], (IMP)myVipObjGetter);
+            if (++hooked <= 20) cleanLog(@"VIPOBJ hook -[%@ %s]", NSStringFromClass(c), sn);
+        }
+        free(ms);
+    }
+    free(cs);
+    cleanLog(@"VIPOBJ total=%d", hooked);
+}
+
+// 运行时把名字带 vip 的类和方法全列出来（只读，不调用）
+static void dumpVipClasses(void) {
+    int n = objc_getClassList(NULL, 0);
+    if (n <= 0) return;
+    Class *cs = (Class *)malloc(sizeof(Class) * n);
+    n = objc_getClassList(cs, n);
+    int lines = 0;
+    for (int i = 0; i < n && lines < 400; i++) {
+        Class c = cs[i];
+        if (!classIsInApp(c)) continue;
+        NSString *cn = NSStringFromClass(c);
+        if ([cn.lowercaseString rangeOfString:@"vip"].location == NSNotFound) continue;
+        cleanLog(@"VIPCLS %@", cn); lines++;
+        unsigned int mc = 0;
+        Method *ms = class_copyMethodList(c, &mc);
+        for (unsigned int k = 0; k < mc && lines < 400; k++) {
+            const char *sn = sel_getName(method_getName(ms[k]));
+            const char *enc = method_getTypeEncoding(ms[k]);
+            if (!sn || strchr(sn, ':')) continue;
+            cleanLog(@"   .%s  %s", sn, enc ?: ""); lines++;
+        }
+        if (ms) free(ms);
+    }
+    free(cs);
+    cleanLog(@"VIPCLS dump end (%d lines)", lines);
+}
 #pragma mark - 启动
 
 __attribute__((constructor)) static void initClean(void) {
@@ -758,7 +967,7 @@ __attribute__((constructor)) static void initClean(void) {
         gDocs = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject];
         gLogPath = [gDocs stringByAppendingPathComponent:@"Clean.log"];
         loadCfg();
-        cleanLog(@"===== HongguoClean v9 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
+        cleanLog(@"===== HongguoClean v10 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
         installTabHooks();
         installVipHooks();
         installCacheHooks();
@@ -781,8 +990,11 @@ __attribute__((constructor)) static void initClean(void) {
                 static int tick = 0; tick++;
                 applyMallHidden(); reflowBars();
                 if (tick % 2 == 0) purgeCacheDirs();
-                if (cfgBool(@"UnlockVIP", YES) && (tick < 180 ? (tick % 5 == 0) : (tick % 30 == 0)))
+                if (tick % 4 == 0) installLayoutSwizzles();
+                if (cfgBool(@"UnlockVIP", YES) && (tick < 180 ? (tick % 5 == 0) : (tick % 30 == 0))) {
                     genericPatchNamed(NO);
+                    patchVipObjectGetters();
+                }
             }
         });
         dispatch_resume(timer);
