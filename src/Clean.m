@@ -98,6 +98,7 @@ static double cfgNum(NSString *k, double d) { id v = gCfg[k]; return v ? [v doub
 static void loadCfg(void) {
     NSMutableDictionary *d = [@{
         @"RemoveMallTab"        : @YES,
+        @"ReflowTab"            : @NO,
         @"MallTabClassPatterns" : @[@"EcomXTabMall", @"MallViewController", @"ShopMallViewController", @"IESEC"],
         @"MallTabTitles"        : @[@"商场", @"商城", @"购物", @"特卖"],
         @"DisableVideoCache"    : @YES,
@@ -197,66 +198,23 @@ static void applyMallHidden(void) {
     if (!w && app.windows.count) w = app.windows.firstObject;
     UITabBarController *t = findTabController(w.rootViewController);
     if (t) {
-        NSArray *vcs = t.viewControllers;   // 只读，绝不改动
-        int mi = -1;
+        NSArray *vcs = t.viewControllers;   // 只读，绝不改动数量
         NSMutableString *s = [NSMutableString string];
+        int mi = -1;
         for (NSUInteger i = 0; i < vcs.count; i++) {
             UIViewController *vc = (UIViewController *)vcs[i];
             [s appendFormat:@" [%lu %@/%@]", (unsigned long)i,
              NSStringFromClass([vc class]), vc.tabBarItem.title ?: @"-"];
-            if (mi < 0 && isMallTabVC(vc)) mi = (int)i;
+            if (mi < 0 && vcIsMallEntry(vc)) mi = (int)i;
         }
-        cleanLogOnce(@"vcs", @"VCS n=%lu:%@", (unsigned long)vcs.count, s);
         if (mi < 0 && gMallTabIndex >= 0 && gMallTabIndex < (int)vcs.count) mi = gMallTabIndex;
+        cleanLogOnce(@"vcs", @"VCS n=%lu:%@", (unsigned long)vcs.count, s);
         if (mi >= 0) {
             gMallIdx = mi;
-            UITabBar *bar = t.tabBar;
-            NSArray *btns = tabButtons(bar);
-            cleanLogOnce(@"btns", @"TABBUTTONS n=%lu cls=%@", (unsigned long)btns.count,
-                         btns.count ? NSStringFromClass([btns[0] class]) : @"-");
-            int miItems = -1;
-            NSArray *items = bar.items;
-            for (NSUInteger i = 0; i < items.count; i++) {
-                UITabBarItem *it = (UITabBarItem *)items[i];
-                for (NSString *t in cfgArray(@"MallTabTitles", @[]))
-                    if (it.title.length && [it.title containsString:t]) { miItems = (int)i; break; }
-                if (miItems >= 0) break;
-            }
-            cleanLogOnce([NSString stringWithFormat:@"items%lu", (unsigned long)items.count],
-                         @"ITEMS n=%lu:%@", (unsigned long)items.count,
-                         [[items valueForKey:@"title"] componentsJoinedByString:@"|"]);
-            int idx = miItems >= 0 ? miItems : mi;
-            UIView *target = nil;
-            for (UIView *cand in btns) if (viewHasMallText(cand)) { target = cand; break; }
-            if (!target && idx >= 0 && idx < (int)btns.count) target = (UIView *)btns[idx];
-            if (target) {
-                UIView *b = target;
-                if (!b.hidden) {
-                    b.hidden = YES;
-                    cleanLog(@"HIDE mall button idx=%d cls=%@ items=%lu btns=%lu", idx, NSStringFromClass([b class]), (unsigned long)items.count, (unsigned long)btns.count);
-                }
-                // 剩余按钮重新均分铺满
-                if (b.hidden == NO) b.hidden = YES;
-                hideMallEntries();
-                reflowBars();
-                if (b.alpha < 1.0) b.alpha = 1.0;
-                NSMutableArray *vis = [NSMutableArray array];
-                for (UIView *x in btns) if (!x.hidden && x.frame.size.width > 0) [vis addObject:x];
-                CGFloat W = bar.bounds.size.width;
-                if (vis.count && W > 0) {
-                    CGFloat w = W / vis.count;
-                    for (NSUInteger i = 0; i < vis.count; i++) {
-                        UIView *x = vis[i];
-                        CGFloat wantX = i * w;
-                        if (fabs(x.frame.origin.x - wantX) > 0.5 || fabs(x.frame.size.width - w) > 0.5) {
-                            CGRect f = x.frame; f.origin.x = wantX; f.size.width = w; x.frame = f;
-                        }
-                    }
-                }
-            }
+            // 商城 VC 已在 setViewControllers 里换成空 VC；这里只保证不会停在它上面
             if ((NSInteger)t.selectedIndex == mi) {
-                t.selectedIndex = 0;
-                cleanLog(@"FORCE selectedIndex 0 (was mall)");
+                t.selectedIndex = (mi == 0) ? 1 : 0;      // 商城 unlikely 在 0，但别跳回自己
+                cleanLog(@"FORCE selectedIndex %ld (was mall)", (long)t.selectedIndex);
             }
         }
     }
@@ -306,36 +264,8 @@ static UIView *mallEntryOf(UIView *labelView, CGFloat screenW) {
 }
 
 static void hideMallEntries(void) {
-    if (!cfgBool(@"RemoveMallTab", YES)) return;
-    UIApplication *app = [UIApplication sharedApplication];
-    UIWindow *w = app.keyWindow;
-    if (!w && app.windows.count) w = app.windows.firstObject;
-    if (!w) return;
-    NSMutableArray *labels = [NSMutableArray array];
-    NSMutableArray *stack = [NSMutableArray arrayWithObject:w];
-    while (stack.count) {
-        UIView *v = stack.lastObject; [stack removeLastObject];
-        if ([v isKindOfClass:[UILabel class]]) {
-            UILabel *l = (UILabel *)v;
-            for (NSString *m in cfgArray(@"MallTabTitles", @[])) {
-                if (l.text.length && [l.text containsString:m]) { [labels addObject:l]; break; }
-            }
-        }
-        for (UIView *c in v.subviews) [stack addObject:c];
-    }
-    for (UILabel *l in labels) {
-        CGRect r = [l convertRect:l.bounds toView:w];
-        if (r.origin.y + r.size.height < w.bounds.size.height - 170) continue;   // 只管底部条带
-        UIView *entry = mallEntryOf(l, w.bounds.size.width);
-        if (entry && !entry.hidden) {
-            entry.hidden = YES;
-            NSString *chain = @"";
-            UIView *c = entry;
-            for (int i = 0; i < 4 && c; i++) { chain = [NSString stringWithFormat:@"%@ <- %@", chain, NSStringFromClass([c class])]; c = c.superview; }
-            cleanLog(@"HIDE mall entry %@ frame=%@ chain=%@", NSStringFromClass([entry class]),
-                     NSStringFromCGRect(entry.frame), chain);
-        }
-    }
+    // 不再按文字隐藏任何视图（会误伤同类文字的格子）。布局相关一律不动，只靠商城 VC 换空。
+    if (!cfgBool(@"ReflowTab", NO)) return;
 }
 
 
@@ -502,6 +432,10 @@ static NSArray *replaceMallVCs(NSArray *vcs) {
         if (!m) m = [NSMutableArray arrayWithArray:vcs];
         UIViewController *blank = [[UIViewController alloc] init];
         blank.view.backgroundColor = [UIColor blackColor];
+        // 只改数据不改布局：商城格的标题/图标清掉，这一格就是空白；其余三格由 App 自己原生排布。
+        // （不动任何按钮 frame —— 之前动 frame 的重排会误隐藏“剧场/我的”）
+        UITabBarItem *bi = [[UITabBarItem alloc] initWithTitle:nil image:nil tag:0];
+        blank.tabBarItem = bi;
         [m replaceObjectAtIndex:i withObject:blank];
         gMallTabIndex = (int)i;
         cleanLog(@"MALLSRC vc[%lu]=%@ -> 空VC(数量仍=%lu)", (unsigned long)i,
@@ -521,6 +455,10 @@ static void mySetVCsAnim2(id self, SEL _cmd, NSArray *vcs, BOOL animated) {
 }
 
 static void reflowBars(void) {
+    // v15 实测：每 2s 重排时商城格已被清出列表，剩下的格子按位置重数，
+    // 第 2 轮就把“我的”当商城清掉（日志 REFLOW n=3 -> n=2，剧场/我的 hidden=1）。
+    // 布局重排整体停用，只保留“商城 VC 换空 + 不停在商城”。
+    if (!cfgBool(@"ReflowTab", NO)) return;
     if (gInLayout) return;
     if (gInReflow) return;
     gInReflow = YES;
@@ -563,6 +501,7 @@ static void swizzleLayoutOf(Class c) {
 
 // 给每个 tab 条容器及其父类挂布局钩子
 static void installLayoutSwizzles(void) {
+    if (!cfgBool(@"ReflowTab", NO)) return;
     for (UIWindow *w in [UIApplication sharedApplication].windows) {
         NSMutableArray *stack = [NSMutableArray arrayWithObject:w];
         int guard = 0;
@@ -1240,7 +1179,7 @@ __attribute__((constructor)) static void initClean(void) {
         gDocs = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject];
         gLogPath = [gDocs stringByAppendingPathComponent:@"Clean.log"];
         loadCfg();
-        cleanLog(@"===== HongguoClean v15 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
+        cleanLog(@"===== HongguoClean v16 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
         installTabHooks();
         installVipHooks();
         installCacheHooks();
