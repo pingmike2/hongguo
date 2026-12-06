@@ -1,0 +1,113 @@
+name: Build Clean IPA
+
+# 自动把 7.35 Release 里的原始 IPA 打上 Clean.dylib 补丁并发布到 `7.35-clean`
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "原始 IPA 下载地址"
+        required: false
+        default: "https://github.com/pingmike2/hongguo/releases/download/7.35/_7.3.5.ipa"
+      tag:
+        description: "发布到哪个 tag"
+        required: false
+        default: "7.35-clean"
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "tools/**"
+      - ".github/workflows/build-clean-ipa.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Env
+        run: |
+          df -h /
+          xcrun --sdk iphoneos --show-sdk-version
+          python3 -V
+
+      - name: Compile Clean.dylib
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
+          xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=14.0 \
+            -fobjc-arc -O2 -dynamiclib \
+            -isysroot "$SDK" \
+            -framework Foundation -framework UIKit \
+            -install_name @executable_path/Frameworks/Clean.dylib \
+            -o build/Clean.dylib src/Clean.m
+          lipo -info build/Clean.dylib
+          # dylib 也要有签名，TrollStore 装的时候会整体重签，这里先 ad-hoc 兜底
+          codesign --force --sign - build/Clean.dylib || true
+
+      - name: Download base IPA
+        run: |
+          set -euo pipefail
+          URL="${{ github.event.inputs.base_url }}"
+          if [ -z "$URL" ]; then URL="https://github.com/pingmike2/hongguo/releases/download/7.35/_7.3.5.ipa"; fi
+          echo "BASE_URL=$URL" >> "$GITHUB_ENV"
+          curl -fL --retry 3 -o base.ipa "$URL"
+          ls -l base.ipa
+
+      - name: Install ldid
+        run: brew install ldid || echo "ldid 装不上，跳过签名（TrollStore 安装时会整体重签）"
+
+      - name: Inject dylib and repack
+        run: |
+          set -euo pipefail
+          rm -rf work && mkdir work
+          unzip -q base.ipa -d work
+
+          APP="$(ls -d work/Payload/*.app | head -n1)"
+          [ -n "$APP" ] || { echo "no .app in Payload"; exit 1; }
+          EXEC="$(python3 -c "import plistlib,sys;print(plistlib.load(open(sys.argv[1],'rb'))['CFBundleExecutable'])" "$APP/Info.plist")"
+          echo "APP=$APP EXEC=$EXEC"
+          test -f "$APP/$EXEC"
+
+          mkdir -p "$APP/Frameworks"
+          cp build/Clean.dylib "$APP/Frameworks/Clean.dylib"
+          python3 tools/inject.py "$APP/$EXEC" "@executable_path/Frameworks/Clean.dylib"
+
+          # 让 Documents 可被「文件」App 访问，方便看 Clean.log
+          python3 - "$APP/Info.plist" <<'PY'
+          import plistlib, sys
+          p = sys.argv[1]
+          d = plistlib.load(open(p, 'rb'))
+          d['UIFileSharingEnabled'] = True
+          d['LSSupportsOpeningDocumentsInPlace'] = True
+          plistlib.dump(d, open(p, 'wb'))
+          print('plist ok', d.get('CFBundleIdentifier'))
+          PY
+
+          otool -l "$APP/$EXEC" | grep -c 'Frameworks/Clean.dylib'
+
+          # ad-hoc 签名：写 LC_CODE_SIGNATURE，TrollStore 安装时还会再重签一遍
+          if command -v ldid >/dev/null 2>&1; then
+            ldid -S "$APP/$EXEC"
+            ldid -S "$APP/Frameworks/Clean.dylib"
+          fi
+
+          ( cd work && zip -q -r -1 -y "../hongguo_7.3.5_clean.ipa" Payload )
+          ls -l hongguo_7.3.5_clean.ipa
+          shasum -a 256 hongguo_7.3.5_clean.ipa
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || '7.35-clean' }}
+          name: ${{ github.event.inputs.tag || '7.35-clean' }}
+          body: |
+            红果短剧 7.3.5 精简版（底部商城 tab 移除 / 关闭播放缓存 / 屏蔽广告弹窗）
+            由 GitHub Actions 从 7.35 原始 IPA 自动注入 Clean.dylib 生成。
+          files: hongguo_7.3.5_clean.ipa
+          fail_on_unmatched_files: true
