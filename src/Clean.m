@@ -22,6 +22,28 @@ static NSMutableDictionary *gCfg;
 static NSString *gDocs, *gLogPath;
 static NSMutableSet *gLoggedKeys;
 
+// 日志硬上限：超过 48KB 就把文件裁到最近 24KB，绝不无限增长
+#define kLogSoftCap (48 * 1024)
+#define kLogKeep    (24 * 1024)
+static long long gLogBytes = -1;
+
+static void rotateLogIfNeeded(NSString *path) {
+    NSFileManager *fm = [NSFileManager defaultManager];
+    if (gLogBytes < 0) {
+        NSDictionary *a = [fm attributesOfItemAtPath:path error:nil];
+        gLogBytes = a ? [a[NSFileSize] longLongValue] : 0;
+    }
+    if (gLogBytes <= kLogSoftCap) return;
+    NSString *all = [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:nil];
+    if (!all.length) { gLogBytes = 0; return; }
+    NSString *tail = all.length > kLogKeep ? [all substringFromIndex:all.length - kLogKeep] : all;
+    NSRange nl = [tail rangeOfString:@"\n"];
+    if (nl.location != NSNotFound && nl.location + 1 < tail.length) tail = [tail substringFromIndex:nl.location + 1];
+    tail = [@"[log rotated, older lines dropped]\n" stringByAppendingString:tail];
+    [tail writeToFile:path atomically:YES encoding:NSUTF8StringEncoding error:nil];
+    gLogBytes = tail.length;
+}
+
 static void cleanLog(NSString *fmt, ...) {
     va_list ap; va_start(ap, fmt);
     NSString *msg = [[NSString alloc] initWithFormat:fmt arguments:ap];
@@ -30,9 +52,12 @@ static void cleanLog(NSString *fmt, ...) {
     static NSDateFormatter *df; static dispatch_once_t once;
     dispatch_once(&once, ^{ df = [NSDateFormatter new]; df.dateFormat = @"MM-dd HH:mm:ss"; });
     NSString *line = [NSString stringWithFormat:@"[%@] %@\n", [df stringFromDate:[NSDate date]], msg];
+    rotateLogIfNeeded(gLogPath);
+    NSData *ld = [line dataUsingEncoding:NSUTF8StringEncoding];
     NSFileHandle *fh = [NSFileHandle fileHandleForWritingAtPath:gLogPath];
-    if (!fh) { [line writeToFile:gLogPath atomically:NO encoding:NSUTF8StringEncoding error:nil]; }
-    else { [fh seekToEndOfFile]; [fh writeData:[line dataUsingEncoding:NSUTF8StringEncoding]]; [fh closeFile]; }
+    if (!fh) { [ld writeToFile:gLogPath atomically:NO]; }
+    else { [fh seekToEndOfFile]; [fh writeData:ld]; [fh closeFile]; }
+    gLogBytes += (long long)ld.length;
 }
 
 static void cleanLogOnce(NSString *key, NSString *fmt, ...) {
@@ -51,6 +76,8 @@ static void reflowBars(void);
 static void installVipHooks(void);
 static void patchVipObjectGetters(void);
 static void dumpVipClasses(void);
+static void patchVipNumberGetters(void);
+static void installUserVipInfoHook(void);
 static int genericPatchNamed(BOOL log);
 static void installLayoutSwizzles(void);
 
@@ -308,8 +335,13 @@ static BOOL gInReflow = NO;
 static void collectEntryButtons(UIView *v, NSMutableArray *out, int depth) {
     if (!v || depth > 4) return;
     const char *cn = class_getName([v class]);
-    BOOL nameHit = (strstr(cn, "Button") || strstr(cn, "Item") || strstr(cn, "Tab"));
-    if (depth > 0 && nameHit && v.frame.size.height > 10 && v.frame.size.width > 4) [out addObject:v];
+    // 只认真按钮类（SSTabBarTextButton / UITabBarButton ...）。
+    // 之前把 "Item"/"Tab" 也算进来，会把 CYLTabBar 里的 SSTabBar 本身当成按钮一起压成 62.5，
+    // 于是 SSTabBar 内部的 125 等分被挤在 62.5 宽的裁切框里 —— 这就是“还是不正”的根因。
+    BOOL isButton = strstr(cn, "Button") != NULL;
+    BOOL isBarlike = (strstr(cn, "Bar") != NULL);
+    if (isBarlike) return;                       // 条形容器本身绝不当按钮，也不往里钻
+    if (depth > 0 && isButton && v.frame.size.height > 10 && v.frame.size.width > 4) [out addObject:v];
     for (UIView *c in v.subviews) collectEntryButtons(c, out, depth + 1);
 }
 
@@ -840,6 +872,8 @@ static void installVipHooks(void) {
                  cleanLog(@"[hook] NSJSONSerialization JSONObjectWithData:options:error:"); }
     }
     patchVipObjectGetters();
+    patchVipNumberGetters();
+    installUserVipInfoHook();
     if (cfgBool(@"DumpVip", YES)) {
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(6 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
             @autoreleasepool { dumpVipClasses(); }
@@ -945,7 +979,9 @@ static void dumpVipClasses(void) {
         Class c = cs[i];
         if (!classIsInApp(c)) continue;
         NSString *cn = NSStringFromClass(c);
-        if ([cn.lowercaseString rangeOfString:@"vip"].location == NSNotFound) continue;
+        BOOL wantVip = ([cn.lowercaseString rangeOfString:@"vip"].location != NSNotFound);
+        BOOL wantUser = ([cn isEqualToString:@"SSUser"] || [cn isEqualToString:@"SSAccountInfo"]);
+        if (!wantVip && !wantUser) continue;
         cleanLog(@"VIPCLS %@", cn); lines++;
         unsigned int mc = 0;
         Method *ms = class_copyMethodList(c, &mc);
@@ -960,6 +996,107 @@ static void dumpVipClasses(void) {
     free(cs);
     cleanLog(@"VIPCLS dump end (%d lines)", lines);
 }
+
+// —— 4c. 红果真实 VIP 模型：SSVipInfo 的 isVip/expireTime 都是 NSNumber 对象，不是 BOOL ——
+static NSMutableArray *gVipNumHooks = nil;
+
+static id myVipNumGetter(id self, SEL _cmd) {
+    NSString *cls = NSStringFromClass(object_getClass(self));
+    NSString *sel = NSStringFromSelector(_cmd);
+    NSMutableDictionary *m = gVipNumHooks[1];
+    IMP o = (IMP)[m[[NSString stringWithFormat:@"%@-%@", cls, sel]] pointerValue];
+    id r = o ? ((id(*)(id, SEL))o)(self, _cmd) : nil;
+    const char *n = sel_getName(_cmd);
+    if (strcasestr(n, "expire") || strcasestr(n, "lefttime")) {
+        if ([r isKindOfClass:[NSNumber class]] && [r longLongValue] > 4102444800LL) return r;
+        return @4102444800LL;
+    }
+    return @YES;                                  // isVip / isUnionVip / isAdVip ... 一律 YES
+}
+
+static void patchVipNumberGetters(void) {
+    static BOOL done = NO;
+    if (done) return;
+    done = YES;
+    if (!gVipNumHooks) gVipNumHooks = [NSMutableArray arrayWithObjects:[NSMutableSet set], [NSMutableDictionary dictionary], nil];
+    NSMutableSet *seen = gVipNumHooks[0];
+    NSMutableDictionary *orig = gVipNumHooks[1];
+    NSArray *names = @[@"isVip", @"is_vip", @"isUnionVip", @"isAdVip", @"isAdFreeVip", @"isAdFreeSubVip",
+                       @"isVipValid", @"isVipMember", @"expireTime", @"expire_time", @"leftTime"];
+    int n = objc_getClassList(NULL, 0);
+    if (n <= 0) return;
+    Class *cs = (Class *)malloc(sizeof(Class) * n);
+    n = objc_getClassList(cs, n);
+    int hooked = 0;
+    for (int i = 0; i < n; i++) {
+        Class c = cs[i];
+        if (!classIsInApp(c)) continue;
+        NSString *cn = NSStringFromClass(c);
+        BOOL wantVip = ([cn.lowercaseString rangeOfString:@"vip"].location != NSNotFound);
+        BOOL wantUser = ([cn isEqualToString:@"SSUser"] || [cn isEqualToString:@"SSAccountInfo"]);
+        if (!wantVip && !wantUser) continue;
+        for (NSString *sn in names) {
+            Method m = class_getInstanceMethod(c, NSSelectorFromString(sn));
+            if (!m) continue;
+            const char *enc = method_getTypeEncoding(m);
+            if (!enc || enc[0] != '@') continue;
+            NSString *key = [NSString stringWithFormat:@"%@-%@", cn, sn];
+            if ([seen containsObject:key]) continue;
+            IMP cur = method_getImplementation(m);
+            if (cur == (IMP)myVipNumGetter) { [seen addObject:key]; continue; }
+            orig[key] = [NSValue valueWithPointer:cur];
+            [seen addObject:key];
+            method_setImplementation(m, (IMP)myVipNumGetter);
+            if (++hooked <= 20) cleanLog(@"VIPNUM -[%@ %@] -> YES/2100", cn, sn);
+        }
+    }
+    free(cs);
+    cleanLog(@"VIPNUM total=%d", hooked);
+}
+
+// SSUser.vipInfo 为 nil 时，造一个真的 SSVipInfo 出来（KVC 塞值），UI 才认
+static IMP gOrigUserVipInfo = NULL;
+static id myUserVipInfo(id self, SEL _cmd) {
+    id r = gOrigUserVipInfo ? ((id(*)(id, SEL))gOrigUserVipInfo)(self, _cmd) : nil;
+    cleanLogOnce(@"vipinfo-state",
+                 @"VIPOBJ SSUser.vipInfo -> %@ (isNil=%d)",
+                 r ? NSStringFromClass([r class]) : @"nil", r == nil);
+    if (r) return r;
+    Class vc = objc_getClass("SSVipInfo");
+    if (!vc) return [CleanDummy shared];
+    static id fake = nil;
+    if (!fake) {
+        @try {
+            fake = [vc new];
+            [fake setValue:@YES forKey:@"isVip"];
+            [fake setValue:@YES forKey:@"isUnionVip"];
+            [fake setValue:@YES forKey:@"isAdVip"];
+            [fake setValue:@YES forKey:@"continueMonthBuy"];
+            [fake setValue:@YES forKey:@"autoRenew"];
+            [fake setValue:@4102444800LL forKey:@"expireTime"];
+            [fake setValue:@8640000LL forKey:@"leftTime"];
+            [fake setValue:@1 forKey:@"subType"];
+            [fake setValue:@1 forKey:@"renewType"];
+            cleanLog(@"VIPFAKE SSVipInfo built ok");
+        } @catch (NSException *e) {
+            cleanLog(@"VIPFAKE KVC failed: %@", e.reason);
+            if (!fake) fake = [CleanDummy shared];
+        }
+    }
+    return fake ?: [CleanDummy shared];
+}
+
+static void installUserVipInfoHook(void) {
+    Class u = objc_getClass("SSUser");
+    if (!u) return;
+    Method m = class_getInstanceMethod(u, NSSelectorFromString(@"vipInfo"));
+    if (!m) return;
+    IMP cur = method_getImplementation(m);
+    if (cur == (IMP)myUserVipInfo) return;
+    gOrigUserVipInfo = method_setImplementation(m, (IMP)myUserVipInfo);
+    cleanLog(@"[hook] SSUser vipInfo -> 造 SSVipInfo");
+}
+
 #pragma mark - 启动
 
 __attribute__((constructor)) static void initClean(void) {
@@ -967,7 +1104,7 @@ __attribute__((constructor)) static void initClean(void) {
         gDocs = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject];
         gLogPath = [gDocs stringByAppendingPathComponent:@"Clean.log"];
         loadCfg();
-        cleanLog(@"===== HongguoClean v10 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
+        cleanLog(@"===== HongguoClean v11 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
         installTabHooks();
         installVipHooks();
         installCacheHooks();
@@ -994,6 +1131,7 @@ __attribute__((constructor)) static void initClean(void) {
                 if (cfgBool(@"UnlockVIP", YES) && (tick < 180 ? (tick % 5 == 0) : (tick % 30 == 0))) {
                     genericPatchNamed(NO);
                     patchVipObjectGetters();
+                    patchVipNumberGetters();
                 }
             }
         });
