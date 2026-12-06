@@ -47,6 +47,7 @@ static void cleanLogOnce(NSString *key, NSString *fmt, ...) {
 
 static void hideMallEntries(void);
 static void dumpBottomArea(NSString *tag);
+static void reflowBars(void);
 
 static BOOL cfgBool(NSString *k, BOOL d) { id v = gCfg[k]; return v ? [v boolValue] : d; }
 static NSArray *cfgArray(NSString *k, NSArray *d) { id v = gCfg[k]; return [v isKindOfClass:[NSArray class]] ? v : d; }
@@ -189,6 +190,7 @@ static void applyMallHidden(void) {
                 // 剩余按钮重新均分铺满
                 if (b.hidden == NO) b.hidden = YES;
                 hideMallEntries();
+                reflowBars();
                 if (b.alpha < 1.0) b.alpha = 1.0;
                 NSMutableArray *vis = [NSMutableArray array];
                 for (UIView *x in btns) if (!x.hidden && x.frame.size.width > 0) [vis addObject:x];
@@ -288,10 +290,54 @@ static void hideMallEntries(void) {
     }
 }
 
+
+// 按钮组重新均分：把「商城」腾出来的槽位还给其余图标，恢复原生三等分
+static BOOL gInReflow = NO;
+static void reflowGroup(UIView *p) {
+    CGFloat W = p.bounds.size.width;
+    if (W < p.window.bounds.size.width * 0.85) return;
+    if (p.bounds.size.height < 40 || p.bounds.size.height > 100) return;
+    NSMutableArray *btns = [NSMutableArray array];
+    for (UIView *c in p.subviews) {
+        if (c.hidden || c.alpha < 0.05) continue;
+        const char *cn = class_getName([c class]);
+        BOOL isBtn = (strstr(cn, "Button") || strstr(cn, "Item"));
+        if (isBtn && c.frame.size.width > 2 && c.frame.size.height > 10) [btns addObject:c];
+    }
+    if (btns.count < 2 || btns.count > 6) return;
+    [btns sortUsingComparator:^NSComparisonResult(UIView *a, UIView *b) {
+        return a.frame.origin.x <= b.frame.origin.x ? NSOrderedAscending : NSOrderedDescending;
+    }];
+    CGFloat w = W / btns.count;
+    for (NSUInteger i = 0; i < btns.count; i++) {
+        UIView *b = btns[i];
+        CGFloat wantX = i * w;
+        if (fabs(b.frame.origin.x - wantX) > 0.5 || fabs(b.frame.size.width - w) > 0.5) {
+            CGRect f = b.frame; f.origin.x = wantX; f.size.width = w; b.frame = f;
+        }
+    }
+}
+static void reflowTree(UIView *v, int depth) {
+    if (!v || depth > 6) return;
+    reflowGroup(v);
+    for (UIView *c in v.subviews) reflowTree(c, depth + 1);
+}
+static void reflowBars(void) {
+    if (gInReflow || gInLayout) return;
+    gInReflow = YES;
+    UIApplication *app = [UIApplication sharedApplication];
+    UIWindow *w = app.keyWindow;
+    if (!w && app.windows.count) w = app.windows.firstObject;
+    UITabBarController *t = findTabController(w.rootViewController);
+    if (t) { if (t.tabBar) reflowTree(t.tabBar, 0); else reflowTree(t.view, 0); }
+    gInReflow = NO;
+}
+
 static IMP gOrigSSTabLayout = NULL;
 static void mySSTabLayout(id self, SEL _cmd) {
     ((void(*)(id, SEL))gOrigSSTabLayout)(self, _cmd);
     applyMallHidden();
+    reflowBars();
 }
 
 
@@ -361,7 +407,7 @@ static void installTabHooks(void) {
     }
     for (int i = 1; i <= 240; i++) {
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(i * 0.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-            @autoreleasepool { applyMallHidden(); }
+            @autoreleasepool { applyMallHidden(); reflowBars(); }
         });
     }
 }
@@ -506,7 +552,7 @@ __attribute__((constructor)) static void initClean(void) {
         gDocs = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject];
         gLogPath = [gDocs stringByAppendingPathComponent:@"Clean.log"];
         loadCfg();
-        cleanLog(@"===== HongguoClean v6 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
+        cleanLog(@"===== HongguoClean v7 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
         installTabHooks();
         installCacheHooks();
         installPopupHooks();
@@ -523,7 +569,7 @@ __attribute__((constructor)) static void initClean(void) {
         timer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
         dispatch_source_set_timer(timer, dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC),
                                   2 * NSEC_PER_SEC, 1 * NSEC_PER_SEC);
-        dispatch_source_set_event_handler(timer, ^{ @autoreleasepool { applyMallHidden(); purgeCacheDirs(); } });
+        dispatch_source_set_event_handler(timer, ^{ @autoreleasepool { applyMallHidden(); reflowBars(); purgeCacheDirs(); } });
         dispatch_resume(timer);
     }
 }
