@@ -1,83 +1,183 @@
-[12-07 02:48:41] ===== HongguoClean v4 start (bundle=com.phoenix.video) =====
-[12-07 02:48:41] [hook] SSTabBar layoutSubviews
-[12-07 02:48:41] [hook] SSTabBarController setSelectedIndex:
-[12-07 02:48:41] [hook] SSTabBarController setViewControllers: (只记录)
-[12-07 02:48:41] [hook] VePlayerSettingManager getSettingValueWithKey:
-[12-07 02:48:41] [hook] -[TTVideoCacheManager setMaxSize:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoCacheManager setTotalSize:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheSize:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheAge:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineLocalServerConfigure setCacheDirMaxCacheSize:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineLocalServerConfigure setPreloadParallelNum:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineLocalServerConfigure setMaxFileMemCacheSize:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineLocalServerConfigure setSessionCacheIntervalMs:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineOwnPlayer setCacheMaxSeconds:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineOwnPlayer setCacheFileMode:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineOwnPlayer setEnableRangeCacheDuration:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineOwnPlayer setPrepareMaxCachesMs:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineLoadCacheInfo setCacheSize:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineLoadCacheInfo setPreloadSize:] -> fixed
-[12-07 02:48:41] [hook] -[_TTVideoEnginePreloadTrackItem setCacheSize:] -> fixed
-[12-07 02:48:41] [hook] -[_TTVideoEnginePreloadTrackItem setPreloadSize:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineLocalServerTaskInfo setPreloadSize:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineStrategyMedia setPreloadSize:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineStrategyMediaUrlItem setPreloadSize:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineURLInfo setPreloadSize:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEnginePreloaderURLItem setPreloadSize:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEnginePreloaderVideoModelItem setPreloadSize:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEnginePreloaderVidItem setPreloadSize:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadAllTs:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadFirstTs:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineOwnPlayer setEnableIndexCache:] -> fixed
-[12-07 02:48:41] [hook] -[TTVideoEngineOwnPlayer setEnablePlayerPreloadGear:] -> fixed
-[12-07 02:48:41] [hook] TTVideoCacheManager setCacheParameter:maxSize: -> 0
-[12-07 02:48:41] [hook] presentViewController:animated:completion:
-[12-07 02:48:41] [hook] -[SSReadingAdSplashService shouldShowSplashAd] -> fixed
-[12-07 02:48:41] [hook] -[SSReadingAdSplashService shouldShowSplashAdAtHotLaunchByThirdParty] -> fixed
-[12-07 02:48:41] ===== hooks installed =====
-[12-07 02:48:43] SETVCS n=3: [SSVideoSeriesFeedViewController/-] [FQTheaterViewController/-] [SSMyUser637ViewController/-]
-[12-07 02:48:43] VCS n=3: [0 SSVideoSeriesFeedViewController/首页] [1 FQTheaterViewController/剧场] [2 SSMyUser637ViewController/我的]
-[12-07 02:49:02] ===== HongguoClean v4 start (bundle=com.phoenix.video) =====
-[12-07 02:49:02] [hook] SSTabBar layoutSubviews
-[12-07 02:49:02] [hook] SSTabBarController setSelectedIndex:
-[12-07 02:49:02] [hook] SSTabBarController setViewControllers: (只记录)
-[12-07 02:49:02] [hook] VePlayerSettingManager getSettingValueWithKey:
-[12-07 02:49:02] [hook] -[TTVideoCacheManager setMaxSize:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoCacheManager setTotalSize:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheSize:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheAge:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineLocalServerConfigure setCacheDirMaxCacheSize:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineLocalServerConfigure setPreloadParallelNum:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineLocalServerConfigure setMaxFileMemCacheSize:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineLocalServerConfigure setSessionCacheIntervalMs:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineOwnPlayer setCacheMaxSeconds:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineOwnPlayer setCacheFileMode:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineOwnPlayer setEnableRangeCacheDuration:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineOwnPlayer setPrepareMaxCachesMs:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineLoadCacheInfo setCacheSize:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineLoadCacheInfo setPreloadSize:] -> fixed
-[12-07 02:49:02] [hook] -[_TTVideoEnginePreloadTrackItem setCacheSize:] -> fixed
-[12-07 02:49:02] [hook] -[_TTVideoEnginePreloadTrackItem setPreloadSize:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineLocalServerTaskInfo setPreloadSize:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineStrategyMedia setPreloadSize:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineStrategyMediaUrlItem setPreloadSize:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineURLInfo setPreloadSize:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEnginePreloaderURLItem setPreloadSize:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEnginePreloaderVideoModelItem setPreloadSize:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEnginePreloaderVidItem setPreloadSize:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadAllTs:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadFirstTs:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineOwnPlayer setEnableIndexCache:] -> fixed
-[12-07 02:49:02] [hook] -[TTVideoEngineOwnPlayer setEnablePlayerPreloadGear:] -> fixed
-[12-07 02:49:02] [hook] TTVideoCacheManager setCacheParameter:maxSize: -> 0
-[12-07 02:49:02] [hook] presentViewController:animated:completion:
-[12-07 02:49:02] [hook] -[SSReadingAdSplashService shouldShowSplashAd] -> fixed
-[12-07 02:49:02] [hook] -[SSReadingAdSplashService shouldShowSplashAdAtHotLaunchByThirdParty] -> fixed
-[12-07 02:49:02] ===== hooks installed =====
-[12-07 02:49:03] SETVCS n=3: [SSVideoSeriesFeedViewController/-] [FQTheaterViewController/-] [SSMyUser637ViewController/-]
-[12-07 02:49:03] VCS n=3: [0 SSVideoSeriesFeedViewController/首页] [1 FQTheaterViewController/剧场] [2 SSMyUser637ViewController/我的]
-[12-07 02:49:05] TABBUTTONS n=3 cls=UITabBarButton
-[12-07 02:49:05] HIDE mall button idx=2 cls=UITabBarButton
-[12-07 02:49:12] JANITOR purged IESWebCache (21.2 MB)
-[12-07 02:49:12] JANITOR purged cronet (17.3 MB)
-[12-07 02:49:12] JANITOR total freed 38.5 MB
+[12-07 02:57:39] ===== HongguoClean v5 start (bundle=com.phoenix.video) =====
+[12-07 02:57:39] [hook] SSTabBar layoutSubviews
+[12-07 02:57:39] [hook] SSTabBar setItems:
+[12-07 02:57:39] [hook] SSTabBar setItems:animated:
+[12-07 02:57:39] [hook] SSTabBarController setSelectedIndex:
+[12-07 02:57:39] [hook] SSTabBarController setViewControllers: (只记录)
+[12-07 02:57:39] [hook] VePlayerSettingManager getSettingValueWithKey:
+[12-07 02:57:39] [hook] -[TTVideoCacheManager setMaxSize:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoCacheManager setTotalSize:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheSize:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheAge:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineLocalServerConfigure setCacheDirMaxCacheSize:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineLocalServerConfigure setPreloadParallelNum:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineLocalServerConfigure setMaxFileMemCacheSize:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineLocalServerConfigure setSessionCacheIntervalMs:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineOwnPlayer setCacheMaxSeconds:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineOwnPlayer setCacheFileMode:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineOwnPlayer setEnableRangeCacheDuration:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineOwnPlayer setPrepareMaxCachesMs:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineLoadCacheInfo setCacheSize:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineLoadCacheInfo setPreloadSize:] -> fixed
+[12-07 02:57:39] [hook] -[_TTVideoEnginePreloadTrackItem setCacheSize:] -> fixed
+[12-07 02:57:39] [hook] -[_TTVideoEnginePreloadTrackItem setPreloadSize:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineLocalServerTaskInfo setPreloadSize:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineStrategyMedia setPreloadSize:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineStrategyMediaUrlItem setPreloadSize:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineURLInfo setPreloadSize:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEnginePreloaderURLItem setPreloadSize:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEnginePreloaderVideoModelItem setPreloadSize:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEnginePreloaderVidItem setPreloadSize:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadAllTs:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadFirstTs:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineOwnPlayer setEnableIndexCache:] -> fixed
+[12-07 02:57:39] [hook] -[TTVideoEngineOwnPlayer setEnablePlayerPreloadGear:] -> fixed
+[12-07 02:57:39] [hook] TTVideoCacheManager setCacheParameter:maxSize: -> 0
+[12-07 02:57:39] [hook] presentViewController:animated:completion:
+[12-07 02:57:39] [hook] -[SSReadingAdSplashService shouldShowSplashAd] -> fixed
+[12-07 02:57:39] [hook] -[SSReadingAdSplashService shouldShowSplashAdAtHotLaunchByThirdParty] -> fixed
+[12-07 02:57:39] ===== hooks installed =====
+[12-07 02:57:42] SETVCS n=3: [SSVideoSeriesFeedViewController/-] [FQTheaterViewController/-] [SSMyUser637ViewController/-]
+[12-07 02:57:42] VCS n=3: [0 SSVideoSeriesFeedViewController/首页] [1 FQTheaterViewController/剧场] [2 SSMyUser637ViewController/我的]
+[12-07 02:57:54] ===== HongguoClean v5 start (bundle=com.phoenix.video) =====
+[12-07 02:57:54] [hook] SSTabBar layoutSubviews
+[12-07 02:57:54] [hook] SSTabBar setItems:
+[12-07 02:57:54] [hook] SSTabBar setItems:animated:
+[12-07 02:57:54] [hook] SSTabBarController setSelectedIndex:
+[12-07 02:57:54] [hook] SSTabBarController setViewControllers: (只记录)
+[12-07 02:57:54] [hook] VePlayerSettingManager getSettingValueWithKey:
+[12-07 02:57:54] [hook] -[TTVideoCacheManager setMaxSize:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoCacheManager setTotalSize:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheSize:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheAge:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineLocalServerConfigure setCacheDirMaxCacheSize:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineLocalServerConfigure setPreloadParallelNum:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineLocalServerConfigure setMaxFileMemCacheSize:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineLocalServerConfigure setSessionCacheIntervalMs:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineOwnPlayer setCacheMaxSeconds:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineOwnPlayer setCacheFileMode:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineOwnPlayer setEnableRangeCacheDuration:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineOwnPlayer setPrepareMaxCachesMs:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineLoadCacheInfo setCacheSize:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineLoadCacheInfo setPreloadSize:] -> fixed
+[12-07 02:57:54] [hook] -[_TTVideoEnginePreloadTrackItem setCacheSize:] -> fixed
+[12-07 02:57:54] [hook] -[_TTVideoEnginePreloadTrackItem setPreloadSize:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineLocalServerTaskInfo setPreloadSize:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineStrategyMedia setPreloadSize:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineStrategyMediaUrlItem setPreloadSize:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineURLInfo setPreloadSize:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEnginePreloaderURLItem setPreloadSize:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEnginePreloaderVideoModelItem setPreloadSize:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEnginePreloaderVidItem setPreloadSize:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadAllTs:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadFirstTs:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineOwnPlayer setEnableIndexCache:] -> fixed
+[12-07 02:57:54] [hook] -[TTVideoEngineOwnPlayer setEnablePlayerPreloadGear:] -> fixed
+[12-07 02:57:54] [hook] TTVideoCacheManager setCacheParameter:maxSize: -> 0
+[12-07 02:57:54] [hook] presentViewController:animated:completion:
+[12-07 02:57:54] [hook] -[SSReadingAdSplashService shouldShowSplashAd] -> fixed
+[12-07 02:57:54] [hook] -[SSReadingAdSplashService shouldShowSplashAdAtHotLaunchByThirdParty] -> fixed
+[12-07 02:57:54] ===== hooks installed =====
+[12-07 02:57:55] SETVCS n=3: [SSVideoSeriesFeedViewController/-] [FQTheaterViewController/-] [SSMyUser637ViewController/-]
+[12-07 02:57:55] VCS n=3: [0 SSVideoSeriesFeedViewController/首页] [1 FQTheaterViewController/剧场] [2 SSMyUser637ViewController/我的]
+[12-07 02:57:58] TABBUTTONS n=3 cls=UITabBarButton
+[12-07 02:57:58] ITEMS n=3:首页|剧场|我的
+[12-07 02:57:58] HIDE mall button idx=2 cls=UITabBarButton items=3 btns=3
+[12-07 02:58:02] JANITOR purged cronet (14.4 MB)
+[12-07 02:58:02] JANITOR total freed 14.4 MB
+[12-07 02:58:06] ===== HongguoClean v5 start (bundle=com.phoenix.video) =====
+[12-07 02:58:06] [hook] SSTabBar layoutSubviews
+[12-07 02:58:06] [hook] SSTabBar setItems:
+[12-07 02:58:06] [hook] SSTabBar setItems:animated:
+[12-07 02:58:06] [hook] SSTabBarController setSelectedIndex:
+[12-07 02:58:06] [hook] SSTabBarController setViewControllers: (只记录)
+[12-07 02:58:06] [hook] VePlayerSettingManager getSettingValueWithKey:
+[12-07 02:58:06] [hook] -[TTVideoCacheManager setMaxSize:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoCacheManager setTotalSize:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheSize:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheAge:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineLocalServerConfigure setCacheDirMaxCacheSize:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineLocalServerConfigure setPreloadParallelNum:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineLocalServerConfigure setMaxFileMemCacheSize:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineLocalServerConfigure setSessionCacheIntervalMs:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineOwnPlayer setCacheMaxSeconds:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineOwnPlayer setCacheFileMode:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineOwnPlayer setEnableRangeCacheDuration:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineOwnPlayer setPrepareMaxCachesMs:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineLoadCacheInfo setCacheSize:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineLoadCacheInfo setPreloadSize:] -> fixed
+[12-07 02:58:06] [hook] -[_TTVideoEnginePreloadTrackItem setCacheSize:] -> fixed
+[12-07 02:58:06] [hook] -[_TTVideoEnginePreloadTrackItem setPreloadSize:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineLocalServerTaskInfo setPreloadSize:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineStrategyMedia setPreloadSize:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineStrategyMediaUrlItem setPreloadSize:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineURLInfo setPreloadSize:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEnginePreloaderURLItem setPreloadSize:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEnginePreloaderVideoModelItem setPreloadSize:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEnginePreloaderVidItem setPreloadSize:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadAllTs:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadFirstTs:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineOwnPlayer setEnableIndexCache:] -> fixed
+[12-07 02:58:06] [hook] -[TTVideoEngineOwnPlayer setEnablePlayerPreloadGear:] -> fixed
+[12-07 02:58:06] [hook] TTVideoCacheManager setCacheParameter:maxSize: -> 0
+[12-07 02:58:06] [hook] presentViewController:animated:completion:
+[12-07 02:58:06] [hook] -[SSReadingAdSplashService shouldShowSplashAd] -> fixed
+[12-07 02:58:06] [hook] -[SSReadingAdSplashService shouldShowSplashAdAtHotLaunchByThirdParty] -> fixed
+[12-07 02:58:06] ===== hooks installed =====
+[12-07 02:58:07] SETVCS n=4: [SSVideoSeriesFeedViewController/-] [FQTheaterViewController/-] [FQMSEcomXTabMallViewController/-] [SSMyUser637ViewController/-]
+[12-07 02:58:07] VCS n=4: [0 SSVideoSeriesFeedViewController/首页] [1 FQTheaterViewController/剧场] [2 FQMSEcomXTabMallViewController/商城] [3 SSMyUser637ViewController/我的]
+[12-07 02:58:07] TABBUTTONS n=4 cls=UITabBarButton
+[12-07 02:58:07] ITEMS n=4:首页|剧场|商城|我的
+[12-07 02:58:07] HIDE mall button idx=2 cls=UITabBarButton items=4 btns=4
+[12-07 02:58:15] BLOCK select mall tab (2)
+[12-07 02:58:21] BLOCK select mall tab (2)
+[12-07 02:58:27] BLOCK select mall tab (2)
+[12-07 02:58:30] BLOCK select mall tab (2)
+[12-07 02:59:19] ===== HongguoClean v5 start (bundle=com.phoenix.video) =====
+[12-07 02:59:19] [hook] SSTabBar layoutSubviews
+[12-07 02:59:19] [hook] SSTabBar setItems:
+[12-07 02:59:19] [hook] SSTabBar setItems:animated:
+[12-07 02:59:19] [hook] SSTabBarController setSelectedIndex:
+[12-07 02:59:19] [hook] SSTabBarController setViewControllers: (只记录)
+[12-07 02:59:19] [hook] VePlayerSettingManager getSettingValueWithKey:
+[12-07 02:59:19] [hook] -[TTVideoCacheManager setMaxSize:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoCacheManager setTotalSize:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheSize:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheAge:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineLocalServerConfigure setCacheDirMaxCacheSize:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineLocalServerConfigure setPreloadParallelNum:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineLocalServerConfigure setMaxFileMemCacheSize:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineLocalServerConfigure setSessionCacheIntervalMs:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineOwnPlayer setCacheMaxSeconds:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineOwnPlayer setCacheFileMode:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineOwnPlayer setEnableRangeCacheDuration:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineOwnPlayer setPrepareMaxCachesMs:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineLoadCacheInfo setCacheSize:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineLoadCacheInfo setPreloadSize:] -> fixed
+[12-07 02:59:19] [hook] -[_TTVideoEnginePreloadTrackItem setCacheSize:] -> fixed
+[12-07 02:59:19] [hook] -[_TTVideoEnginePreloadTrackItem setPreloadSize:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineLocalServerTaskInfo setPreloadSize:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineStrategyMedia setPreloadSize:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineStrategyMediaUrlItem setPreloadSize:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineURLInfo setPreloadSize:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEnginePreloaderURLItem setPreloadSize:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEnginePreloaderVideoModelItem setPreloadSize:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEnginePreloaderVidItem setPreloadSize:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadAllTs:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadFirstTs:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineOwnPlayer setEnableIndexCache:] -> fixed
+[12-07 02:59:19] [hook] -[TTVideoEngineOwnPlayer setEnablePlayerPreloadGear:] -> fixed
+[12-07 02:59:19] [hook] TTVideoCacheManager setCacheParameter:maxSize: -> 0
+[12-07 02:59:19] [hook] presentViewController:animated:completion:
+[12-07 02:59:19] [hook] -[SSReadingAdSplashService shouldShowSplashAd] -> fixed
+[12-07 02:59:19] [hook] -[SSReadingAdSplashService shouldShowSplashAdAtHotLaunchByThirdParty] -> fixed
+[12-07 02:59:19] ===== hooks installed =====
+[12-07 02:59:20] SETVCS n=4: [SSVideoSeriesFeedViewController/-] [FQTheaterViewController/-] [FQMSEcomXTabMallViewController/-] [SSMyUser637ViewController/-]
+[12-07 02:59:20] VCS n=4: [0 SSVideoSeriesFeedViewController/首页] [1 FQTheaterViewController/剧场] [2 FQMSEcomXTabMallViewController/商城] [3 SSMyUser637ViewController/我的]
+[12-07 02:59:20] TABBUTTONS n=4 cls=UITabBarButton
+[12-07 02:59:20] ITEMS n=4:首页|剧场|商城|我的
+[12-07 02:59:20] HIDE mall button idx=2 cls=UITabBarButton items=4 btns=4
+[12-07 02:59:26] BLOCK select mall tab (2)
+[12-07 02:59:27] BLOCK select mall tab (2)
+[12-07 02:59:32] BLOCK select mall tab (2)
+[12-07 02:59:34] BLOCK select mall tab (2)
