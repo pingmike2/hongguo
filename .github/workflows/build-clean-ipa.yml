@@ -1,6 +1,7 @@
 name: Build Clean IPA
 
-# 自动把 7.35 Release 里的原始 IPA 打上 Clean.dylib 补丁并发布到 `7.35-clean`
+# 把 7.35 Release 里的原始 IPA 打上 Clean.dylib 补丁，发布到 `7.35-clean`
+# 全程 GitHub Actions（ubuntu-latest）完成，不依赖任何服务器/macOS
 on:
   workflow_dispatch:
     inputs:
@@ -24,43 +25,50 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-13
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
-      - name: Env
+      - name: Toolchain
         run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang lld zip unzip python3 || true
+          clang --version | head -1
+          ld64.lld --version || true
           df -h /
-          xcrun --sdk iphoneos --show-sdk-version
-          python3 -V
+
+      - name: Fetch iOS SDK
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none --no-checkout --depth 1 https://github.com/theos/sdks.git sdk-repo
+          cd sdk-repo
+          git sparse-checkout init --cone
+          git sparse-checkout set iPhoneOS16.5.sdk
+          git checkout
+          du -sh iPhoneOS16.5.sdk
 
       - name: Compile Clean.dylib
         run: |
           set -euo pipefail
           mkdir -p build
-          SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
-          xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=14.0 \
-            -fobjc-arc -O2 -dynamiclib \
-            -isysroot "$SDK" \
+          SDK="$PWD/sdk-repo/iPhoneOS16.5.sdk"
+          clang -target arm64-apple-ios14.0 -isysroot "$SDK" \
+            -fobjc-arc -O2 -dynamiclib -fuse-ld=lld \
             -framework Foundation -framework UIKit \
             -install_name @executable_path/Frameworks/Clean.dylib \
             -o build/Clean.dylib src/Clean.m
-          lipo -info build/Clean.dylib
-          # dylib 也要有签名，TrollStore 装的时候会整体重签，这里先 ad-hoc 兜底
-          codesign --force --sign - build/Clean.dylib || true
+          ls -l build/Clean.dylib
+          file build/Clean.dylib
 
       - name: Download base IPA
         run: |
           set -euo pipefail
           URL="${{ github.event.inputs.base_url }}"
           if [ -z "$URL" ]; then URL="https://github.com/pingmike2/hongguo/releases/download/7.35/_7.3.5.ipa"; fi
-          echo "BASE_URL=$URL" >> "$GITHUB_ENV"
           curl -fL --retry 3 -o base.ipa "$URL"
           ls -l base.ipa
-
-      - name: Install ldid
-        run: brew install ldid || echo "ldid 装不上，跳过签名（TrollStore 安装时会整体重签）"
 
       - name: Inject dylib and repack
         run: |
@@ -69,7 +77,6 @@ jobs:
           unzip -q base.ipa -d work
 
           APP="$(ls -d work/Payload/*.app | head -n1)"
-          [ -n "$APP" ] || { echo "no .app in Payload"; exit 1; }
           EXEC="$(python3 -c "import plistlib,sys;print(plistlib.load(open(sys.argv[1],'rb'))['CFBundleExecutable'])" "$APP/Info.plist")"
           echo "APP=$APP EXEC=$EXEC"
           test -f "$APP/$EXEC"
@@ -89,17 +96,17 @@ jobs:
           print('plist ok', d.get('CFBundleIdentifier'))
           PY
 
-          otool -l "$APP/$EXEC" | grep -c 'Frameworks/Clean.dylib'
-
-          # ad-hoc 签名：写 LC_CODE_SIGNATURE，TrollStore 安装时还会再重签一遍
-          if command -v ldid >/dev/null 2>&1; then
-            ldid -S "$APP/$EXEC"
-            ldid -S "$APP/Frameworks/Clean.dylib"
+          # 可选：装上 ldid 就做 ad-hoc 签名（TrollStore 安装时还会再整体重签一次）
+          if sudo apt-get install -y -qq ldid >/dev/null 2>&1; then
+            ldid -S "$APP/$EXEC" && echo "ldid signed main"
+            ldid -S "$APP/Frameworks/Clean.dylib" && echo "ldid signed dylib"
+          else
+            echo "no ldid: 跳过签名，TrollStore 安装时会重签"
           fi
 
           ( cd work && zip -q -r -1 -y "../hongguo_7.3.5_clean.ipa" Payload )
           ls -l hongguo_7.3.5_clean.ipa
-          shasum -a 256 hongguo_7.3.5_clean.ipa
+          sha256sum hongguo_7.3.5_clean.ipa
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
@@ -107,7 +114,7 @@ jobs:
           tag_name: ${{ github.event.inputs.tag || '7.35-clean' }}
           name: ${{ github.event.inputs.tag || '7.35-clean' }}
           body: |
-            红果短剧 7.3.5 精简版（底部商城 tab 移除 / 关闭播放缓存 / 屏蔽广告弹窗）
-            由 GitHub Actions 从 7.35 原始 IPA 自动注入 Clean.dylib 生成。
+            红果短剧 7.3.5 精简版：底部商城 tab 移除 / 关闭播放缓存 / 屏蔽广告与升级弹窗。
+            由 GitHub Actions 从 7.35 原始包自动注入 Clean.dylib 生成，未使用任何服务器。
           files: hongguo_7.3.5_clean.ipa
           fail_on_unmatched_files: true
