@@ -1,0 +1,61 @@
+name: Build Clean.dylib
+
+# 只编译 Clean.dylib 并挂到 7.35-clean Release —— 配合 TrollFools 直接注入 App Store 版红果
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - ".github/workflows/build-dylib.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang lld || true
+          clang --version | head -1
+
+      - name: Fetch iOS SDK
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none --no-checkout --depth 1 https://github.com/theos/sdks.git sdk-repo
+          cd sdk-repo
+          git sparse-checkout init --cone
+          git sparse-checkout set iPhoneOS16.5.sdk
+          git checkout
+
+      - name: Compile Clean.dylib
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          SDK="$PWD/sdk-repo/iPhoneOS16.5.sdk"
+          clang -target arm64-apple-ios14.0 -isysroot "$SDK" \
+            -fobjc-arc -O2 -dynamiclib -fuse-ld=lld \
+            -framework Foundation -framework UIKit \
+            -install_name @executable_path/Frameworks/Clean.dylib \
+            -o build/Clean.dylib src/Clean.m
+          ls -l build/Clean.dylib
+          file build/Clean.dylib
+          sha256sum build/Clean.dylib
+
+      - name: Publish dylib
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: 7.35-clean
+          name: 7.35-clean
+          body: |
+            红果短剧 7.3.5 精简版。
+            `Clean.dylib` 可直接用 TrollFools 注入 App Store 版；`hongguo_7.3.5_clean.ipa` 是打包好的整包。
+          files: build/Clean.dylib
+          fail_on_unmatched_files: true

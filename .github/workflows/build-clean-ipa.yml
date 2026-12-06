@@ -116,7 +116,5 @@ jobs:
           body: |
             红果短剧 7.3.5 精简版：底部商城 tab 移除 / 关闭播放缓存 / 屏蔽广告与升级弹窗。
             由 GitHub Actions 从 7.35 原始包自动注入 Clean.dylib 生成，未使用任何服务器。
-          files: |
-            hongguo_7.3.5_clean.ipa
-            build/Clean.dylib
+          files: hongguo_7.3.5_clean.ipa
           fail_on_unmatched_files: true
