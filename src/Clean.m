@@ -65,6 +65,7 @@ static void loadCfg(void) {
         @"BlockPopupPatterns"   : @[@"SplashAd", @"Interstitial", @"RewardAd", @"BDInstallPopup",
                                     @"InstallPop", @"UpdatePop", @"GuidePop", @"UpgradePop", @"AdPop"],
         @"DumpRuntime"          : @NO,
+        @"UnlockVIP"            : @YES,
     } mutableCopy];
     NSString *p = [gDocs stringByAppendingPathComponent:@"Clean.plist"];
     NSDictionary *user = [NSDictionary dictionaryWithContentsOfFile:p];
@@ -74,9 +75,10 @@ static void loadCfg(void) {
 
 #pragma mark - 通用 hook 工具
 
-typedef enum { RetVoid = 0, RetBoolNO = 1 } RetKind;
+typedef enum { RetVoid = 0, RetBoolNO = 1, RetBoolYES = 2 } RetKind;
 static void impRetVoid(id s, SEL c) { (void)s; (void)c; }
 static BOOL impRetNO(id s, SEL c) { (void)s; (void)c; return NO; }
+static BOOL impRetYES2(id s, SEL c) { (void)s; (void)c; return YES; }
 
 static BOOL forceReturnKind(const char *clsName, const char *selName, RetKind kind) {
     Class c = objc_getClass(clsName);
@@ -84,8 +86,9 @@ static BOOL forceReturnKind(const char *clsName, const char *selName, RetKind ki
     Method m = class_getInstanceMethod(c, sel_registerName(selName));
     if (!m) return NO;
     IMP old = method_getImplementation(m);
-    if (old == (IMP)impRetVoid || old == (IMP)impRetNO) return YES;
-    method_setImplementation(m, kind == RetVoid ? (IMP)impRetVoid : (IMP)impRetNO);
+    if (old == (IMP)impRetVoid || old == (IMP)impRetNO || old == (IMP)impRetYES2) return YES;
+    IMP nimp = (kind == RetVoid) ? (IMP)impRetVoid : (kind == RetBoolYES ? (IMP)impRetYES2 : (IMP)impRetNO);
+    method_setImplementation(m, nimp);
     cleanLog(@"[hook] -[%s %s] -> fixed", clsName, selName);
     return YES;
 }
@@ -560,6 +563,194 @@ static void installPopupHooks(void) {
     forceReturnKind("SSReadingAdSplashService", "shouldShowSplashAdAtHotLaunchByThirdParty", RetBoolNO);
 }
 
+
+#pragma mark - 4. 本地 VIP / 去广告（移植自 KAlert 5.0.2 的思路，去掉它自带的公告弹窗）
+
+static void impRetVoidQuiet(id s, SEL c) { (void)s; (void)c; }
+
+static BOOL containsAny(NSString *hay, NSArray *needles) {
+    for (NSString *n in needles) if ([hay rangeOfString:n].location != NSNotFound) return YES;
+    return NO;
+}
+
+static NSArray *vipYesKeys(void) {
+    static NSArray *a;
+    if (!a) a = @[@"isvip", @"is_vip", @"unionvip", @"ad_vip", @"adfree", @"ad_free", @"free_ad",
+                  @"subvip", @"hasany", @"vippower", @"is_vip_member", @"isvipmember", @"isvipuser",
+                  @"isvipvalid", @"isvipever", @"issvvip", @"svip"];
+    return a;
+}
+static NSArray *adNoKeys(void) {
+    static NSArray *a;
+    if (!a) a = @[@"showad", @"needad", @"enablead", @"chapterendad", @"shouldshowad", @"canshowad",
+                  @"isadshow", @"adshow", @"shouldrequestad", @"allowad", @"isopenad", @"adopen",
+                  @"isplayad", @"enablefeedad"];
+    return a;
+}
+
+// 只对主 App image 里的类动手，绝不碰系统类
+static BOOL classIsInApp(Class c) {
+    const char *img = class_getImageName(c);
+    if (!img) return NO;
+    NSString *p = [NSString stringWithUTF8String:img];
+    NSString *bid = [[NSBundle mainBundle] bundleIdentifier];
+    return [p containsString:@"/Eggplant.app/"] || [p containsString:bid ?: @"Eggplant"];
+}
+
+static int genericPatchNamed(BOOL log) {
+    int n = objc_getClassList(NULL, 0);
+    if (n <= 0) return 0;
+    Class *classes = (Class *)malloc(sizeof(Class) * n);
+    n = objc_getClassList(classes, n);
+    int hooked = 0;
+    for (int i = 0; i < n; i++) {
+        Class c = classes[i];
+        if (!classIsInApp(c)) continue;
+        NSString *cname = NSStringFromClass(c);
+        if ([cname hasPrefix:@"Clean"] || [cname containsString:@"KAlert"]) continue;
+        unsigned int mc = 0;
+        Method *ms = class_copyMethodList(c, &mc);
+        if (!ms) continue;
+        for (unsigned int k = 0; k < mc; k++) {
+            SEL sel = method_getName(ms[k]);
+            const char *nm = sel_getName(sel);
+            if (!nm || strchr(nm, ':')) continue;                 // 只要无参 getter
+            const char *enc = method_getTypeEncoding(ms[k]);
+            if (!enc || (enc[0] != 'B' && enc[0] != 'c')) continue;
+            NSString *low = [[NSString stringWithUTF8String:nm] lowercaseString];
+            BOOL wantYes = containsAny(low, vipYesKeys());
+            BOOL wantNo = containsAny(low, adNoKeys());
+            if (!wantYes && !wantNo) continue;
+            IMP cur = method_getImplementation(ms[k]);
+            if (cur == (IMP)impRetYES2 || cur == (IMP)impRetNO) continue;
+            method_setImplementation(ms[k], wantYes ? (IMP)impRetYES2 : (IMP)impRetNO);
+            hooked++;
+            if (log && hooked <= 40)
+                cleanLog(@"VIPGEN -[%@ %s] -> %@", cname, nm, wantYes ? @"YES" : @"NO");
+        }
+        free(ms);
+    }
+    free(classes);
+    if (log) cleanLog(@"VIPGEN total=%d", hooked);
+    return hooked;
+}
+
+// 具名类（红果里 SSUser 等确实存在，写死一份更稳）
+static void specificVipHooks(void) {
+    const char *yesCls[] = {"SSUser", "SSUserVipInfo", "SSUserInfo", NULL};
+    const char *yesSel[] = {"isVip", "is_vip", "is_unionVip", "is_ad_vip", "isAdFreeSubVip",
+                            "isPublishSubVip", "isShortStroySubVip", "hasAnySubVip",
+                            "ownFreePubVipCard", "isVipValid", NULL};
+    for (int c = 0; yesCls[c]; c++) {
+        Class cls = objc_getClass(yesCls[c]);
+        if (!cls) continue;
+        for (int k = 0; yesSel[k]; k++) {
+            Method m = class_getInstanceMethod(cls, sel_registerName(yesSel[k]));
+            if (!m) continue;
+            const char *enc = method_getTypeEncoding(m);
+            if (enc && (enc[0] == 'B' || enc[0] == 'c'))
+                method_setImplementation(m, (IMP)impRetYES2);
+        }
+    }
+    forceReturnKind("SSUserCenterVIPSectionViewModel", "isModelDisable", RetBoolNO);
+    forceReturnKind("SSAudioPlayInspireAdManager", "isEnable", RetBoolNO);
+    forceReturnKind("SSAdVideoPatchAdapterImpl", "isAdFreeByVip", RetBoolYES);
+    forceReturnKind("SSAdTopViewManager", "isAdFreeByVip", RetBoolYES);
+}
+
+// NSUserDefaults 层：vip 相关键返回 YES，广告相关键返回 NO
+static IMP gOrigBoolForKey = NULL;
+static BOOL myBoolForKey(id self, SEL _cmd, NSString *key) {
+    if (gOrigBoolForKey && cfgBool(@"UnlockVIP", YES) && [key isKindOfClass:[NSString class]]) {
+        NSString *k = [key lowercaseString];
+        if (containsAny(k, @[@"isvip", @"is_vip", @"svip", @"unionvip", @"adfree", @"ad_free", @"free_ad"])) return YES;
+        if (containsAny(k, @[@"showad", @"needad", @"enablead", @"adopen", @"ad_switch"])) return NO;
+    }
+    if (!gOrigBoolForKey) return NO;
+    return ((BOOL(*)(id, SEL, NSString*))gOrigBoolForKey)(self, _cmd, key);
+}
+
+// JSON 层：把服务端下发的 vip:false / expire_time 改掉
+static IMP gOrigJSON = NULL;
+static NSArray *jsonRules(void) {
+    static NSArray *rules;
+    if (!rules) rules = @[
+        @[@"(\"is_vip\"\\s*:\\s*)false", @"$1true"],
+        @[@"(\"isVip\"\\s*:\\s*)false", @"$1true"],
+        @[@"(\"isVIP\"\\s*:\\s*)false", @"$1true"],
+        @[@"(\"is_unionVip\"\\s*:\\s*)false", @"$1true"],
+        @[@"(\"is_ad_vip\"\\s*:\\s*)false", @"$1true"],
+        @[@"(\"isAdFreeSubVip\"\\s*:\\s*)false", @"$1true"],
+        @[@"(\"isPublishSubVip\"\\s*:\\s*)false", @"$1true"],
+        @[@"(\"isShortStroySubVip\"\\s*:\\s*)false", @"$1true"],
+        @[@"(\"hasAnySubVip\"\\s*:\\s*)false", @"$1true"],
+        @[@"(\"ownFreePubVipCard\"\\s*:\\s*)false", @"$1true"],
+        @[@"(\"free_ad\"\\s*:\\s*)false", @"$1true"],
+        @[@"(\"ad_free\"\\s*:\\s*)false", @"$1true"],
+        @[@"(\"is_vip\"\\s*:\\s*)0", @"$1true"],
+        @[@"(\"isVip\"\\s*:\\s*)0", @"$1true"],
+        @[@"(\"expire_time\"\\s*:\\s*)\\d+", @"$14102444800"],
+    ];
+    static NSArray *compiled;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        NSMutableArray *a = [NSMutableArray array];
+        for (NSArray *r in rules) {
+            NSRegularExpression *re = [NSRegularExpression regularExpressionWithPattern:r[0] options:0 error:nil];
+            if (re) [a addObject:@[re, r[1]]];
+        }
+        compiled = [a copy];
+    });
+    return compiled;
+}
+
+static NSString *jsonPatch(NSString *s) {
+    BOOL hit = NO;
+    for (NSArray *r in jsonRules()) {
+        NSRegularExpression *re = r[0];
+        if ([re numberOfMatchesInString:s options:0 range:NSMakeRange(0, s.length)] > 0) {
+            s = [re stringByReplacingMatchesInString:s options:0 range:NSMakeRange(0, s.length) withTemplate:r[1]];
+            hit = YES;
+        }
+    }
+    return hit ? s : nil;
+}
+
+static id myJSON(id self, SEL _cmd, NSData *data, NSJSONReadingOptions opt, NSError **err) {
+    if (!gOrigJSON) return nil;
+    id r = ((id(*)(id, SEL, NSData*, NSJSONReadingOptions, NSError**))gOrigJSON)(self, _cmd, data, opt, err);
+    if (!cfgBool(@"UnlockVIP", YES) || !data || data.length < 8 || data.length > 4 * 1024 * 1024) return r;
+    NSString *s = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+    if (!s || (![s containsString:@"vip"] && ![s containsString:@"expire_time"])) return r;
+    NSString *patched = jsonPatch(s);
+    if (!patched) return r;
+    NSData *nd = [patched dataUsingEncoding:NSUTF8StringEncoding];
+    cleanLogOnce(@"jsonpatch", @"JSONPATCH applied (%.1f KB)", data.length / 1024.0);
+    return ((id(*)(id, SEL, NSData*, NSJSONReadingOptions, NSError**))gOrigJSON)(self, _cmd, nd, opt, err);
+}
+
+static void installVipHooks(void) {
+    if (!cfgBool(@"UnlockVIP", YES)) return;
+    static BOOL installed = NO;
+    if (installed) return;
+    installed = YES;
+    specificVipHooks();
+    Class ud = objc_getClass("NSUserDefaults");
+    if (ud) {
+        Method m = class_getInstanceMethod(ud, @selector(boolForKey:));
+        if (m) { gOrigBoolForKey = method_setImplementation(m, (IMP)myBoolForKey);
+                 cleanLog(@"[hook] NSUserDefaults boolForKey:"); }
+    }
+    Class js = objc_getClass("NSJSONSerialization");
+    if (js) {
+        Method m = class_getClassMethod(js, @selector(JSONObjectWithData:options:error:));
+        if (m) { gOrigJSON = method_setImplementation(m, (IMP)myJSON);
+                 cleanLog(@"[hook] NSJSONSerialization JSONObjectWithData:options:error:"); }
+    }
+    int n = genericPatchNamed(YES);
+    cleanLog(@"VIP install done, generic=%d", n);
+}
+
 #pragma mark - 启动
 
 __attribute__((constructor)) static void initClean(void) {
@@ -567,8 +758,9 @@ __attribute__((constructor)) static void initClean(void) {
         gDocs = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject];
         gLogPath = [gDocs stringByAppendingPathComponent:@"Clean.log"];
         loadCfg();
-        cleanLog(@"===== HongguoClean v8 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
+        cleanLog(@"===== HongguoClean v9 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
         installTabHooks();
+        installVipHooks();
         installCacheHooks();
         installPopupHooks();
         cleanLog(@"===== hooks installed =====");
@@ -584,7 +776,15 @@ __attribute__((constructor)) static void initClean(void) {
         timer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
         dispatch_source_set_timer(timer, dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC),
                                   2 * NSEC_PER_SEC, 1 * NSEC_PER_SEC);
-        dispatch_source_set_event_handler(timer, ^{ @autoreleasepool { applyMallHidden(); reflowBars(); purgeCacheDirs(); } });
+        dispatch_source_set_event_handler(timer, ^{
+            @autoreleasepool {
+                static int tick = 0; tick++;
+                applyMallHidden(); reflowBars();
+                if (tick % 2 == 0) purgeCacheDirs();
+                if (cfgBool(@"UnlockVIP", YES) && (tick < 180 ? (tick % 5 == 0) : (tick % 30 == 0)))
+                    genericPatchNamed(NO);
+            }
+        });
         dispatch_resume(timer);
     }
 }
