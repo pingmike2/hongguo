@@ -291,37 +291,22 @@ static void hideMallEntries(void) {
 }
 
 
-// 按钮组重新均分：把「商城」腾出来的槽位还给其余图标，恢复原生三等分
+// 按钮组重新均分：按类名分组（UITabBarButton / SSTabBarTextButton 各自一组），
+// 不依赖父视图尺寸猜测，直接以 tabBar 宽度做 n 等分。
 static BOOL gInReflow = NO;
-static void reflowGroup(UIView *p) {
-    CGFloat W = p.bounds.size.width;
-    if (W < p.window.bounds.size.width * 0.85) return;
-    if (p.bounds.size.height < 40 || p.bounds.size.height > 100) return;
-    NSMutableArray *btns = [NSMutableArray array];
-    for (UIView *c in p.subviews) {
-        if (c.hidden || c.alpha < 0.05) continue;
-        const char *cn = class_getName([c class]);
-        BOOL isBtn = (strstr(cn, "Button") || strstr(cn, "Item"));
-        if (isBtn && c.frame.size.width > 2 && c.frame.size.height > 10) [btns addObject:c];
+
+static void collectButtons(UIView *v, NSMutableDictionary *groups, int depth) {
+    if (!v || depth > 8) return;
+    const char *cn = class_getName([v class]);
+    if (strstr(cn, "Button")) {
+        NSString *k = [NSString stringWithUTF8String:cn];
+        NSMutableArray *arr = groups[k];
+        if (!arr) { arr = [NSMutableArray array]; groups[k] = arr; }
+        [arr addObject:v];
     }
-    if (btns.count < 2 || btns.count > 6) return;
-    [btns sortUsingComparator:^NSComparisonResult(UIView *a, UIView *b) {
-        return a.frame.origin.x <= b.frame.origin.x ? NSOrderedAscending : NSOrderedDescending;
-    }];
-    CGFloat w = W / btns.count;
-    for (NSUInteger i = 0; i < btns.count; i++) {
-        UIView *b = btns[i];
-        CGFloat wantX = i * w;
-        if (fabs(b.frame.origin.x - wantX) > 0.5 || fabs(b.frame.size.width - w) > 0.5) {
-            CGRect f = b.frame; f.origin.x = wantX; f.size.width = w; b.frame = f;
-        }
-    }
+    for (UIView *c in v.subviews) collectButtons(c, groups, depth + 1);
 }
-static void reflowTree(UIView *v, int depth) {
-    if (!v || depth > 6) return;
-    reflowGroup(v);
-    for (UIView *c in v.subviews) reflowTree(c, depth + 1);
-}
+
 static void reflowBars(void) {
     if (gInReflow || gInLayout) return;
     gInReflow = YES;
@@ -329,12 +314,42 @@ static void reflowBars(void) {
     UIWindow *w = app.keyWindow;
     if (!w && app.windows.count) w = app.windows.firstObject;
     UITabBarController *t = findTabController(w.rootViewController);
-    if (t) { if (t.tabBar) reflowTree(t.tabBar, 0); else reflowTree(t.view, 0); }
+    if (!t) { cleanLogOnce(@"reflownil", @"REFLOW no tab controller"); gInReflow = NO; return; }
+    UITabBar *bar = t.tabBar;
+    if (!bar) { gInReflow = NO; return; }
+    CGFloat W = bar.bounds.size.width;
+    if (W < 100) W = w.bounds.size.width;
+    cleanLogOnce(@"reflowenter", @"REFLOW enter bar=%@ W=%.0f", NSStringFromClass([bar class]), W);
+    NSMutableDictionary *groups = [NSMutableDictionary dictionary];
+    collectButtons(bar, groups, 0);
+    for (NSString *k in groups) {
+        NSMutableArray *vis = [NSMutableArray array];
+        for (UIView *b in groups[k]) if (!b.hidden && b.alpha > 0.05 && b.frame.size.height > 10) [vis addObject:b];
+        if (vis.count < 2 || vis.count > 6) continue;
+        [vis sortUsingComparator:^NSComparisonResult(UIView *a, UIView *b) {
+            return a.frame.origin.x <= b.frame.origin.x ? NSOrderedAscending : NSOrderedDescending;
+        }];
+        CGFloat nw = W / vis.count;
+        BOOL changed = NO;
+        for (NSUInteger i = 0; i < vis.count; i++) {
+            UIView *b = vis[i];
+            CGFloat wantX = i * nw;
+            if (fabs(b.frame.origin.x - wantX) > 0.5 || fabs(b.frame.size.width - nw) > 0.5) {
+                CGRect f = b.frame; f.origin.x = wantX; f.size.width = nw; b.frame = f;
+                changed = YES;
+            }
+        }
+        if (changed) {
+            static int n = 0;
+            if (n < 30) { n++; cleanLog(@"REFLOW %@ n=%lu W=%.0f -> %.1f each (#%d)", k, (unsigned long)vis.count, W, nw, n); }
+        }
+    }
     gInReflow = NO;
 }
 
 static IMP gOrigSSTabLayout = NULL;
 static void mySSTabLayout(id self, SEL _cmd) {
+    cleanLogOnce(@"layouthook", @"LAYOUTHOOK fired cls=%@", NSStringFromClass([self class]));
     ((void(*)(id, SEL))gOrigSSTabLayout)(self, _cmd);
     applyMallHidden();
     reflowBars();
@@ -552,7 +567,7 @@ __attribute__((constructor)) static void initClean(void) {
         gDocs = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject];
         gLogPath = [gDocs stringByAppendingPathComponent:@"Clean.log"];
         loadCfg();
-        cleanLog(@"===== HongguoClean v7 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
+        cleanLog(@"===== HongguoClean v8 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
         installTabHooks();
         installCacheHooks();
         installPopupHooks();
