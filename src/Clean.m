@@ -78,6 +78,7 @@ static void patchVipObjectGetters(void);
 static void dumpVipClasses(void);
 static void patchVipNumberGetters(void);
 static void installUserVipInfoHook(void);
+static void installVipProbe(void);
 static int genericPatchNamed(BOOL log);
 static void installLayoutSwizzles(void);
 static NSArray *replaceMallVCs(NSArray *vcs);
@@ -86,6 +87,7 @@ static void mySetVCsAnim2(id self, SEL _cmd, NSArray *vcs, BOOL animated);
 static BOOL viewIsMallEntry(UIView *v);
 static BOOL vcIsMallEntry(UIViewController *vc);
 static BOOL gLoggedVCS;
+static int gMallTabIndex = -1;
 static IMP gOrigSetVCsLog, gOrigSetVCsAnim2;
 
 static BOOL cfgBool(NSString *k, BOOL d) { id v = gCfg[k]; return v ? [v boolValue] : d; }
@@ -105,6 +107,7 @@ static void loadCfg(void) {
                                     @"InstallPop", @"UpdatePop", @"GuidePop", @"UpgradePop", @"AdPop"],
         @"DumpRuntime"          : @NO,
         @"DumpVip"              : @YES,
+        @"JSONPatch"            : @NO,
         @"UnlockVIP"            : @YES,
     } mutableCopy];
     NSString *p = [gDocs stringByAppendingPathComponent:@"Clean.plist"];
@@ -203,6 +206,7 @@ static void applyMallHidden(void) {
             if (mi < 0 && isMallTabVC(vc)) mi = (int)i;
         }
         cleanLogOnce(@"vcs", @"VCS n=%lu:%@", (unsigned long)vcs.count, s);
+        if (mi < 0 && gMallTabIndex >= 0 && gMallTabIndex < (int)vcs.count) mi = gMallTabIndex;
         if (mi >= 0) {
             gMallIdx = mi;
             UITabBar *bar = t.tabBar;
@@ -419,7 +423,8 @@ static BOOL reflowContainer(UIView *container) {
 static BOOL hasInnerBarContainer(UIView *v, int depth) {
     if (!v || depth > 4) return NO;
     for (UIView *c in v.subviews) {
-        if (strstr(class_getName([c class]), "Bar") && ![c isKindOfClass:[UILabel class]] && c.subviews.count >= 2) return YES;
+        const char *n = class_getName([c class]);
+        if (strstr(n, "Bar") && !strstr(n, "Button") && ![c isKindOfClass:[UILabel class]] && c.subviews.count >= 2) return YES;
         if (hasInnerBarContainer(c, depth + 1)) return YES;
     }
     return NO;
@@ -483,6 +488,7 @@ static NSArray *replaceMallVCs(NSArray *vcs) {
         UIViewController *blank = [[UIViewController alloc] init];
         blank.view.backgroundColor = [UIColor blackColor];
         [m replaceObjectAtIndex:i withObject:blank];
+        gMallTabIndex = (int)i;
         cleanLog(@"MALLSRC vc[%lu]=%@ -> 空VC(数量仍=%lu)", (unsigned long)i,
                  NSStringFromClass([v class]), (unsigned long)vcs.count);
     }
@@ -799,6 +805,14 @@ static void ensureAppClasses(void) {
     cleanLog(@"APPCLS n=%lu", (unsigned long)r.count);
 }
 
+// 红果内嵌番茄小说阅读 SDK；对它做 VIP 改写会触发“番茄小说会员”弹提示，直接隔离
+static BOOL classNameIsReaderModule(NSString *cn) {
+    if (!cn.length) return NO;
+    return ([cn rangeOfString:@"Reader" options:NSCaseInsensitiveSearch].location != NSNotFound ||
+            [cn rangeOfString:@"Novel"  options:NSCaseInsensitiveSearch].location != NSNotFound ||
+            [cn rangeOfString:@"Book"   options:NSCaseInsensitiveSearch].location != NSNotFound);
+}
+
 static BOOL classIsInApp(Class c) {
     if (!c) return NO;
     ensureAppClasses();
@@ -810,6 +824,8 @@ static int genericPatchNamed(BOOL log) {
     int hooked = 0;
     for (NSString *cname in gAppNames) {
         if ([cname hasPrefix:@"Clean"] || [cname containsString:@"KAlert"]) continue;
+        if (classNameIsReaderModule(cname)) continue;
+        if (classNameIsReaderModule(cname)) continue;
         Class c = objc_getClass(cname.UTF8String);
         if (!c) continue;
         unsigned int mc = 0;
@@ -922,7 +938,7 @@ static NSString *jsonPatch(NSString *s) {
 static id myJSON(id self, SEL _cmd, NSData *data, NSJSONReadingOptions opt, NSError **err) {
     if (!gOrigJSON) return nil;
     id r = ((id(*)(id, SEL, NSData*, NSJSONReadingOptions, NSError**))gOrigJSON)(self, _cmd, data, opt, err);
-    if (!cfgBool(@"UnlockVIP", YES) || !data || data.length < 8 || data.length > 4 * 1024 * 1024) return r;
+    if (!cfgBool(@"JSONPatch", NO) || !cfgBool(@"UnlockVIP", YES) || !data || data.length < 8 || data.length > 4 * 1024 * 1024) return r;
     NSString *s = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
     if (!s || (![s containsString:@"vip"] && ![s containsString:@"expire_time"])) return r;
     NSString *patched = jsonPatch(s);
@@ -958,6 +974,7 @@ static void installVipHooks(void) {
             patchVipObjectGetters();
             patchVipNumberGetters();
             installUserVipInfoHook();
+            installVipProbe();
             int n = genericPatchNamed(YES);
             cleanLog(@"VIP install done, generic=%d", n);
             if (cfgBool(@"DumpVip", YES)) dumpVipClasses();
@@ -1017,6 +1034,7 @@ static void patchVipObjectGetters(void) {
         NSString *lcn = [cname lowercaseString];
         if ([lcn rangeOfString:@"user"].location == NSNotFound &&
             [lcn rangeOfString:@"account"].location == NSNotFound) continue;
+        if (classNameIsReaderModule(cname)) continue;
         Class c = objc_getClass(cname.UTF8String);
         if (!c) continue;
         unsigned int mc = 0;
@@ -1029,8 +1047,9 @@ static void patchVipObjectGetters(void) {
             if (!strcasestr(sn, "vip")) continue;
             // 只碰「用户/账号模型」上的 vip 对象属性，且限定白名单，避免把 view 类也喂哑对象
             NSString *lsn = [[NSString stringWithUTF8String:sn] lowercaseString];
-            NSArray *wl = @[@"vipinfo", @"vip_info", @"vipmodel", @"vipmodel", @"vipuserinfo",
-                            @"vipentity", @"vipdata", @"vip_status_model", @"vipcardinfo"];
+            NSArray *wl = @[@"vipinfo", @"vip_info", @"vipmodel", @"vipuserinfo", @"vipentity",
+                            @"vipdata", @"vip_status_model", @"vipcardinfo", @"vipprofileshow",
+                            @"vipinfolist", @"vipbadge", @"viptag"];
             if (![wl containsObject:lsn]) continue;
             const char *enc = method_getTypeEncoding(ms[k]);
             if (!enc || enc[0] != '@' || enc[1] == '?') continue;
@@ -1051,9 +1070,10 @@ static void patchVipObjectGetters(void) {
 static void dumpVipClasses(void) {
     ensureAppClasses();
     int lines = 0;
-    NSMutableArray *order = [NSMutableArray arrayWithArray:@[@"SSUserVipInfo", @"SSMyUserViewVipModel",
-                                                             @"SSMyUserVipCategoryCellModel", @"SSUser"]];
-    for (NSString *n in gAppNames) if (![order containsObject:n]) [order addObject:n];
+    NSArray *first = @[@"SSUserVipInfo", @"SSMyUserViewVipModel", @"SSMyUserVipCategoryCellModel", @"SSUser"];
+    NSSet *firstSet = [NSSet setWithArray:first];
+    NSMutableArray *order = [NSMutableArray arrayWithArray:first];
+    for (NSString *n in gAppNames) if (![firstSet containsObject:n]) [order addObject:n];
     for (NSString *cn in order) {
         if (lines >= 400) break;
         Class c = objc_getClass(cn.UTF8String);
@@ -1165,6 +1185,20 @@ static id myUserVipInfo(id self, SEL _cmd) {
     return fake ?: [CleanDummy shared];
 }
 
+static void installVipProbe(void) {
+    Class u = objc_getClass("SSUser");
+    if (u) {
+        const char *sels[] = {"isVip", "hasAnyVip", "vipProfileShow", "vipInfoList"};
+        for (int i = 0; i < 4; i++) {
+            SEL sel = NSSelectorFromString([NSString stringWithUTF8String:sels[i]]);
+            Method m = class_getInstanceMethod(u, sel);
+            if (!m) continue;
+            const char *enc = method_getTypeEncoding(m);
+            NSLog(@"[Clean] SSUser %s enc=%s", sels[i], enc ?: "");
+        }
+    }
+}
+
 static void installUserVipInfoHook(void) {
     Class u = objc_getClass("SSUser");
     if (!u) return;
@@ -1183,7 +1217,7 @@ __attribute__((constructor)) static void initClean(void) {
         gDocs = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject];
         gLogPath = [gDocs stringByAppendingPathComponent:@"Clean.log"];
         loadCfg();
-        cleanLog(@"===== HongguoClean v13 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
+        cleanLog(@"===== HongguoClean v14 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
         installTabHooks();
         installVipHooks();
         installCacheHooks();
