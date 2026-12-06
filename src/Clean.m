@@ -340,7 +340,7 @@ static void collectEntryButtons(UIView *v, NSMutableArray *out, int depth) {
     // 于是 SSTabBar 内部的 125 等分被挤在 62.5 宽的裁切框里 —— 这就是“还是不正”的根因。
     BOOL isButton = strstr(cn, "Button") != NULL;
     BOOL isBarlike = (strstr(cn, "Bar") != NULL);
-    if (isBarlike) return;                       // 条形容器本身绝不当按钮，也不往里钻
+    if (depth > 0 && isBarlike) return;          // 子层条形容器绝不当按钮，也不往里钻
     if (depth > 0 && isButton && v.frame.size.height > 10 && v.frame.size.width > 4) [out addObject:v];
     for (UIView *c in v.subviews) collectEntryButtons(c, out, depth + 1);
 }
@@ -712,26 +712,43 @@ static NSArray *adNoKeys(void) {
     return a;
 }
 
-// 只对主 App image 里的类动手，绝不碰系统类
+// 只对主 App image 里的类动手，绝不碰系统类。
+// 逐个 class_getImageName 会把启动拖死(实测触发 launch watchdog 0x8BADF00D)，
+// 这里一次拿到整个 image 的类名表做缓存。
+static NSSet *gAppSet = nil;
+static NSArray *gAppNames = nil;
+
+static void ensureAppClasses(void) {
+    if (gAppSet) return;
+    Class probe = objc_getClass("SSUser");
+    if (!probe) probe = objc_getClass("UIApplication");
+    const char *img = probe ? class_getImageName(probe) : NULL;
+    NSMutableArray *r = [NSMutableArray array];
+    if (img) {
+        unsigned int cnt = 0;
+        const char **names = objc_copyClassNamesForImage(img, &cnt);
+        for (unsigned int i = 0; names && i < cnt; i++)
+            if (names[i]) [r addObject:[NSString stringWithUTF8String:names[i]]];
+        if (names) free(names);
+    }
+    gAppNames = [r copy];
+    gAppSet = [NSSet setWithArray:r];
+    cleanLog(@"APPCLS n=%lu", (unsigned long)r.count);
+}
+
 static BOOL classIsInApp(Class c) {
-    const char *img = class_getImageName(c);
-    if (!img) return NO;
-    NSString *p = [NSString stringWithUTF8String:img];
-    NSString *bid = [[NSBundle mainBundle] bundleIdentifier];
-    return [p containsString:@"/Eggplant.app/"] || [p containsString:bid ?: @"Eggplant"];
+    if (!c) return NO;
+    ensureAppClasses();
+    return [gAppSet containsObject:NSStringFromClass(c)];
 }
 
 static int genericPatchNamed(BOOL log) {
-    int n = objc_getClassList(NULL, 0);
-    if (n <= 0) return 0;
-    Class *classes = (Class *)malloc(sizeof(Class) * n);
-    n = objc_getClassList(classes, n);
+    ensureAppClasses();
     int hooked = 0;
-    for (int i = 0; i < n; i++) {
-        Class c = classes[i];
-        if (!classIsInApp(c)) continue;
-        NSString *cname = NSStringFromClass(c);
+    for (NSString *cname in gAppNames) {
         if ([cname hasPrefix:@"Clean"] || [cname containsString:@"KAlert"]) continue;
+        Class c = objc_getClass(cname.UTF8String);
+        if (!c) continue;
         unsigned int mc = 0;
         Method *ms = class_copyMethodList(c, &mc);
         if (!ms) continue;
@@ -754,7 +771,6 @@ static int genericPatchNamed(BOOL log) {
         }
         free(ms);
     }
-    free(classes);
     if (log) cleanLog(@"VIPGEN total=%d", hooked);
     return hooked;
 }
@@ -871,16 +887,18 @@ static void installVipHooks(void) {
         if (m) { gOrigJSON = method_setImplementation(m, (IMP)myJSON);
                  cleanLog(@"[hook] NSJSONSerialization JSONObjectWithData:options:error:"); }
     }
-    patchVipObjectGetters();
-    patchVipNumberGetters();
-    installUserVipInfoHook();
-    if (cfgBool(@"DumpVip", YES)) {
-        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(6 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-            @autoreleasepool { dumpVipClasses(); }
-        });
-    }
-    int n = genericPatchNamed(YES);
-    cleanLog(@"VIP install done, generic=%d", n);
+    // 全量扫描很贵，绝不能留在启动构造期(会触发 launch watchdog 0x8BADF00D)
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
+        @autoreleasepool {
+            ensureAppClasses();
+            patchVipObjectGetters();
+            patchVipNumberGetters();
+            installUserVipInfoHook();
+            int n = genericPatchNamed(YES);
+            cleanLog(@"VIP install done, generic=%d", n);
+            if (cfgBool(@"DumpVip", YES)) dumpVipClasses();
+        }
+    });
 }
 
 
@@ -929,14 +947,14 @@ static id myVipObjGetter(id self, SEL _cmd) {
 
 static void patchVipObjectGetters(void) {
     if (!gOrigObjGetters) gOrigObjGetters = [NSMutableDictionary dictionary];
-    int n = objc_getClassList(NULL, 0);
-    if (n <= 0) return;
-    Class *cs = (Class *)malloc(sizeof(Class) * n);
-    n = objc_getClassList(cs, n);
+    ensureAppClasses();
     int hooked = 0;
-    for (int i = 0; i < n; i++) {
-        Class c = cs[i];
-        if (!classIsInApp(c)) continue;
+    for (NSString *cname in gAppNames) {
+        NSString *lcn = [cname lowercaseString];
+        if ([lcn rangeOfString:@"user"].location == NSNotFound &&
+            [lcn rangeOfString:@"account"].location == NSNotFound) continue;
+        Class c = objc_getClass(cname.UTF8String);
+        if (!c) continue;
         unsigned int mc = 0;
         Method *ms = class_copyMethodList(c, &mc);
         if (!ms) continue;
@@ -946,8 +964,6 @@ static void patchVipObjectGetters(void) {
             if (!sn || strchr(sn, ':')) continue;
             if (!strcasestr(sn, "vip")) continue;
             // 只碰「用户/账号模型」上的 vip 对象属性，且限定白名单，避免把 view 类也喂哑对象
-            const char *cname = class_getName(c);
-            if (!strcasestr(cname, "user") && !strcasestr(cname, "account")) continue;
             NSString *lsn = [[NSString stringWithUTF8String:sn] lowercaseString];
             NSArray *wl = @[@"vipinfo", @"vip_info", @"vipmodel", @"vipmodel", @"vipuserinfo",
                             @"vipentity", @"vipdata", @"vip_status_model", @"vipcardinfo"];
@@ -964,21 +980,17 @@ static void patchVipObjectGetters(void) {
         }
         free(ms);
     }
-    free(cs);
     cleanLog(@"VIPOBJ total=%d", hooked);
 }
 
 // 运行时把名字带 vip 的类和方法全列出来（只读，不调用）
 static void dumpVipClasses(void) {
-    int n = objc_getClassList(NULL, 0);
-    if (n <= 0) return;
-    Class *cs = (Class *)malloc(sizeof(Class) * n);
-    n = objc_getClassList(cs, n);
+    ensureAppClasses();
     int lines = 0;
-    for (int i = 0; i < n && lines < 400; i++) {
-        Class c = cs[i];
-        if (!classIsInApp(c)) continue;
-        NSString *cn = NSStringFromClass(c);
+    for (NSString *cn in gAppNames) {
+        if (lines >= 400) break;
+        Class c = objc_getClass(cn.UTF8String);
+        if (!c) continue;
         BOOL wantVip = ([cn.lowercaseString rangeOfString:@"vip"].location != NSNotFound);
         BOOL wantUser = ([cn isEqualToString:@"SSUser"] || [cn isEqualToString:@"SSAccountInfo"]);
         if (!wantVip && !wantUser) continue;
@@ -993,7 +1005,6 @@ static void dumpVipClasses(void) {
         }
         if (ms) free(ms);
     }
-    free(cs);
     cleanLog(@"VIPCLS dump end (%d lines)", lines);
 }
 
@@ -1050,7 +1061,6 @@ static void patchVipNumberGetters(void) {
             if (++hooked <= 20) cleanLog(@"VIPNUM -[%@ %@] -> YES/2100", cn, sn);
         }
     }
-    free(cs);
     cleanLog(@"VIPNUM total=%d", hooked);
 }
 
@@ -1104,7 +1114,7 @@ __attribute__((constructor)) static void initClean(void) {
         gDocs = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject];
         gLogPath = [gDocs stringByAppendingPathComponent:@"Clean.log"];
         loadCfg();
-        cleanLog(@"===== HongguoClean v11 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
+        cleanLog(@"===== HongguoClean v12 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
         installTabHooks();
         installVipHooks();
         installCacheHooks();
@@ -1129,9 +1139,11 @@ __attribute__((constructor)) static void initClean(void) {
                 if (tick % 2 == 0) purgeCacheDirs();
                 if (tick % 4 == 0) installLayoutSwizzles();
                 if (cfgBool(@"UnlockVIP", YES) && (tick < 180 ? (tick % 5 == 0) : (tick % 30 == 0))) {
-                    genericPatchNamed(NO);
-                    patchVipObjectGetters();
-                    patchVipNumberGetters();
+                    dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{ @autoreleasepool {
+                        genericPatchNamed(NO);
+                        patchVipObjectGetters();
+                        patchVipNumberGetters();
+                    }});
                 }
             }
         });
