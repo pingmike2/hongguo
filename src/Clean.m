@@ -45,6 +45,9 @@ static void cleanLogOnce(NSString *key, NSString *fmt, ...) {
     cleanLog(@"%@", msg);
 }
 
+static void hideMallEntries(void);
+static void dumpBottomArea(NSString *tag);
+
 static BOOL cfgBool(NSString *k, BOOL d) { id v = gCfg[k]; return v ? [v boolValue] : d; }
 static NSArray *cfgArray(NSString *k, NSArray *d) { id v = gCfg[k]; return [v isKindOfClass:[NSArray class]] ? v : d; }
 static double cfgNum(NSString *k, double d) { id v = gCfg[k]; return v ? [v doubleValue] : d; }
@@ -185,6 +188,7 @@ static void applyMallHidden(void) {
                 }
                 // 剩余按钮重新均分铺满
                 if (b.hidden == NO) b.hidden = YES;
+                hideMallEntries();
                 if (b.alpha < 1.0) b.alpha = 1.0;
                 NSMutableArray *vis = [NSMutableArray array];
                 for (UIView *x in btns) if (!x.hidden && x.frame.size.width > 0) [vis addObject:x];
@@ -209,6 +213,81 @@ static void applyMallHidden(void) {
     gInLayout = NO;
 }
 
+
+#pragma mark - 1b. 底部区域视图扫描（商城图标真身）
+
+static void collectBottomViews(UIView *v, UIWindow *win, NSMutableArray *out, int depth) {
+    if (!v || depth > 12) return;
+    CGRect r = [v convertRect:v.bounds toView:win];
+    CGFloat H = win.bounds.size.height;
+    if (r.size.width > 1 && r.size.height > 1 && r.origin.y + r.size.height > H - 170 && r.origin.y < H) {
+        [out addObject:@[@(depth), NSStringFromClass([v class]), NSStringFromCGRect(r), @(v.hidden), @(v.alpha)]];
+    }
+    for (UIView *c in v.subviews) collectBottomViews(c, win, out, depth + 1);
+}
+
+static void dumpBottomArea(NSString *tag) {
+    UIApplication *app = [UIApplication sharedApplication];
+    UIWindow *w = app.keyWindow;
+    if (!w && app.windows.count) w = app.windows.firstObject;
+    NSMutableArray *a = [NSMutableArray array];
+    collectBottomViews(w, w, a, 0);
+    cleanLog(@"BOTTOMDUMP[%@] n=%lu", tag, (unsigned long)a.count);
+    for (NSArray *row in a) {
+        NSString *txt = @"";
+        UIView *found = nil;
+        (void)found;
+        cleanLog(@"BOT d=%@ %@ frame=%@ hidden=%@ alpha=%@",
+                 row[0], row[1], row[2], row[3], row[4]);
+    }
+}
+
+// 任何落在底部条带、且子孙里带「商场/商城」文字的视图，向上找到「条目级」容器把它隐藏
+static UIView *mallEntryOf(UIView *labelView, CGFloat screenW) {
+    UIView *cur = labelView;
+    UIView *best = nil;
+    while (cur && cur.superview) {
+        CGRect r = cur.frame;
+        if (r.size.width > screenW * 0.04 && r.size.width < screenW * 0.5 && r.size.height > 10) best = cur;
+        if (r.size.width >= screenW * 0.5) break;
+        cur = cur.superview;
+    }
+    return best ?: labelView;
+}
+
+static void hideMallEntries(void) {
+    if (!cfgBool(@"RemoveMallTab", YES)) return;
+    UIApplication *app = [UIApplication sharedApplication];
+    UIWindow *w = app.keyWindow;
+    if (!w && app.windows.count) w = app.windows.firstObject;
+    if (!w) return;
+    NSMutableArray *labels = [NSMutableArray array];
+    NSMutableArray *stack = [NSMutableArray arrayWithObject:w];
+    while (stack.count) {
+        UIView *v = stack.lastObject; [stack removeLastObject];
+        if ([v isKindOfClass:[UILabel class]]) {
+            UILabel *l = (UILabel *)v;
+            for (NSString *m in cfgArray(@"MallTabTitles", @[])) {
+                if (l.text.length && [l.text containsString:m]) { [labels addObject:l]; break; }
+            }
+        }
+        for (UIView *c in v.subviews) [stack addObject:c];
+    }
+    for (UILabel *l in labels) {
+        CGRect r = [l convertRect:l.bounds toView:w];
+        if (r.origin.y + r.size.height < w.bounds.size.height - 170) continue;   // 只管底部条带
+        UIView *entry = mallEntryOf(l, w.bounds.size.width);
+        if (entry && !entry.hidden) {
+            entry.hidden = YES;
+            NSString *chain = @"";
+            UIView *c = entry;
+            for (int i = 0; i < 4 && c; i++) { chain = [NSString stringWithFormat:@"%@ <- %@", chain, NSStringFromClass([c class])]; c = c.superview; }
+            cleanLog(@"HIDE mall entry %@ frame=%@ chain=%@", NSStringFromClass([entry class]),
+                     NSStringFromCGRect(entry.frame), chain);
+        }
+    }
+}
+
 static IMP gOrigSSTabLayout = NULL;
 static void mySSTabLayout(id self, SEL _cmd) {
     ((void(*)(id, SEL))gOrigSSTabLayout)(self, _cmd);
@@ -229,7 +308,7 @@ static void myBarSetItemsAnim(id self, SEL _cmd, NSArray *items, BOOL anim) {
 static IMP gOrigSetSelIdx = NULL;
 static void mySetSelIdx(id self, SEL _cmd, NSUInteger idx) {
     if (cfgBool(@"RemoveMallTab", YES) && gMallIdx >= 0 && (int)idx == gMallIdx) {
-        cleanLog(@"BLOCK select mall tab (%lu)", (unsigned long)idx);
+        cleanLogOnce(@"blocksel", @"BLOCK select mall tab (%lu) —— 后续同类拦截静默", (unsigned long)idx);
         return;
     }
     ((void(*)(id, SEL, NSUInteger))gOrigSetSelIdx)(self, _cmd, idx);
@@ -427,7 +506,7 @@ __attribute__((constructor)) static void initClean(void) {
         gDocs = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject];
         gLogPath = [gDocs stringByAppendingPathComponent:@"Clean.log"];
         loadCfg();
-        cleanLog(@"===== HongguoClean v5 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
+        cleanLog(@"===== HongguoClean v6 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
         installTabHooks();
         installCacheHooks();
         installPopupHooks();
@@ -435,6 +514,11 @@ __attribute__((constructor)) static void initClean(void) {
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(9 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
             @autoreleasepool { purgeCacheDirs(); }
         });
+        for (NSNumber *t in @[@10, @30, @90]) {
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)([t doubleValue] * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                @autoreleasepool { hideMallEntries(); dumpBottomArea([NSString stringWithFormat:@"%@s", t]); }
+            });
+        }
         static dispatch_source_t timer;
         timer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
         dispatch_source_set_timer(timer, dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC),
