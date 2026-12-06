@@ -1,436 +1,527 @@
 [log rotated, older lines dropped]
-[12-07 04:50:49]    .forbiddGetRecommendUserinfo  B16@0:8
-[12-07 04:50:49]    .isSyncToutiaoWorks  B16@0:8
-[12-07 04:50:49]    .activateType  @16@0:8
-[12-07 04:50:49]    .videoSeriesTabPreference  i16@0:8
-[12-07 04:50:49]    .fqUserDefinedLandingTabBarType  i16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS WXMusicVipInfo
-[12-07 04:50:49]    .musicId  @16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS RKMPVipInfo
-[12-07 04:50:49]    .unionSource  @16@0:8
-[12-07 04:50:49]    .subType  @16@0:8
-[12-07 04:50:49]    .renewType  @16@0:8
-[12-07 04:50:49]    .leftTime  @16@0:8
-[12-07 04:50:49]    .isVip  @16@0:8
-[12-07 04:50:49]    .isUnionVip  @16@0:8
-[12-07 04:50:49]    .isAdVip  @16@0:8
-[12-07 04:50:49]    .expireTime  @16@0:8
-[12-07 04:50:49]    .continueMonthBuy  @16@0:8
-[12-07 04:50:49]    .continueMonth  @16@0:8
-[12-07 04:50:49]    .autoRenew  @16@0:8
-[12-07 04:50:49] VIPCLS RKMPVipInfoCompanion
-[12-07 04:50:49]    .serializer  @16@0:8
-[12-07 04:50:49] VIPCLS RKMPAudio_inspire_apiKmpVipEntranceScene
-[12-07 04:50:49] VIPCLS AWEEntertainmentPlayletVIPConfigModel
-[12-07 04:50:49]    .vipType  Q16@0:8
-[12-07 04:50:49]    .hasPaid  B16@0:8
-[12-07 04:50:49]    .productID  q16@0:8
-[12-07 04:50:49]    .buySchema  @16@0:8
-[12-07 04:50:49]    .librarySchema  @16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS AWEEntertainmentPlayletVIPModel
-[12-07 04:50:49]    .vipConfigs  @16@0:8
-[12-07 04:50:49]    .chargeCount  q16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS AWEEntertainmentPlayletVIPChargeInfoConfigModel
-[12-07 04:50:49]    .vipType  Q16@0:8
-[12-07 04:50:49]    .hasPaid  B16@0:8
-[12-07 04:50:49] VIPCLS AWEEntertainmentPlayletVIPChargeInfoModel
-[12-07 04:50:49]    .vipConfigs  @16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS EntVIPDataStructV2
-[12-07 04:50:49] VIPCLS EntVIPConfigV2
-[12-07 04:50:49] VIPCLS ItemEntVIPChargeInfoV2
-[12-07 04:50:49] VIPCLS ItemEntVIPConfigV2
-[12-07 04:50:49] VIPCLS CJPayBridgePlugin_vipInfo
-[12-07 04:50:49] VIPCLS FQCRpcVipCouponCell
-[12-07 04:50:49]    .appId  i16@0:8
-[12-07 04:50:49]    .uidType  s16@0:8
-[12-07 04:50:49]    .userId  q16@0:8
-[12-07 04:50:49]    .couponId  q16@0:8
-[12-07 04:50:49]    .productId  @16@0:8
-[12-07 04:50:49]    .amount  i16@0:8
-[12-07 04:50:49]    .status  s16@0:8
-[12-07 04:50:49]    .extra  @16@0:8
-[12-07 04:50:49]    .beginTime  q16@0:8
-[12-07 04:50:49]    .expireTime  q16@0:8
-[12-07 04:50:49]    .campaignId  q16@0:8
-[12-07 04:50:49]    .couponName  @16@0:8
-[12-07 04:50:49]    .modifyTime  q16@0:8
-[12-07 04:50:49]    .metaId  q16@0:8
-[12-07 04:50:49]    .couponIdStr  @16@0:8
-[12-07 04:50:49]    .relatedOrderID  @16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS FQCRpcMultiTypeVipCouponCell
-[12-07 04:50:49]    .appId  i16@0:8
-[12-07 04:50:49]    .uidType  s16@0:8
-[12-07 04:50:49]    .userId  q16@0:8
-[12-07 04:50:49]    .couponId  @16@0:8
-[12-07 04:50:49]    .productId  @16@0:8
-[12-07 04:50:49]    .amount  i16@0:8
-[12-07 04:50:49]    .status  s16@0:8
-[12-07 04:50:49]    .extra  @16@0:8
-[12-07 04:50:49]    .beginTime  q16@0:8
-[12-07 04:50:49]    .expireTime  q16@0:8
-[12-07 04:50:49]    .campaignId  q16@0:8
-[12-07 04:50:49]    .couponName  @16@0:8
-[12-07 04:50:49]    .modifyTime  q16@0:8
-[12-07 04:50:49]    .metaId  q16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS FQVVipCouponCell
-[12-07 04:50:49]    .appId  i16@0:8
-[12-07 04:50:49]    .uidType  s16@0:8
-[12-07 04:50:49]    .userId  q16@0:8
-[12-07 04:50:49]    .couponId  q16@0:8
-[12-07 04:50:49]    .productId  @16@0:8
-[12-07 04:50:49]    .amount  i16@0:8
-[12-07 04:50:49]    .status  s16@0:8
-[12-07 04:50:49]    .extra  @16@0:8
-[12-07 04:50:49]    .beginTime  q16@0:8
-[12-07 04:50:49]    .expireTime  q16@0:8
-[12-07 04:50:49]    .campaignId  q16@0:8
-[12-07 04:50:49]    .couponName  @16@0:8
-[12-07 04:50:49]    .modifyTime  q16@0:8
-[12-07 04:50:49]    .metaId  q16@0:8
-[12-07 04:50:49]    .couponIdStr  @16@0:8
-[12-07 04:50:49]    .relatedOrderID  @16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS FQVMultiTypeVipCouponCell
-[12-07 04:50:49]    .appId  i16@0:8
-[12-07 04:50:49]    .uidType  s16@0:8
-[12-07 04:50:49]    .userId  q16@0:8
-[12-07 04:50:49]    .couponId  @16@0:8
-[12-07 04:50:49]    .productId  @16@0:8
-[12-07 04:50:49]    .amount  i16@0:8
-[12-07 04:50:49]    .status  s16@0:8
-[12-07 04:50:49]    .extra  @16@0:8
-[12-07 04:50:49]    .beginTime  q16@0:8
-[12-07 04:50:49]    .expireTime  q16@0:8
-[12-07 04:50:49]    .campaignId  q16@0:8
-[12-07 04:50:49]    .couponName  @16@0:8
-[12-07 04:50:49]    .modifyTime  q16@0:8
-[12-07 04:50:49]    .metaId  q16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS IESECLiveShopVipModel
-[12-07 04:50:49]    .data  @16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS AWEIMMessageTabNaviPlusButtonModel
-[12-07 04:50:49]    .image  @16@0:8
-[12-07 04:50:49]    .title  @16@0:8
-[12-07 04:50:49]    .titleColor  @16@0:8
-[12-07 04:50:49]    .handler  @?16@0:8
-[12-07 04:50:49]    .priority  q16@0:8
-[12-07 04:50:49]    .actionName  @16@0:8
-[12-07 04:50:49]    .lightIconURL  @16@0:8
-[12-07 04:50:49]    .darkIconURL  @16@0:8
-[12-07 04:50:49]    .schema  @16@0:8
-[12-07 04:50:49]    .mobExt  @16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS IESIMMessageTabServiceChatNaviPlusButtonModel
-[12-07 04:50:49]    .menuType  q16@0:8
-[12-07 04:50:49]    .showText  @16@0:8
-[12-07 04:50:49]    .lightIcon  @16@0:8
-[12-07 04:50:49]    .darkIcon  @16@0:8
-[12-07 04:50:49]    .schema  @16@0:8
-[12-07 04:50:49]    .mobExt  @16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS IESLiveUserCardFansGroupOrVIPView
-[12-07 04:50:49]    .setupUI  v16@0:8
-[12-07 04:50:49]    .fansGroupBackgroundColorView  @16@0:8
-[12-07 04:50:49]    .fansGroupBackgroundPath  @16@0:8
-[12-07 04:50:49]    .vipBackgroundColorView  @16@0:8
-[12-07 04:50:49]    .vipBackgroundPath  @16@0:8
-[12-07 04:50:49]    .fansGroupRightImageView  @16@0:8
-[12-07 04:50:49]    .vipRightRightImageView  @16@0:8
-[12-07 04:50:49]    .textColor  @16@0:8
-[12-07 04:50:49]    .doFansGroupTapped  v16@0:8
-[12-07 04:50:49]    .doVIPTapped  v16@0:8
-[12-07 04:50:49]    .containerWidth  d16@0:8
-[12-07 04:50:49]    .getViewHeight  d16@0:8
-[12-07 04:50:49]    .showCurrentAnchorPage  B16@0:8
-[12-07 04:50:49]    .twoElementMode  B16@0:8
-[12-07 04:50:49]    .store  @16@0:8
-[12-07 04:50:49]    .businessArea  @16@0:8
-[12-07 04:50:49]    .giftExhibitionData  @16@0:8
-[12-07 04:50:49]    .fansGroupElement  @16@0:8
-[12-07 04:50:49]    .fansGroupInfo  @16@0:8
-[12-07 04:50:49]    .fansGroupStatus  @16@0:8
-[12-07 04:50:49]    .vipElement  @16@0:8
-[12-07 04:50:49]    .vipInfo  @16@0:8
-[12-07 04:50:49]    .vipStatus  @16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS IESLiveUserCardHonorWallVIPItemImpl
-[12-07 04:50:49]    .createItemTapped  v16@0:8
-[12-07 04:50:49] VIPCLS IESLiveCreateVipEmojiByTemplateMethod
-[12-07 04:50:49]    .methodName  @16@0:8
-[12-07 04:50:49]    .authType  Q16@0:8
-[12-07 04:50:49]    .paramModelClass  #16@0:8
-[12-07 04:50:49] VIPCLS IESLiveCreateVipEmojiByTemplateParamModel
-[12-07 04:50:49]    .requestPage  @16@0:8
-[12-07 04:50:49]    .authorId  @16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS IESLiveCreateVipEmojiByTemplateMethodImpl
-[12-07 04:50:49] VIPCLS IESLiveGetVipPanelCustomBackgroundMethod
-[12-07 04:50:49]    .methodName  @16@0:8
-[12-07 04:50:49]    .authType  Q16@0:8
-[12-07 04:50:49]    .paramModelClass  #16@0:8
-[12-07 04:50:49]    .resultModelClass  #16@0:8
-[12-07 04:50:49] VIPCLS IESLiveGetVipPanelCustomBackgroundParamModel
-[12-07 04:50:49] VIPCLS IESLiveGetVipPanelCustomBackgroundDataModel
-[12-07 04:50:49] VIPCLS IESLiveGetVipPanelCustomBackgroundResultModel
-[12-07 04:50:49]    .data  @16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS IESLiveGetVipPanelCustomBackgroundMethodImpl
-[12-07 04:50:49] VIPCLS IESLiveStartPrivateVIPLiveMethod
-[12-07 04:50:49]    .methodName  @16@0:8
-[12-07 04:50:49]    .authType  Q16@0:8
-[12-07 04:50:49]    .paramModelClass  #16@0:8
-[12-07 04:50:49] VIPCLS IESLiveStartPrivateVIPLiveParamModel
-[12-07 04:50:49]    .nonVipTrialSwitchChecked  B16@0:8
-[12-07 04:50:49] VIPCLS IESLiveStartPrivateVIPLiveMethodImpl
-[12-07 04:50:49] VIPCLS HTSLiveVipData
-[12-07 04:50:49] VIPCLS ShowVipApiRoot
-[12-07 04:50:49] VIPCLS HTSLiveVipNotifyMessage
-[12-07 04:50:49] VIPCLS HTSLiveSubscribeVipLiveMessage
-[12-07 04:50:49] VIPCLS HTSLiveVipRoot
-[12-07 04:50:49] VIPCLS HTSLiveVIPBadge
-[12-07 04:50:49] VIPCLS HTSLiveUserVIPInfo
-[12-07 04:50:49] VIPCLS HTSLiveVipMessageRoot
-[12-07 04:50:49] VIPCLS HTSLiveVIPSeatMessage
-[12-07 04:50:49] REFLOW SSTabBar n=4 W=375 -> 93.8 each (#33)
-[12-07 04:50:49] VIPCLS IESLivePrivilegeEntranceProfileLiveVipViewModel
-[12-07 04:50:49]    .didSetAttachingDIContext  v16@0:8
-[12-07 04:50:49]    .initAudienceIconOptConfig  v16@0:8
-[12-07 04:50:49]    .bindService  v16@0:8
-[12-07 04:50:49]    .dealloc  v16@0:8
-[12-07 04:50:49]    .enableVIPEntrance  B16@0:8
-[12-07 04:50:49]    .handleFollowEvent  v16@0:8
-[12-07 04:50:49]    .trackVIPStatus  @16@0:8
-[12-07 04:50:49]    .normalVipIconOptEnable  B16@0:8
-[12-07 04:50:49]    .vipState  @16@0:8
-[12-07 04:50:49]    .showVIPGuide  @16@0:8
-[12-07 04:50:49]    .roomVIPDataReady  @16@0:8
-[12-07 04:50:49]    .enableShowAnimation  @16@0:8
-[12-07 04:50:49]    .audienceUnjoinedIconUrl  @16@0:8
-[12-07 04:50:49]    .audienceInActiveIconUrl  @16@0:8
-[12-07 04:50:49]    .subscribeInfo  @16@0:8
-[12-07 04:50:49]    .isAnchor  B16@0:8
-[12-07 04:50:49]    .expiredShouldGuide  B16@0:8
-[12-07 04:50:49]    .anchorVipIconOptEnable  B16@0:8
-[12-07 04:50:49]    .audienceVipIconOptSwitch  B16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS IESLivePrivilegeEntranceProfileVipView
-[12-07 04:50:49]    .setupUI  v16@0:8
-[12-07 04:50:49]    .bindState  v16@0:8
-[12-07 04:50:49]    .setupNormalVipIconGrayStyle  v16@0:8
-[12-07 04:50:49]    .playShowAnimation  v16@0:8
-[12-07 04:50:49]    .playVIPGuideAnimationIfNeeded  v16@0:8
-[12-07 04:50:49]    .tapVIPButton  v16@0:8
-[12-07 04:50:49]    .viewSize  {CGSize=dd}16@0:8
-[12-07 04:50:49]    .container  @16@0:8
-[12-07 04:50:49]    .vipButton  @16@0:8
-[12-07 04:50:49]    .buildCommonParams  @16@0:8
-[12-07 04:50:49]    .trackVIPClick  v16@0:8
-[12-07 04:50:49]    .trackVIPShow  v16@0:8
-[12-07 04:50:49]    .isShowing  B16@0:8
-[12-07 04:50:49]    .activeFansBgImage  @16@0:8
-[12-07 04:50:49]    .inActiveFansBgImage  @16@0:8
-[12-07 04:50:49]    .isFirstShow  B16@0:8
-[12-07 04:50:49]    .viewModel  @16@0:8
-[12-07 04:50:49]    .lastVipState  @16@0:8
-[12-07 04:50:49]    .animationFactory  @16@0:8
-[12-07 04:50:49]    .entranceType  q16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS IESLivePrivilegeEntranceVIPView
-[12-07 04:50:49]    .schemaURLHandler  @16@0:8
-[12-07 04:50:49]    .setupUI  v16@0:8
-[12-07 04:50:49]    .bindState  v16@0:8
-[12-07 04:50:49]    .addAction  v16@0:8
-[12-07 04:50:49]    .vipViewTapped  v16@0:8
-[12-07 04:50:49]    .viewSize  {CGSize=dd}16@0:8
-[12-07 04:50:49]    .vipButton  @16@0:8
-[12-07 04:50:49]    .viewModel  @16@0:8
-[12-07 04:50:49]    .entranceType  q16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS IESLivePrivilegeEntranceVIPViewModel
-[12-07 04:50:49]    .didSetAttachingDIContext  v16@0:8
-[12-07 04:50:49]    .trackMemberEntranceShow  v16@0:8
-[12-07 04:50:49]    .trackMemberEntranceClick  v16@0:8
-[12-07 04:50:49]    .trackMemberEntranceUpdate  v16@0:8
-[12-07 04:50:49]    .buildCommonParams  @16@0:8
-[12-07 04:50:49] BLOCK select mall tab (2) —— 后续同类拦截静默
-[12-07 04:50:49]    .vipIcon  @16@0:8
-[12-07 04:50:49]    .scheme  @16@0:8
-[12-07 04:50:49]    .entranceType  q16@0:8
-[12-07 04:50:49]    .memberEntranceInfo  @16@0:8
-[12-07 04:50:49]    ..cxx_destruct  v16@0:8
-[12-07 04:50:49] VIPCLS IESLiveSubscribeVIPApi
-[12-07 04:50:49]    .fakeBecome  B16@0:8
-[12-07 04:50:49] VIPCLS IESLiveSubscribeVIPEmoticonTabEntranceItem
-[12-07 04:50:49]    .init  @16@0:8
-[12-07 04:50:49]    .enable  B16@0:8
-[12-07 04:50:49]    .enableTip  B16@0:8
-[12-07 04:50:49] VIPCLS dump end (400 lines)
-[12-07 04:50:49] REFLOW SSTabBar n=4 W=375 -> 93.8 each (#34)
-[12-07 04:50:50] REFLOW SSTabBar n=4 W=375 -> 93.8 each (#35)
-[12-07 04:50:50] VIPOBJ total=0
-[12-07 04:50:51] REFLOW SSTabBar n=4 W=375 -> 93.8 each (#36)
-[12-07 04:50:51] REFLOW SSTabBar n=4 W=375 -> 93.8 each (#37)
-[12-07 04:50:51] REFLOW SSTabBar n=4 W=375 -> 93.8 each (#38)
-[12-07 04:50:52] REFLOW SSTabBar n=4 W=375 -> 93.8 each (#39)
-[12-07 04:50:52] REFLOW SSTabBar n=4 W=375 -> 93.8 each (#40)
-[12-07 04:50:54] VIPOBJ total=0
-[12-07 04:51:01] BOTTOMDUMP[30s] n=72
-[12-07 04:51:01] BOT d=0 UIWindow frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=1 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=2 UIDropShadowView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=3 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=4 UINavigationTransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=5 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=6 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=7 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=8 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=9 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=11 FQRJXCategoryListContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=12 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
-[12-07 04:51:01] BOT d=7 CYLTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=0
-[12-07 04:51:01] BOT d=8 _UIBarBackground frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=9 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
-[12-07 04:51:01] BOT d=10 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=8 UITabBarButton frame={{0, 755}, {125, 49}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=9 UIImageView frame={{0, 756}, {90, 46}} hidden=0 alpha=0.1500000059604645
-[12-07 04:51:01] BOT d=9 UITabBarButtonLabel frame={{34.5, 775}, {20.5, 12}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=8 UITabBarButton frame={{125, 755}, {125, 49}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=9 UITabBarButtonLabel frame={{159.5, 775}, {20.5, 12}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=8 UITabBarButton frame={{190, 755}, {89, 49}} hidden=1 alpha=1
-[12-07 04:51:01] BOT d=9 UITabBarButtonLabel frame={{224, 775}, {20.5, 12}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=8 UITabBarButton frame={{250, 755}, {125, 49}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=9 UITabBarButtonLabel frame={{284.5, 775}, {20.5, 12}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=7 SSTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
-[12-07 04:51:01] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=8 UIImageView frame={{0, 754.5}, {375, 57.5}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=8 UIView frame={{0, 754.5}, {375, 49.5}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=9 SSTabBarTextButton frame={{0, 754.5}, {93.75, 49.5}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=10 UIView frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=11 UILabel frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=10 LOTAnimationView frame={{35.5, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 04:51:01] BOT d=10 CYLLabel frame={{89, 750.5}, {8, 8}} hidden=1 alpha=1
-[12-07 04:51:01] BOT d=9 SSTabBarTextButton frame={{93.75, 754.5}, {93.75, 49.5}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=10 UIView frame={{122.75, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=11 UILabel frame={{122.75, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=10 LOTAnimationView frame={{128.75, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 04:51:01] BOT d=10 CYLLabel frame={{182.25, 750.5}, {8, 8}} hidden=1 alpha=1
-[12-07 04:51:01] BOT d=9 SSTabBarTextButton frame={{187.5, 754.5}, {93.75, 49.5}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=10 LOTAnimationView frame={{223, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 04:51:01] BOT d=10 CYLLabel frame={{276.5, 750.5}, {8, 8}} hidden=1 alpha=1
-[12-07 04:51:01] BOT d=9 SSTabBarTextButton frame={{281.25, 754.5}, {93.75, 49.5}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=10 UIView frame={{310.25, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=11 UILabel frame={{310.25, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=10 LOTAnimationView frame={{316.25, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 04:51:01] BOT d=10 CYLLabel frame={{337.25, 768}, {10, 10}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
-[12-07 04:51:01] BOT d=7 UIView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=8 FQReaderSaaSBaseImageView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=9 UICollectionView frame={{-300, 72}, {300, 740}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=9 UIView frame={{-300, 0}, {300, 812}} hidden=1 alpha=1
-[12-07 04:51:01] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
-[12-07 04:51:01] BOT d=7 UIView frame={{375, 0}, {243.75, 812}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=8 UIView frame={{375, 0}, {243.75, 812}} hidden=1 alpha=1
-[12-07 04:51:01] BOT d=8 UIView frame={{375, 772}, {243.75, 16}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=9 UIButton frame={{388.875, 772}, {96, 16}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=10 UIButtonLabel frame={{388.875, 771.5}, {96, 17}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=9 UIButton frame={{484.875, 772}, {120, 16}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=10 UIButtonLabel frame={{484.875, 771.5}, {120, 17}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=8 UITableView frame={{375, 37}, {243.75, 735}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=9 _UIScrollViewScrollIndicator frame={{612.75, 762}, {3, 7}} hidden=0 alpha=0
-[12-07 04:51:01] BOT d=10 UIView frame={{612.75, 762}, {3, 7}} hidden=0 alpha=1
-[12-07 04:51:01] BOT d=9 _UIScrollViewScrollIndicator frame={{608.75, 766}, {7, 3}} hidden=0 alpha=0
-[12-07 04:51:01] BOT d=10 UIView frame={{608.75, 766}, {7, 3}} hidden=0 alpha=1
-[12-07 04:51:04] VIPOBJ total=0
-[12-07 04:51:15] VIPOBJ total=0
-[12-07 04:51:25] VIPOBJ total=0
-[12-07 04:51:34] VIPOBJ total=0
-[12-07 04:51:44] VIPOBJ total=0
-[12-07 04:51:54] VIPOBJ total=0
-[12-07 04:52:01] BOTTOMDUMP[90s] n=72
-[12-07 04:52:01] BOT d=0 UIWindow frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=1 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=2 UIDropShadowView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=3 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=4 UINavigationTransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=5 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=6 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=7 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=8 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=9 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=10 SSMyUser637NestedContainerScrollView frame={{0, 0}, {375, 754}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=11 SSMyUser637NestedContainerScrollContentView frame={{0, 0}, {375, 754}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=12 SSMyUser637TabsView frame={{0, 308}, {375, 666}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
-[12-07 04:52:01] BOT d=7 CYLTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=0
-[12-07 04:52:01] BOT d=8 _UIBarBackground frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=9 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
-[12-07 04:52:01] BOT d=10 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=8 UITabBarButton frame={{2, 755}, {90, 49}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=9 UITabBarButtonLabel frame={{36.5, 775}, {20.5, 12}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=8 UITabBarButton frame={{96, 755}, {90, 49}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=9 UITabBarButtonLabel frame={{130.5, 775}, {20.5, 12}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=8 UITabBarButton frame={{190, 755}, {89, 49}} hidden=1 alpha=1
-[12-07 04:52:01] BOT d=9 UITabBarButtonLabel frame={{224, 775}, {20.5, 12}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=8 UITabBarButton frame={{283, 755}, {90, 49}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=9 UIImageView frame={{283, 756}, {90, 46}} hidden=0 alpha=0.1500000059604645
-[12-07 04:52:01] BOT d=9 UITabBarButtonLabel frame={{317.5, 775}, {20.5, 12}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=7 SSTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
-[12-07 04:52:01] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=8 UIImageView frame={{0, 754.5}, {375, 57.5}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=8 UIView frame={{0, 754.5}, {375, 49.5}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=9 SSTabBarTextButton frame={{0, 754.5}, {91, 49.5}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=10 UIView frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=11 UILabel frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=10 LOTAnimationView frame={{35.5, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 04:52:01] BOT d=10 CYLLabel frame={{89, 750.5}, {8, 8}} hidden=1 alpha=1
-[12-07 04:52:01] BOT d=9 SSTabBarTextButton frame={{95, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=10 UIView frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=11 UILabel frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=10 LOTAnimationView frame={{130, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 04:52:01] BOT d=10 CYLLabel frame={{183.5, 750.5}, {8, 8}} hidden=1 alpha=1
-[12-07 04:52:01] BOT d=9 SSTabBarTextButton frame={{189.5, 754.5}, {91, 49.5}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=10 LOTAnimationView frame={{225, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 04:52:01] BOT d=10 CYLLabel frame={{278.5, 750.5}, {8, 8}} hidden=1 alpha=1
-[12-07 04:52:01] BOT d=9 SSTabBarTextButton frame={{284.5, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=10 UIView frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=11 UILabel frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=10 LOTAnimationView frame={{319.5, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 04:52:01] BOT d=10 CYLLabel frame={{340.5, 768}, {10, 10}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
-[12-07 04:52:01] BOT d=7 UIView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=8 FQReaderSaaSBaseImageView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
-[12-07 04:52:01] BOT d=9 UICollectionView frame={{-300, 72}, {300, 740}} hidden=0 alpha=1
-[12-07 04:52:02] BOT d=9 UIView frame={{-300, 0}, {300, 812}} hidden=1 alpha=1
-[12-07 04:52:02] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
-[12-07 04:52:02] BOT d=7 UIView frame={{375, 0}, {243.75, 812}} hidden=0 alpha=1
-[12-07 04:52:02] BOT d=8 UIView frame={{375, 0}, {243.75, 812}} hidden=1 alpha=1
-[12-07 04:52:02] BOT d=8 UIView frame={{375, 772}, {243.75, 16}} hidden=0 alpha=1
-[12-07 04:52:02] BOT d=9 UIButton frame={{388.875, 772}, {96, 16}} hidden=0 alpha=1
-[12-07 04:52:02] BOT d=10 UIButtonLabel frame={{388.875, 771.5}, {96, 17}} hidden=0 alpha=1
-[12-07 04:52:02] BOT d=9 UIButton frame={{484.875, 772}, {120, 16}} hidden=0 alpha=1
-[12-07 04:52:02] BOT d=10 UIButtonLabel frame={{484.875, 771.5}, {120, 17}} hidden=0 alpha=1
-[12-07 04:52:02] BOT d=8 UITableView frame={{375, 37}, {243.75, 735}} hidden=0 alpha=1
-[12-07 04:52:02] BOT d=9 _UIScrollViewScrollIndicator frame={{612.75, 762}, {3, 7}} hidden=0 alpha=0
-[12-07 04:52:02] BOT d=10 UIView frame={{612.75, 762}, {3, 7}} hidden=0 alpha=1
-[12-07 04:52:02] BOT d=9 _UIScrollViewScrollIndicator frame={{608.75, 766}, {7, 3}} hidden=0 alpha=0
-[12-07 04:52:02] BOT d=10 UIView frame={{608.75, 766}, {7, 3}} hidden=0 alpha=1
+[12-07 05:06:56] BOT d=9 UILabel frame={{29, 717}, {120, 17}} hidden=0 alpha=1
+[12-07 05:06:56] BOT d=9 UIImageView frame={{29, 745}, {10, 10}} hidden=0 alpha=0.5
+[12-07 05:06:56] BOT d=9 UILabel frame={{45, 741.5}, {252, 17}} hidden=0 alpha=1
+[12-07 05:06:56] BOT d=9 UIButton frame={{29, 770}, {10, 10}} hidden=0 alpha=1
+[12-07 05:06:56] BOT d=10 UIImageView frame={{29, 770}, {10, 10}} hidden=0 alpha=1
+[12-07 05:06:56] BOT d=9 UILabel frame={{45, 766.5}, {108, 17}} hidden=0 alpha=1
+[12-07 05:06:56] BOT d=9 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 05:06:56] BOT d=8 SSNewUidOneKeyLoginView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 05:06:56] BOT d=9 SSReadingLoginIconView frame={{84.730769230769226, 746.2748815165877}, {48, 48}} hidden=0 alpha=1
+[12-07 05:06:56] BOT d=10 UIImageView frame={{96.730769230769226, 758.2748815165877}, {24, 24}} hidden=0 alpha=1
+[12-07 05:06:56] BOT d=10 UIView frame={{84.730769230769226, 746.2748815165877}, {48, 48}} hidden=1 alpha=1
+[12-07 05:06:56] BOT d=9 SSReadingLoginIconView frame={{163.5, 746.2748815165877}, {48, 48}} hidden=0 alpha=1
+[12-07 05:06:56] BOT d=10 UIImageView frame={{175.5, 758.2748815165877}, {24, 24}} hidden=0 alpha=1
+[12-07 05:06:56] BOT d=10 UIView frame={{163.5, 746.2748815165877}, {48, 48}} hidden=1 alpha=1
+[12-07 05:06:56] BOT d=9 SSReadingLoginIconView frame={{242.26923076923077, 746.2748815165877}, {48, 48}} hidden=0 alpha=1
+[12-07 05:06:56] BOT d=10 UIImageView frame={{254.26923076923077, 758.2748815165877}, {24, 24}} hidden=0 alpha=1
+[12-07 05:06:56] BOT d=10 UIView frame={{242.26923076923077, 746.2748815165877}, {48, 48}} hidden=1 alpha=1
+[12-07 05:06:56] BOT d=9 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 05:06:56] BOT d=8 SSNewOneKeyLoginView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 05:06:56] BOT d=9 SSReadingLoginIconView frame={{124.11538461538461, 716}, {48, 48}} hidden=0 alpha=1
+[12-07 05:06:56] BOT d=10 UIImageView frame={{136.11538461538461, 728}, {24, 24}} hidden=0 alpha=1
+[12-07 05:06:56] BOT d=10 UIView frame={{124.11538461538461, 716}, {48, 48}} hidden=1 alpha=1
+[12-07 05:06:56] BOT d=9 SSReadingLoginIconView frame={{202.88461538461539, 716}, {48, 48}} hidden=0 alpha=1
+[12-07 05:06:56] BOT d=10 UIImageView frame={{214.88461538461539, 728}, {24, 24}} hidden=0 alpha=1
+[12-07 05:06:56] BOT d=10 UIView frame={{202.88461538461539, 716}, {48, 48}} hidden=1 alpha=1
+[12-07 05:06:56] BOT d=9 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 05:06:56] BOT d=8 SSNewDefaultLoginView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 05:06:56] BOT d=9 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 05:06:56] BOT d=8 SSNewSendCodeLoginView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 05:06:56] BOT d=9 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 05:06:56] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 05:06:56] BOT d=7 MBProgressHUD frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:06:56] BOT d=8 MBBackgroundView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:13] ===== HongguoClean v15 start (bundle=com.phoenix.video) =====
+[12-07 05:07:13] [hook] SSTabBar setItems:
+[12-07 05:07:13] [hook] SSTabBar setItems:animated:
+[12-07 05:07:13] [hook] SSTabBarController setSelectedIndex:
+[12-07 05:07:13] [hook] SSTabBarController setViewControllers: (商城VC就地替换)
+[12-07 05:07:13] [hook] SSTabBarController setViewControllers:animated:
+[12-07 05:07:13] VIPSTATE SSUser.hasAnyVip -> YES
+[12-07 05:07:13] VIPSTATE SSUser.hasAnySubVip -> YES
+[12-07 05:07:13] [hook] -[SSAdVideoPatchAdapterImpl isAdFreeByVip] -> fixed
+[12-07 05:07:13] [hook] -[SSAdTopViewManager isAdFreeByVip] -> fixed
+[12-07 05:07:13] [hook] NSUserDefaults boolForKey:
+[12-07 05:07:13] [hook] NSJSONSerialization JSONObjectWithData:options:error:
+[12-07 05:07:13] [hook] VePlayerSettingManager getSettingValueWithKey:
+[12-07 05:07:13] [hook] -[TTVideoCacheManager setMaxSize:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoCacheManager setTotalSize:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheSize:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheAge:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineLocalServerConfigure setCacheDirMaxCacheSize:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineLocalServerConfigure setPreloadParallelNum:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineLocalServerConfigure setMaxFileMemCacheSize:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineLocalServerConfigure setSessionCacheIntervalMs:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineOwnPlayer setCacheMaxSeconds:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineOwnPlayer setCacheFileMode:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineOwnPlayer setEnableRangeCacheDuration:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineOwnPlayer setPrepareMaxCachesMs:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineLoadCacheInfo setCacheSize:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineLoadCacheInfo setPreloadSize:] -> fixed
+[12-07 05:07:13] [hook] -[_TTVideoEnginePreloadTrackItem setCacheSize:] -> fixed
+[12-07 05:07:13] [hook] -[_TTVideoEnginePreloadTrackItem setPreloadSize:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineLocalServerTaskInfo setPreloadSize:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineStrategyMedia setPreloadSize:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineStrategyMediaUrlItem setPreloadSize:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineURLInfo setPreloadSize:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEnginePreloaderURLItem setPreloadSize:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEnginePreloaderVideoModelItem setPreloadSize:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEnginePreloaderVidItem setPreloadSize:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadAllTs:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadFirstTs:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineOwnPlayer setEnableIndexCache:] -> fixed
+[12-07 05:07:13] [hook] -[TTVideoEngineOwnPlayer setEnablePlayerPreloadGear:] -> fixed
+[12-07 05:07:13] [hook] TTVideoCacheManager setCacheParameter:maxSize: -> 0
+[12-07 05:07:13] [hook] presentViewController:animated:completion:
+[12-07 05:07:13] [hook] -[SSReadingAdSplashService shouldShowSplashAd] -> fixed
+[12-07 05:07:13] [hook] -[SSReadingAdSplashService shouldShowSplashAdAtHotLaunchByThirdParty] -> fixed
+[12-07 05:07:13] ===== hooks installed =====
+[12-07 05:07:13] APPCLS n=76818
+[12-07 05:07:13] VIPOBJ hook -[SSUser vipInfo]
+[12-07 05:07:13] VIPOBJ total=1
+[12-07 05:07:15] VCSET n=4 SSVideoSeriesFeedViewController | FQTheaterViewController | FQMSEcomXTabMallViewController | SSMyUser637ViewController
+[12-07 05:07:15] MALLSRC vc[2]=FQMSEcomXTabMallViewController -> 空VC(数量仍=4)
+[12-07 05:07:15] VCS n=4: [0 SSVideoSeriesFeedViewController/首页] [1 FQTheaterViewController/剧场] [2 UIViewController/商城] [3 SSMyUser637ViewController/我的]
+[12-07 05:07:15] TABBUTTONS n=4 cls=UITabBarButton
+[12-07 05:07:15] ITEMS n=4:首页|剧场|商城|我的
+[12-07 05:07:15] HIDE mall button idx=2 cls=UITabBarButton items=4 btns=4
+[12-07 05:07:15] MALLEBTN cleared slot=2 cls=SSTabBarTextButton byIdx=1
+[12-07 05:07:15] REFLOW SSTabBar n=3 W=375 -> 125.0 each (#1)
+[12-07 05:07:17] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#2)
+[12-07 05:07:20] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#3)
+[12-07 05:07:20] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#4)
+[12-07 05:07:22] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#5)
+[12-07 05:07:23] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#6)
+[12-07 05:07:23] BOTTOMDUMP[10s] n=75
+[12-07 05:07:23] BOT d=0 UIWindow frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=1 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=2 UIDropShadowView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=3 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=4 UINavigationTransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=5 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=6 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=7 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=8 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=9 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=11 FQRJXCategoryListContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=12 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 05:07:23] BOT d=7 CYLTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 05:07:23] BOT d=8 _UIBarBackground frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=9 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 05:07:23] BOT d=10 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=8 UITabBarButton frame={{0, 755}, {125, 49}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=9 UIImageView frame={{0, 756}, {90, 46}} hidden=0 alpha=0.1500000059604645
+[12-07 05:07:23] BOT d=9 UITabBarButtonLabel frame={{34.5, 775}, {20.5, 12}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=8 UITabBarButton frame={{125, 755}, {125, 49}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=9 UITabBarButtonLabel frame={{159.5, 775}, {20.5, 12}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=8 UITabBarButton frame={{190, 755}, {89, 49}} hidden=1 alpha=1
+[12-07 05:07:23] BOT d=9 UITabBarButtonLabel frame={{224, 775}, {20.5, 12}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=8 UITabBarButton frame={{250, 755}, {125, 49}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=9 UITabBarButtonLabel frame={{284.5, 775}, {20.5, 12}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=7 SSTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 05:07:23] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=8 UIImageView frame={{0, 754.5}, {375, 57.5}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=8 UIView frame={{0, 754.5}, {375, 49.5}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=9 SSTabBarTextButton frame={{0, 754.5}, {187.5, 49.5}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=10 UIView frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=11 UILabel frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=10 LOTAnimationView frame={{35.5, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 05:07:23] BOT d=10 CYLLabel frame={{89, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 05:07:23] BOT d=9 SSTabBarTextButton frame={{187.5, 754.5}, {187.5, 49.5}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=10 UIView frame={{216.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=11 UILabel frame={{216.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=10 LOTAnimationView frame={{222.5, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 05:07:23] BOT d=10 CYLLabel frame={{276, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 05:07:23] BOT d=9 SSTabBarTextButton frame={{189.5, 754.5}, {91, 49.5}} hidden=1 alpha=1
+[12-07 05:07:23] BOT d=10 LOTAnimationView frame={{225, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 05:07:23] BOT d=10 CYLLabel frame={{278.5, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 05:07:23] BOT d=9 SSTabBarTextButton frame={{284.5, 754.5}, {90.5, 49.5}} hidden=1 alpha=1
+[12-07 05:07:23] BOT d=10 UIView frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=11 UILabel frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=10 LOTAnimationView frame={{319.5, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 05:07:23] BOT d=10 CYLLabel frame={{340.5, 768}, {10, 10}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
+[12-07 05:07:23] BOT d=7 UIView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=8 FQReaderSaaSBaseImageView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=9 UICollectionView frame={{-300, 72}, {300, 740}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=9 UIView frame={{-300, 0}, {300, 812}} hidden=1 alpha=1
+[12-07 05:07:23] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
+[12-07 05:07:23] BOT d=7 UIView frame={{375, 0}, {243.75, 812}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=8 UIView frame={{375, 0}, {243.75, 812}} hidden=1 alpha=1
+[12-07 05:07:23] BOT d=8 UIView frame={{375, 772}, {243.75, 16}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=9 UIButton frame={{388.875, 772}, {96, 16}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=10 UIButtonLabel frame={{388.875, 771.5}, {96, 17}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=9 UIButton frame={{484.875, 772}, {120, 16}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=10 UIButtonLabel frame={{484.875, 771.5}, {120, 17}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=8 UITableView frame={{375, 37}, {243.75, 735}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=9 _UIScrollViewScrollIndicator frame={{612.75, 762}, {3, 7}} hidden=0 alpha=0
+[12-07 05:07:23] BOT d=10 UIView frame={{612.75, 762}, {3, 7}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=9 _UIScrollViewScrollIndicator frame={{608.75, 766}, {7, 3}} hidden=0 alpha=0
+[12-07 05:07:23] BOT d=10 UIView frame={{608.75, 766}, {7, 3}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=7 FQVShortVideoBottomFastPlayTipView frame={{0, 738}, {375, 58}} hidden=0 alpha=0
+[12-07 05:07:23] BOT d=8 UIView frame={{157.5, 749}, {60, 36}} hidden=0 alpha=1
+[12-07 05:07:23] BOT d=8 LOTAnimationView frame={{169.5, 751}, {32, 32}} hidden=0 alpha=1
+[12-07 05:07:23] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#7)
+[12-07 05:07:24] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#8)
+[12-07 05:07:24] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#9)
+[12-07 05:07:25] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#10)
+[12-07 05:07:25] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#11)
+[12-07 05:07:26] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#12)
+[12-07 05:07:26] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#13)
+[12-07 05:07:27] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#14)
+[12-07 05:07:27] VIPNUM -[SSVipInfo isVip] -> YES/2100
+[12-07 05:07:27] VIPNUM -[SSVipInfo expireTime] -> YES/2100
+[12-07 05:07:27] VIPNUM -[SSVipInfo leftTime] -> YES/2100
+[12-07 05:07:27] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#15)
+[12-07 05:07:28] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#16)
+[12-07 05:07:28] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#17)
+[12-07 05:07:29] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#18)
+[12-07 05:07:29] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#19)
+[12-07 05:07:29] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#20)
+[12-07 05:07:30] VIPNUM -[SSMyUserVipCategoryCellModel expireTime] -> YES/2100
+[12-07 05:07:30] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#21)
+[12-07 05:07:30] VIPNUM -[SSMyUserViewVipModel expireTime] -> YES/2100
+[12-07 05:07:30] VIPNUM -[SSUserVipInfo is_vip] -> YES/2100
+[12-07 05:07:30] VIPNUM -[SSUserVipInfo expire_time] -> YES/2100
+[12-07 05:07:31] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#22)
+[12-07 05:07:31] VIPNUM total=7
+[12-07 05:07:31] [hook] SSUser vipInfo -> 造 SSVipInfo
+[12-07 05:07:31] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#23)
+[12-07 05:07:32] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#24)
+[12-07 05:07:32] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#25)
+[12-07 05:07:32] VIPOBJ total=0
+[12-07 05:07:32] VIPGEN total=0
+[12-07 05:07:32] VIP install done, generic=0
+[12-07 05:07:33] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#26)
+[12-07 05:07:33] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#27)
+[12-07 05:07:33] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#28)
+[12-07 05:07:34] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#29)
+[12-07 05:07:34] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#30)
+[12-07 05:07:34] VIPOBJ total=0
+[12-07 05:07:35] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#31)
+[12-07 05:07:35] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#32)
+[12-07 05:07:36] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#33)
+[12-07 05:07:36] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#34)
+[12-07 05:07:37] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#35)
+[12-07 05:07:37] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#36)
+[12-07 05:07:37] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#37)
+[12-07 05:07:38] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#38)
+[12-07 05:07:38] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#39)
+[12-07 05:07:39] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#40)
+[12-07 05:07:43] BOTTOMDUMP[30s] n=75
+[12-07 05:07:43] BOT d=0 UIWindow frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=1 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=2 UIDropShadowView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=3 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=4 UINavigationTransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=5 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=6 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=7 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=8 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=9 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=11 FQRJXCategoryListContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=12 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 05:07:43] BOT d=7 CYLTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 05:07:43] BOT d=8 _UIBarBackground frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=9 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 05:07:43] BOT d=10 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=8 UITabBarButton frame={{2, 755}, {90, 49}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=9 UITabBarButtonLabel frame={{36.5, 775}, {20.5, 12}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=8 UITabBarButton frame={{96, 755}, {90, 49}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=9 UIImageView frame={{96, 756}, {90, 46}} hidden=0 alpha=0.1500000059604645
+[12-07 05:07:43] BOT d=9 UITabBarButtonLabel frame={{130.5, 775}, {20.5, 12}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=8 UITabBarButton frame={{190, 755}, {89, 49}} hidden=1 alpha=1
+[12-07 05:07:43] BOT d=9 UITabBarButtonLabel frame={{224, 775}, {20.5, 12}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=8 UITabBarButton frame={{283, 755}, {90, 49}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=9 UITabBarButtonLabel frame={{317.5, 775}, {20.5, 12}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=7 SSTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 05:07:43] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=8 UIImageView frame={{0, 754.5}, {375, 57.5}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=8 UIView frame={{0, 754.5}, {375, 49.5}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=9 SSTabBarTextButton frame={{0, 754.5}, {91, 49.5}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=10 UIView frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=11 UILabel frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=10 LOTAnimationView frame={{35.5, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 05:07:43] BOT d=10 CYLLabel frame={{89, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 05:07:43] BOT d=9 SSTabBarTextButton frame={{95, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=10 UIView frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=11 UILabel frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=10 LOTAnimationView frame={{130, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 05:07:43] BOT d=10 CYLLabel frame={{183.5, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 05:07:43] BOT d=9 SSTabBarTextButton frame={{189.5, 754.5}, {91, 49.5}} hidden=1 alpha=1
+[12-07 05:07:43] BOT d=10 LOTAnimationView frame={{225, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 05:07:43] BOT d=10 CYLLabel frame={{278.5, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 05:07:43] BOT d=9 SSTabBarTextButton frame={{284.5, 754.5}, {90.5, 49.5}} hidden=1 alpha=1
+[12-07 05:07:43] BOT d=10 UIView frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=11 UILabel frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=10 LOTAnimationView frame={{319.5, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 05:07:43] BOT d=10 CYLLabel frame={{340.5, 768}, {10, 10}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
+[12-07 05:07:43] BOT d=7 UIView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=8 FQReaderSaaSBaseImageView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=9 UICollectionView frame={{-300, 72}, {300, 740}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=9 UIView frame={{-300, 0}, {300, 812}} hidden=1 alpha=1
+[12-07 05:07:43] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
+[12-07 05:07:43] BOT d=7 UIView frame={{375, 0}, {243.75, 812}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=8 UIView frame={{375, 0}, {243.75, 812}} hidden=1 alpha=1
+[12-07 05:07:43] BOT d=8 UIView frame={{375, 772}, {243.75, 16}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=9 UIButton frame={{388.875, 772}, {96, 16}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=10 UIButtonLabel frame={{388.875, 771.5}, {96, 17}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=9 UIButton frame={{484.875, 772}, {120, 16}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=10 UIButtonLabel frame={{484.875, 771.5}, {120, 17}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=8 UITableView frame={{375, 37}, {243.75, 735}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=9 _UIScrollViewScrollIndicator frame={{612.75, 762}, {3, 7}} hidden=0 alpha=0
+[12-07 05:07:43] BOT d=10 UIView frame={{612.75, 762}, {3, 7}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=9 _UIScrollViewScrollIndicator frame={{608.75, 766}, {7, 3}} hidden=0 alpha=0
+[12-07 05:07:43] BOT d=10 UIView frame={{608.75, 766}, {7, 3}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=7 FQVShortVideoBottomFastPlayTipView frame={{0, 738}, {375, 58}} hidden=0 alpha=0
+[12-07 05:07:43] BOT d=8 UIView frame={{157.5, 749}, {60, 36}} hidden=0 alpha=1
+[12-07 05:07:43] BOT d=8 LOTAnimationView frame={{169.5, 751}, {32, 32}} hidden=0 alpha=1
+[12-07 05:07:44] VIPOBJ SSUser.vipInfo -> SSUserVipInfo (isNil=0)
+[12-07 05:07:47] VIPOBJ total=0
+[12-07 05:07:57] VIPOBJ total=0
+[12-07 05:08:19] VIPOBJ total=0
+[12-07 05:08:27] VIPOBJ total=0
+[12-07 05:08:32] VIPOBJ total=0
+[12-07 05:09:22] BOTTOMDUMP[90s] n=15
+[12-07 05:09:22] BOT d=0 UIWindow frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:22] BOT d=1 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:22] BOT d=2 UIDropShadowView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:22] BOT d=3 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:22] BOT d=4 UINavigationTransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:22] BOT d=5 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:22] BOT d=6 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:22] BOT d=6 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:22] BOT d=7 SSReadingLynxContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:22] BOT d=8 BDXView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:22] BOT d=9 BDXLynxView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:22] BOT d=10 LynxView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:22] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:22] BOT d=7 FQReaderSaaSLoadingView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:22] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 05:09:27] ===== HongguoClean v15 start (bundle=com.phoenix.video) =====
+[12-07 05:09:27] [hook] SSTabBar setItems:
+[12-07 05:09:27] [hook] SSTabBar setItems:animated:
+[12-07 05:09:27] [hook] SSTabBarController setSelectedIndex:
+[12-07 05:09:27] [hook] SSTabBarController setViewControllers: (商城VC就地替换)
+[12-07 05:09:27] [hook] SSTabBarController setViewControllers:animated:
+[12-07 05:09:27] VIPSTATE SSUser.hasAnyVip -> YES
+[12-07 05:09:27] VIPSTATE SSUser.hasAnySubVip -> YES
+[12-07 05:09:27] [hook] -[SSAdVideoPatchAdapterImpl isAdFreeByVip] -> fixed
+[12-07 05:09:27] [hook] -[SSAdTopViewManager isAdFreeByVip] -> fixed
+[12-07 05:09:27] [hook] NSUserDefaults boolForKey:
+[12-07 05:09:27] [hook] NSJSONSerialization JSONObjectWithData:options:error:
+[12-07 05:09:27] [hook] VePlayerSettingManager getSettingValueWithKey:
+[12-07 05:09:27] [hook] -[TTVideoCacheManager setMaxSize:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoCacheManager setTotalSize:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheSize:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheAge:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineLocalServerConfigure setCacheDirMaxCacheSize:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineLocalServerConfigure setPreloadParallelNum:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineLocalServerConfigure setMaxFileMemCacheSize:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineLocalServerConfigure setSessionCacheIntervalMs:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineOwnPlayer setCacheMaxSeconds:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineOwnPlayer setCacheFileMode:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineOwnPlayer setEnableRangeCacheDuration:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineOwnPlayer setPrepareMaxCachesMs:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineLoadCacheInfo setCacheSize:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineLoadCacheInfo setPreloadSize:] -> fixed
+[12-07 05:09:27] [hook] -[_TTVideoEnginePreloadTrackItem setCacheSize:] -> fixed
+[12-07 05:09:27] [hook] -[_TTVideoEnginePreloadTrackItem setPreloadSize:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineLocalServerTaskInfo setPreloadSize:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineStrategyMedia setPreloadSize:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineStrategyMediaUrlItem setPreloadSize:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineURLInfo setPreloadSize:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEnginePreloaderURLItem setPreloadSize:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEnginePreloaderVideoModelItem setPreloadSize:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEnginePreloaderVidItem setPreloadSize:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadAllTs:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadFirstTs:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineOwnPlayer setEnableIndexCache:] -> fixed
+[12-07 05:09:27] [hook] -[TTVideoEngineOwnPlayer setEnablePlayerPreloadGear:] -> fixed
+[12-07 05:09:27] [hook] TTVideoCacheManager setCacheParameter:maxSize: -> 0
+[12-07 05:09:27] [hook] presentViewController:animated:completion:
+[12-07 05:09:27] [hook] -[SSReadingAdSplashService shouldShowSplashAd] -> fixed
+[12-07 05:09:27] [hook] -[SSReadingAdSplashService shouldShowSplashAdAtHotLaunchByThirdParty] -> fixed
+[12-07 05:09:27] ===== hooks installed =====
+[12-07 05:09:27] APPCLS n=76818
+[12-07 05:09:27] VIPOBJ hook -[SSUser vipInfo]
+[12-07 05:09:27] VIPOBJ total=1
+[12-07 05:09:28] VCSET n=4 SSVideoSeriesFeedViewController | FQTheaterViewController | FQMSEcomXTabMallViewController | SSMyUser637ViewController
+[12-07 05:09:28] MALLSRC vc[2]=FQMSEcomXTabMallViewController -> 空VC(数量仍=4)
+[12-07 05:09:29] VCS n=4: [0 SSVideoSeriesFeedViewController/首页] [1 FQTheaterViewController/剧场] [2 UIViewController/商城] [3 SSMyUser637ViewController/我的]
+[12-07 05:09:29] TABBUTTONS n=4 cls=UITabBarButton
+[12-07 05:09:29] ITEMS n=4:首页|剧场|商城|我的
+[12-07 05:09:29] HIDE mall button idx=2 cls=UITabBarButton items=4 btns=4
+[12-07 05:09:29] MALLEBTN cleared slot=2 cls=SSTabBarTextButton byIdx=1
+[12-07 05:09:29] REFLOW SSTabBar n=3 W=375 -> 125.0 each (#1)
+[12-07 05:09:30] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#2)
+[12-07 05:09:31] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#3)
+[12-07 05:09:31] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#4)
+[12-07 05:09:31] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#5)
+[12-07 05:09:32] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#6)
+[12-07 05:09:32] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#7)
+[12-07 05:09:32] VIPNUM -[SSVipInfo isVip] -> YES/2100
+[12-07 05:09:32] VIPNUM -[SSVipInfo expireTime] -> YES/2100
+[12-07 05:09:32] VIPNUM -[SSVipInfo leftTime] -> YES/2100
+[12-07 05:09:33] VIPNUM -[SSMyUserVipCategoryCellModel expireTime] -> YES/2100
+[12-07 05:09:33] VIPNUM -[SSMyUserViewVipModel expireTime] -> YES/2100
+[12-07 05:09:33] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#8)
+[12-07 05:09:33] VIPNUM -[SSUserVipInfo is_vip] -> YES/2100
+[12-07 05:09:33] VIPNUM -[SSUserVipInfo expire_time] -> YES/2100
+[12-07 05:09:33] VIPNUM total=7
+[12-07 05:09:33] [hook] SSUser vipInfo -> 造 SSVipInfo
+[12-07 05:09:33] VIPGEN -[SSAdReaderCacheData shouldShowAd] -> NO
+[12-07 05:09:33] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#9)
+[12-07 05:09:33] VIPGEN -[SSAdReaderAlertManager isAdFreeByVip] -> YES
+[12-07 05:09:33] VIPGEN -[SSAdReaderAlertVipViewModel isAdFreeByVip] -> YES
+[12-07 05:09:33] VIPGEN -[SSReadingAdMannorContentVC isAdShow] -> NO
+[12-07 05:09:34] VIPGEN -[SSReadingAdSplashService isAdFreeByVip] -> YES
+[12-07 05:09:34] VIPGEN -[SSCommentNameWithTagsItem isVip] -> YES
+[12-07 05:09:34] VIPGEN -[SSCommentUserInfo isVip] -> YES
+[12-07 05:09:34] VIPGEN -[SSNewProfileHeaderModel isVip] -> YES
+[12-07 05:09:34] VIPGEN -[SSOperationCommentItemModel isVip] -> YES
+[12-07 05:09:34] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#10)
+[12-07 05:09:34] VIPGEN -[SSOperationCommentListModel isVip] -> YES
+[12-07 05:09:34] VIPGEN -[SSReaderTopicCommentDetailModel isVip] -> YES
+[12-07 05:09:34] VIPGEN -[SSReaderTopicCommentListModel isVip] -> YES
+[12-07 05:09:34] VIPGEN -[SSReadingCommentModel isVip] -> YES
+[12-07 05:09:34] VIPGEN -[SSTopicDetailModel isVip] -> YES
+[12-07 05:09:34] VIPGEN -[SSUGCMentionSelectorUserCellViewModel isVip] -> YES
+[12-07 05:09:34] VIPGEN -[SSBookCommentDetailItemModel isVip] -> YES
+[12-07 05:09:34] VIPGEN -[SSBookCommentDetailListModel isVip] -> YES
+[12-07 05:09:34] VIPGEN -[SSMyUserCell0Model isVip] -> YES
+[12-07 05:09:34] VIPGEN -[SSMyUserCell0Model hasAnySubVip] -> YES
+[12-07 05:09:34] VIPGEN -[SSMyUserViewUserModel isVip] -> YES
+[12-07 05:09:34] VIPGEN -[SSMyUserViewUserModel hasAnySubVip] -> YES
+[12-07 05:09:34] VIPGEN -[SSMyUserCell1Model isVip] -> YES
+[12-07 05:09:34] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#11)
+[12-07 05:09:34] VIPGEN -[SSBizVideoInVideoPatchAdServiceImp canShowAd] -> NO
+[12-07 05:09:34] VIPGEN -[SSShortStrategyBase isVip] -> YES
+[12-07 05:09:34] VIPGEN -[SSVipPubPayServiceImpl nowIsVip] -> YES
+[12-07 05:09:34] VIPGEN -[SSVipPubPayServiceImpl nowIsPublisVip] -> YES
+[12-07 05:09:35] VIPGEN -[SSUGSignInDetailData isVip] -> YES
+[12-07 05:09:35] VIPGEN -[SSCommentUserStrInfo isVip] -> YES
+[12-07 05:09:35] VIPGEN -[SSAccountInfo isVip] -> YES
+[12-07 05:09:35] VIPGEN -[SSInteractivationMessage isVip] -> YES
+[12-07 05:09:35] VIPGEN -[SSVipInfo isUnionVip] -> YES
+[12-07 05:09:35] VIPGEN -[SSVipInfo isAdVip] -> YES
+[12-07 05:09:35] VIPGEN -[SSUserTag isVip] -> YES
+[12-07 05:09:35] VIPGEN total=33
+[12-07 05:09:35] VIP install done, generic=33
+[12-07 05:09:35] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#12)
+[12-07 05:09:35] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#13)
+[12-07 05:09:36] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#14)
+[12-07 05:09:36] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#15)
+[12-07 05:09:37] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#16)
+[12-07 05:09:37] BOTTOMDUMP[10s] n=73
+[12-07 05:09:37] BOT d=0 UIWindow frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=1 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=2 UIDropShadowView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=3 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=4 UINavigationTransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=5 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=6 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=7 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=8 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=9 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=11 FQRJXCategoryListContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=12 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=11 FQReaderSaaSLoadingView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 05:09:37] BOT d=7 CYLTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 05:09:37] BOT d=8 _UIBarBackground frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=9 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 05:09:37] BOT d=10 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=8 UITabBarButton frame={{0, 755}, {125, 49}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=9 UITabBarButtonLabel frame={{34.5, 775}, {20.5, 12}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=8 UITabBarButton frame={{125, 755}, {125, 49}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=9 UIImageView frame={{125, 756}, {90, 46}} hidden=0 alpha=0.1500000059604645
+[12-07 05:09:37] BOT d=9 UITabBarButtonLabel frame={{159.5, 775}, {20.5, 12}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=8 UITabBarButton frame={{190, 755}, {89, 49}} hidden=1 alpha=1
+[12-07 05:09:37] BOT d=9 UITabBarButtonLabel frame={{224, 775}, {20.5, 12}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=8 UITabBarButton frame={{250, 755}, {125, 49}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=9 UITabBarButtonLabel frame={{284.5, 775}, {20.5, 12}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=7 SSTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 05:09:37] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=8 UIImageView frame={{0, 754.5}, {375, 57.5}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=8 UIView frame={{0, 754.5}, {375, 49.5}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=9 SSTabBarTextButton frame={{0, 754.5}, {187.5, 49.5}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=10 UIView frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=11 UILabel frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=10 LOTAnimationView frame={{35.5, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 05:09:37] BOT d=10 CYLLabel frame={{89, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 05:09:37] BOT d=9 SSTabBarTextButton frame={{187.5, 754.5}, {187.5, 49.5}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=10 UIView frame={{216.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=11 UILabel frame={{216.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=10 LOTAnimationView frame={{222.5, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 05:09:37] BOT d=10 CYLLabel frame={{276, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 05:09:37] BOT d=9 SSTabBarTextButton frame={{189.5, 754.5}, {91, 49.5}} hidden=1 alpha=1
+[12-07 05:09:37] BOT d=10 LOTAnimationView frame={{225, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 05:09:37] BOT d=10 CYLLabel frame={{278.5, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 05:09:37] BOT d=9 SSTabBarTextButton frame={{284.5, 754.5}, {90.5, 49.5}} hidden=1 alpha=1
+[12-07 05:09:37] BOT d=10 UIView frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=11 UILabel frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=10 LOTAnimationView frame={{319.5, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 05:09:37] BOT d=10 CYLLabel frame={{340.5, 768}, {10, 10}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
+[12-07 05:09:37] BOT d=7 UIView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=8 FQReaderSaaSBaseImageView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=9 UICollectionView frame={{-300, 72}, {300, 740}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=9 UIView frame={{-300, 0}, {300, 812}} hidden=1 alpha=1
+[12-07 05:09:37] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
+[12-07 05:09:37] BOT d=7 UIView frame={{375, 0}, {243.75, 812}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=8 UIView frame={{375, 0}, {243.75, 812}} hidden=1 alpha=1
+[12-07 05:09:37] BOT d=8 UIView frame={{375, 772}, {243.75, 16}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=9 UIButton frame={{388.875, 772}, {96, 16}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=10 UIButtonLabel frame={{388.875, 771.5}, {96, 17}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=9 UIButton frame={{484.875, 772}, {120, 16}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=10 UIButtonLabel frame={{484.875, 771.5}, {120, 17}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=8 UITableView frame={{375, 37}, {243.75, 735}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=9 _UIScrollViewScrollIndicator frame={{612.75, 762}, {3, 7}} hidden=0 alpha=0
+[12-07 05:09:37] BOT d=10 UIView frame={{612.75, 762}, {3, 7}} hidden=0 alpha=1
+[12-07 05:09:37] BOT d=9 _UIScrollViewScrollIndicator frame={{608.75, 766}, {7, 3}} hidden=0 alpha=0
+[12-07 05:09:37] BOT d=10 UIView frame={{608.75, 766}, {7, 3}} hidden=0 alpha=1
+[12-07 05:09:37] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#17)
+[12-07 05:09:38] VIPOBJ total=0
+[12-07 05:09:38] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#18)
+[12-07 05:09:38] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#19)
+[12-07 05:09:39] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#20)
+[12-07 05:09:39] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#21)
+[12-07 05:09:40] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#22)
+[12-07 05:09:40] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#23)
+[12-07 05:09:41] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#24)
+[12-07 05:09:41] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#25)
+[12-07 05:09:42] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#26)
+[12-07 05:09:42] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#27)
+[12-07 05:09:43] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#28)
+[12-07 05:09:43] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#29)
+[12-07 05:09:44] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#30)
+[12-07 05:09:44] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#31)
+[12-07 05:09:45] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#32)
+[12-07 05:09:45] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#33)
+[12-07 05:09:45] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#34)
+[12-07 05:09:46] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#35)
+[12-07 05:09:46] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#36)
+[12-07 05:09:47] REFLOW SSTabBar n=2 W=375 -> 187.5 each (#37)
