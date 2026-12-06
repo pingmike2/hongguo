@@ -1,0 +1,486 @@
+{"app_name":"Eggplant","timestamp":"2026-12-07 04:06:04.00 +0800","app_version":"7.3.5","slice_uuid":"db9a82d0-ec47-313e-af36-fa4cdfea6a2b","adam_id":"6451407032","build_version":"7.3.5.32","platform":2,"bundleID":"com.phoenix.video","share_with_app_devs":0,"is_first_party":0,"bug_type":"309","os_version":"iPhone OS 16.5 (20F66)","roots_installed":0,"name":"Eggplant","incident_id":"38120A41-6868-4A43-98B0-0C4F94B47AEB"}
+{
+  "uptime" : 170000,
+  "procRole" : "Foreground",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "iPhone12,1",
+  "coalitionID" : 1051,
+  "osVersion" : {
+    "isEmbedded" : true,
+    "train" : "iPhone OS 16.5",
+    "releaseType" : "User",
+    "build" : "20F66"
+  },
+  "captureTime" : "2026-12-07 04:05:55.0006 +0800",
+  "incident" : "38120A41-6868-4A43-98B0-0C4F94B47AEB",
+  "pid" : 45427,
+  "cpuType" : "ARM-64",
+  "roots_installed" : 0,
+  "bug_type" : "309",
+  "procLaunch" : "2026-12-07 04:05:34.6567 +0800",
+  "procStartAbsTime" : 4304866636094,
+  "procExitAbsTime" : 4305354849471,
+  "procName" : "Eggplant",
+  "procPath" : "\/private\/var\/containers\/Bundle\/Application\/7EFF7C2D-F59A-406D-B868-3131CF4BF448\/Eggplant.app\/Eggplant",
+  "bundleInfo" : {"CFBundleShortVersionString":"7.3.5","CFBundleVersion":"7.3.5.32","CFBundleIdentifier":"com.phoenix.video","DTAppStoreToolsBuild":"17F106"},
+  "storeInfo" : {"storeCohortMetadata":"10|date=1796515200000","itemID":"6451407032","deviceIdentifierForVendor":"3E880652-859E-4086-A17A-1709CDCFCAFE","softwareVersionExternalIdentifier":"890267726","thirdParty":true,"applicationVariant":"1:iPhone12,1:15"},
+  "parentProc" : "launchd",
+  "parentPid" : 1,
+  "coalitionName" : "com.phoenix.video",
+  "crashReporterKey" : "0f898ace984d8901df88e81680ae85aa0ff369ca",
+  "wasUnlockedSinceBoot" : 1,
+  "isLocked" : 0,
+  "codeSigningID" : "com.phoenix.video",
+  "codeSigningTeamID" : "96NCRR7UWT",
+  "codeSigningFlags" : 838885377,
+  "codeSigningValidationCategory" : 4,
+  "codeSigningTrustLevel" : 0,
+  "basebandVersion" : "4.02.01",
+  "exception" : {"codes":"0x0000000000000000, 0x0000000000000000","rawCodes":[0,0],"type":"EXC_CRASH","signal":"SIGKILL"},
+  "termination" : {"code":2343432205,"flags":6,"namespace":"FRONTBOARD","reasons":["<RBSTerminateContext| domain:10 code:0x8BADF00D explanation:process-launch watchdog transgression: application<com.phoenix.video>:45427 exhausted real (wall clock) time allowance of 20.00 seconds","ProcessVisibility: Foreground","ProcessState: Running","WatchdogEvent: process-launch","WatchdogVisibility: Foreground","WatchdogCPUStatistics: (","\"Elapsed total CPU time (seconds): 78.690 (user 78.690, system 0.000), 65% CPU\",","\"Elapsed application CPU time (seconds): 16.464, 14% CPU\"",") reportType:CrashLog maxTerminationResistance:Interactive>"]},
+  "ktriageinfo" : "VM - (arg = 0x0) pmap_enter retried due to resource shortage\nVM - (arg = 0x0) pmap_enter retried due to resource shortage\nVM - (arg = 0x0) pmap_enter retried due to resource shortage\nVM - (arg = 0x0) pmap_enter retried due to resource shortage\nVM - (arg = 0x0) pmap_enter retried due to resource shortage\n",
+  "faultingThread" : 0,
+  "threads" : [{"triggered":true,"id":1367768,"threadState":{"x":[{"value":4889492224},{"value":4889484464},{"value":4859442609},{"value":6127068511},{"value":6127068664},{"value":0},{"value":0},{"value":0},{"value":60},{"value":1815378276},{"value":4},{"value":4872323072},{"value":4774805504},{"value":2045},{"value":3899494478},{"value":3897395279},{"value":14573503508},{"value":368},{"value":0},{"value":0},{"value":0},{"value":0},{"value":4889484464},{"value":4859442608},{"value":6127068872},{"value":6127068887},{"value":6127068888},{"value":7244201984},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":4892523532},"cpsr":{"value":1610612736},"fp":{"value":6127068832},"sp":{"value":6127068368},"esr":{"value":2449473607,"description":"(Data Abort) byte write Translation fault"},"pc":{"value":4892500932,"matchesCrashFrame":1},"far":{"value":29975445648}},"queue":"com.apple.main-thread","frames":[{"imageOffset":25540,"symbol":"dyld4::Loader::loadAddress(dyld4::RuntimeState&) const","symbolLocation":60,"imageIndex":0},{"imageOffset":57116,"symbol":"dyld4::APIs::dyld_image_path_containing_address(void const*)","symbolLocation":72,"imageIndex":0},{"imageOffset":101004,"symbol":"internal_class_getImageName(objc_class*, char const**)","symbolLocation":24,"imageIndex":43},{"imageOffset":90400,"symbol":"class_getImageName","symbolLocation":44,"imageIndex":43},{"imageOffset":38860,"symbol":"patchVipNumberGetters","symbolLocation":644,"imageIndex":17},{"imageOffset":19676,"symbol":"initClean","symbolLocation":2508,"imageIndex":17},{"imageOffset":197068,"symbol":"invocation function for block in dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const::$_0::operator()() const","symbolLocation":168,"imageIndex":0},{"imageOffset":404772,"symbol":"invocation function for block in dyld3::MachOAnalyzer::forEachInitializer(Diagnostics&, dyld3::MachOAnalyzer::VMAddrConverter const&, void (unsigned int) block_pointer, void const*) const","symbolLocation":340,"imageIndex":0},{"imageOffset":39072,"symbol":"invocation function for block in dyld3::MachOFile::forEachSection(void (dyld3::MachOFile::SectionInfo const&, bool, bool&) block_pointer) const","symbolLocation":528,"imageIndex":0},{"imageOffset":35864,"symbol":"dyld3::MachOFile::forEachLoadCommand(Diagnostics&, void (load_command const*, bool&) block_pointer) const","symbolLocation":296,"imageIndex":0},{"imageOffset":33200,"symbol":"dyld3::MachOFile::forEachSection(void (dyld3::MachOFile::SectionInfo const&, bool, bool&) block_pointer) const","symbolLocation":192,"imageIndex":0},{"imageOffset":82192,"symbol":"dyld3::MachOAnalyzer::forEachInitializer(Diagnostics&, dyld3::MachOAnalyzer::VMAddrConverter const&, void (unsigned int) block_pointer, void const*) const","symbolLocation":516,"imageIndex":0},{"imageOffset":67800,"symbol":"dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const","symbolLocation":448,"imageIndex":0},{"imageOffset":52556,"symbol":"dyld4::Loader::runInitializersBottomUp(dyld4::RuntimeState&, dyld3::Array<dyld4::Loader const*>&) const","symbolLocation":220,"imageIndex":0},{"imageOffset":52520,"symbol":"dyld4::Loader::runInitializersBottomUp(dyld4::RuntimeState&, dyld3::Array<dyld4::Loader const*>&) const","symbolLocation":184,"imageIndex":0},{"imageOffset":52520,"symbol":"dyld4::Loader::runInitializersBottomUp(dyld4::RuntimeState&, dyld3::Array<dyld4::Loader const*>&) const","symbolLocation":184,"imageIndex":0},{"imageOffset":197208,"symbol":"dyld4::Loader::runInitializersBottomUpPlusUpwardLinks(dyld4::RuntimeState&) const::$_1::operator()() const","symbolLocation":112,"imageIndex":0},{"imageOffset":75424,"symbol":"dyld4::Loader::runInitializersBottomUpPlusUpwardLinks(dyld4::RuntimeState&) const","symbolLocation":304,"imageIndex":0},{"imageOffset":295492,"symbol":"dyld4::APIs::runAllInitializersForMain()","symbolLocation":340,"imageIndex":0},{"imageOffset":114748,"symbol":"dyld4::prepare(dyld4::APIs&, dyld3::MachOAnalyzer const*)","symbolLocation":3404,"imageIndex":0},{"imageOffset":105692,"symbol":"start","symbolLocation":1948,"imageIndex":0}]},{"id":1367848,"frames":[{"imageOffset":2932,"symbol":"start_wqthread","symbolLocation":0,"imageIndex":44}]}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4892475392,
+    "size" : 606208,
+    "uuid" : "444f5041-322e-3400-99c7-05ee532e9c0d",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/basebin\/gen\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4339777536,
+    "size" : 435027968,
+    "uuid" : "db9a82d0-ec47-313e-af36-fa4cdfea6a2b",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/7EFF7C2D-F59A-406D-B868-3131CF4BF448\/Eggplant.app\/Eggplant",
+    "name" : "Eggplant"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4889952256,
+    "size" : 49152,
+    "uuid" : "13703c4e-6a6e-30f6-8139-46b572ce3884",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/basebin\/systemhook.dylib",
+    "name" : "systemhook.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4890050560,
+    "size" : 32768,
+    "uuid" : "6035ec51-47a8-3256-bd86-088efe09840f",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/7EFF7C2D-F59A-406D-B868-3131CF4BF448\/Eggplant.app\/Frameworks\/AAASSOptimizer.framework\/AAASSOptimizer",
+    "name" : "AAASSOptimizer"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4890755072,
+    "size" : 524288,
+    "uuid" : "15bce8be-d850-3895-9709-37857f412fdd",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/7EFF7C2D-F59A-406D-B868-3131CF4BF448\/Eggplant.app\/Frameworks\/ByteRTCNICOExtension.framework\/ByteRTCNICOExtension",
+    "name" : "ByteRTCNICOExtension"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4898766848,
+    "size" : 4620288,
+    "uuid" : "04cd6596-b3e0-3026-ab3c-9c74be4d7591",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/7EFF7C2D-F59A-406D-B868-3131CF4BF448\/Eggplant.app\/Frameworks\/CLMEngineKit.framework\/CLMEngineKit",
+    "name" : "CLMEngineKit"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4893491200,
+    "size" : 475136,
+    "uuid" : "6a93bf54-62d7-36d8-9972-e447db9c05ba",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/7EFF7C2D-F59A-406D-B868-3131CF4BF448\/Eggplant.app\/Frameworks\/RealXBase.framework\/RealXBase",
+    "name" : "RealXBase"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4904108032,
+    "size" : 3096576,
+    "uuid" : "acc3ad75-5917-3565-8db2-ae6713f4a2e1",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/7EFF7C2D-F59A-406D-B868-3131CF4BF448\/Eggplant.app\/Frameworks\/TTFFmpeg.framework\/TTFFmpeg",
+    "name" : "TTFFmpeg"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4895522816,
+    "size" : 540672,
+    "uuid" : "cde25895-ccfb-3da6-b4ba-2f2a72b16d8f",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/7EFF7C2D-F59A-406D-B868-3131CF4BF448\/Eggplant.app\/Frameworks\/TXStartSDK.framework\/TXStartSDK",
+    "name" : "TXStartSDK"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4920393728,
+    "size" : 9175040,
+    "uuid" : "16db0c2d-5f70-339d-961a-017ec47fc0f7",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/7EFF7C2D-F59A-406D-B868-3131CF4BF448\/Eggplant.app\/Frameworks\/VolcEngineRTC.framework\/VolcEngineRTC",
+    "name" : "VolcEngineRTC"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4912037888,
+    "size" : 884736,
+    "uuid" : "7745433a-ee1a-317c-ae71-0a58c4a8847c",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/7EFF7C2D-F59A-406D-B868-3131CF4BF448\/Eggplant.app\/Frameworks\/boringssl.framework\/boringssl",
+    "name" : "boringssl"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4931059712,
+    "size" : 3489792,
+    "uuid" : "81435cc9-92f3-3841-aee2-297938429b85",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/7EFF7C2D-F59A-406D-B868-3131CF4BF448\/Eggplant.app\/Frameworks\/byteaudio.framework\/byteaudio",
+    "name" : "byteaudio"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4891344896,
+    "size" : 409600,
+    "uuid" : "43b662f9-c640-3729-9a7c-d000a4ea1e92",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/7EFF7C2D-F59A-406D-B868-3131CF4BF448\/Eggplant.app\/Frameworks\/bytevc0.framework\/bytevc0",
+    "name" : "bytevc0"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4896882688,
+    "size" : 917504,
+    "uuid" : "1668bdb1-40a9-32d1-b94d-c416c7bd80f2",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/7EFF7C2D-F59A-406D-B868-3131CF4BF448\/Eggplant.app\/Frameworks\/bytevc1enc.framework\/bytevc1enc",
+    "name" : "bytevc1enc"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4894162944,
+    "size" : 344064,
+    "uuid" : "d70df627-06db-38f8-baac-dd3d766f8abb",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/7EFF7C2D-F59A-406D-B868-3131CF4BF448\/Eggplant.app\/Frameworks\/isecgm.framework\/isecgm",
+    "name" : "isecgm"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4894638080,
+    "size" : 147456,
+    "uuid" : "3e629970-7906-3cfa-a126-edaced92a122",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/7EFF7C2D-F59A-406D-B868-3131CF4BF448\/Eggplant.app\/Frameworks\/libvcn.framework\/libvcn",
+    "name" : "libvcn"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4914331648,
+    "size" : 458752,
+    "uuid" : "3314f09c-2b2a-3911-953d-f31c8e0de93d",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/7EFF7C2D-F59A-406D-B868-3131CF4BF448\/Eggplant.app\/Frameworks\/phcpad.framework\/phcpad",
+    "name" : "phcpad"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4890165248,
+    "size" : 81920,
+    "uuid" : "4c4c4427-5555-3144-a12b-4dd22a871835",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/7EFF7C2D-F59A-406D-B868-3131CF4BF448\/Eggplant.app\/Frameworks\/Clean.dylib",
+    "name" : "Clean.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4898471936,
+    "size" : 65536,
+    "uuid" : "ffff59e2-d6f0-3bb1-9caf-6daa1fa15dbe",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/TweakInject\/   Choicy.dylib",
+    "name" : "   Choicy.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4890591232,
+    "size" : 32768,
+    "uuid" : "668e5d82-7a07-3589-8a12-7b20305d5daa",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/libroot.dylib",
+    "name" : "libroot.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4895342592,
+    "size" : 49152,
+    "uuid" : "60861650-8276-382c-8814-7c4795d55cf1",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/ellekit\/OldABI.dylib",
+    "name" : "OldABI.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4892377088,
+    "size" : 32768,
+    "uuid" : "89a50de9-a52a-3b37-93f1-f05909d31134",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/TweakInject\/ Crane.dylib",
+    "name" : " Crane.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4909760512,
+    "size" : 163840,
+    "uuid" : "ad0ac18b-369e-30c2-acc9-0136cba9aa78",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/libellekit.dylib",
+    "name" : "libellekit.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4911529984,
+    "size" : 360448,
+    "uuid" : "77706a88-011f-30d5-add9-18adf7d3e73f",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/TweakInject\/ADockX.dylib",
+    "name" : "ADockX.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4919918592,
+    "size" : 327680,
+    "uuid" : "3d0badf1-f68b-35fe-a3fa-ae4dfddefd02",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/Library\/PreferenceBundles\/DockXPrefs.bundle\/DockXPrefs",
+    "name" : "DockXPrefs"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4895244288,
+    "size" : 49152,
+    "uuid" : "1d758596-b525-394a-8308-7bea6589e7de",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/TweakInject\/AFHook.dylib",
+    "name" : "AFHook.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4910170112,
+    "size" : 32768,
+    "uuid" : "474e4610-eb0f-365e-83a9-591fa1f5da15",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/TweakInject\/BatteryView.dylib",
+    "name" : "BatteryView.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4898635776,
+    "size" : 32768,
+    "uuid" : "987515ad-d761-375c-adb1-ee90212bf17e",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/TweakInject\/BlockAppsCreateAlbum.dylib",
+    "name" : "BlockAppsCreateAlbum.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4910252032,
+    "size" : 81920,
+    "uuid" : "15ff623f-353b-39e3-83ca-012fa5ca9c97",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/Library\/Frameworks\/Cephei.framework\/Cephei",
+    "name" : "Cephei"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4917624832,
+    "size" : 98304,
+    "uuid" : "ae46c4c8-cf94-38a3-a51a-4d218cbce3f0",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/TweakInject\/CopyVaultHelper.dylib",
+    "name" : "CopyVaultHelper.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4910399488,
+    "size" : 32768,
+    "uuid" : "884f50aa-4e81-31c0-8e8f-375346451f65",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/TweakInject\/DisableShutterSound.dylib",
+    "name" : "DisableShutterSound.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4939120640,
+    "size" : 868352,
+    "uuid" : "98b04edd-27fc-3ccc-853e-edcd77eab5c9",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/TweakInject\/HammerIt.dylib",
+    "name" : "HammerIt.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4935221248,
+    "size" : 32768,
+    "uuid" : "08790daa-e024-3eb5-9711-9d0e60ddfa4f",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/libsandy.dylib",
+    "name" : "libsandy.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4935303168,
+    "size" : 32768,
+    "uuid" : "568f6a3d-f44f-31fe-be5b-ed13e2b909c5",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/TweakInject\/Lightshield.dylib",
+    "name" : "Lightshield.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4935385088,
+    "size" : 32768,
+    "uuid" : "bb41169d-4426-3582-9544-c78e0197b1e6",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/TweakInject\/LimneosCrack.dylib",
+    "name" : "LimneosCrack.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4935467008,
+    "size" : 65536,
+    "uuid" : "3f227128-3d6a-3176-827e-ccfce3ad43e6",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/TweakInject\/Satella.dylib",
+    "name" : "Satella.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4936695808,
+    "size" : 32768,
+    "uuid" : "97f928e7-6ecb-3c02-984e-7b5e4638e646",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/TweakInject\/SimpleActivationActions.dylib",
+    "name" : "SimpleActivationActions.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4936777728,
+    "size" : 32768,
+    "uuid" : "45f61e68-038b-3f24-9563-39a278f00716",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/TweakInject\/Speedster.dylib",
+    "name" : "Speedster.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4935041024,
+    "size" : 81920,
+    "uuid" : "fbec81ec-685c-371e-af8a-94cb9b87f741",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/TweakInject\/Zetsu.dylib",
+    "name" : "Zetsu.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4937089024,
+    "size" : 49152,
+    "uuid" : "5d4b2b65-baa8-38c1-8ea4-eb9f1d2bd5c6",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/TweakInject\/leftPan.dylib",
+    "name" : "leftPan.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4937203712,
+    "size" : 32768,
+    "uuid" : "73f7a0fc-4fae-3eae-b490-f30b0d9cc231",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/TweakInject\/tess.dylib",
+    "name" : "tess.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4936859648,
+    "size" : 65536,
+    "uuid" : "b59f9ee7-886c-3be8-907d-101a4e98ac8d",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/Library\/Frameworks\/AltList.framework\/AltList",
+    "name" : "AltList"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4936974336,
+    "size" : 32768,
+    "uuid" : "d04d283e-713a-3adb-81a6-dee189b9bb75",
+    "path" : "\/private\/preboot\/B26BD490A38CA1D9D5180A9377B3FA520A6D4C747B1153488139F3922A1972820C0E7697AA8190E0C52861D41A847623\/dopamine-vo7jzq\/procursus\/usr\/lib\/TweakInject\/强制第三方键盘.dylib",
+    "name" : "强制第三方键盘.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 7244955648,
+    "size" : 278432,
+    "uuid" : "085a190c-6214-38ea-accb-428c3e8afa65",
+    "path" : "\/usr\/lib\/libobjc.A.dylib",
+    "name" : "libobjc.A.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 8969945088,
+    "size" : 49140,
+    "uuid" : "8894310a-745f-3407-99f0-1fd54442561d",
+    "path" : "\/usr\/lib\/system\/libsystem_pthread.dylib",
+    "name" : "libsystem_pthread.dylib"
+  }
+],
+  "sharedCache" : {
+  "base" : 7244201984,
+  "size" : 3010166784,
+  "uuid" : "07361364-7d97-3e07-87c5-6d3c7687c968"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=1.6G resident=0K(0%) swapped_out_or_unallocated=1.6G(100%)\nWritable regions: Total=569.8M written=0K(0%) resident=0K(0%) swapped_out=0K(0%) unallocated=569.8M(100%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nActivity Tracing                   256K        1 \nColorSync                           16K        1 \nData                                16K        1 \nKernel Alloc Once                   32K        1 \nMALLOC                           560.0M       36 \nMALLOC guard page                   64K        4 \nMach message                        96K        6 \nSTACK GUARD                         32K        2 \nStack                             1552K        2 \nVM_ALLOCATE                         48K        3 \n__AUTH                            2713K      305 \n__AUTH_CONST                      32.8M      780 \n__CTF                               824        1 \n__DATA                            78.0M      824 \n__DATA_ADAPTER                      16K        1 \n__DATA_CONST                      76.5M      815 \n__DATA_DIRTY                      8609K      711 \n__DATA_DYNAMIC                      16K        1 \n__FONT_DATA                        2352        1 \n__INFO_FILTER                         8        1 \n__LINKEDIT                       339.9M       44 \n__LYNX__DATA                        16K        1 \n__OBJC_RO                         79.8M        1 \n__OBJC_RW                         2463K        1 \n__TEXT                             1.2G      850 \ndyld private memory                272K        1 \nmapped file                       29.3M        3 \nshared memory                       80K        5 \n===========                     =======  ======= \nTOTAL                              2.4G     4403 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "com.apple.main-thread"
+  }
+},
+  "logWritingSignature" : "1965e0a8ded4f3cfcb84231ebaf41e8aa70aa871",
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "6010753cf9bfc4000c247bdd",
+      "factorPackIds" : {
+        "BIFROST_DEV_2" : "6a4e95c14c654b7c2d05196c"
+      },
+      "deploymentId" : 240002400
+    },
+    {
+      "rolloutId" : "62c5aa49beff895c8683d259",
+      "factorPackIds" : {
+
+      },
+      "deploymentId" : 240000441
+    }
+  ],
+  "experiments" : [
+
+  ]
+}
+}
