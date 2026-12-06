@@ -1,3 +1,4 @@
+// v5: 商城 tab 是服务端下发后才冒出来的 → items 标题定位 + setItems 钩子 + 0.5s 看门狗
 // HongguoClean v4 - 红果短剧 7.3.5 (TrollFools 注入 App Store 版)
 //
 // v3 崩溃根因（crash 栈 lastExceptionBacktrace）：
@@ -161,16 +162,30 @@ static void applyMallHidden(void) {
             NSArray *btns = tabButtons(bar);
             cleanLogOnce(@"btns", @"TABBUTTONS n=%lu cls=%@", (unsigned long)btns.count,
                          btns.count ? NSStringFromClass([btns[0] class]) : @"-");
+            int miItems = -1;
+            NSArray *items = bar.items;
+            for (NSUInteger i = 0; i < items.count; i++) {
+                UITabBarItem *it = (UITabBarItem *)items[i];
+                for (NSString *t in cfgArray(@"MallTabTitles", @[]))
+                    if (it.title.length && [it.title containsString:t]) { miItems = (int)i; break; }
+                if (miItems >= 0) break;
+            }
+            cleanLogOnce([NSString stringWithFormat:@"items%lu", (unsigned long)items.count],
+                         @"ITEMS n=%lu:%@", (unsigned long)items.count,
+                         [[items valueForKey:@"title"] componentsJoinedByString:@"|"]);
+            int idx = miItems >= 0 ? miItems : mi;
             UIView *target = nil;
             for (UIView *cand in btns) if (viewHasMallText(cand)) { target = cand; break; }
-            if (!target && mi < (int)btns.count) target = (UIView *)btns[mi];
+            if (!target && idx >= 0 && idx < (int)btns.count) target = (UIView *)btns[idx];
             if (target) {
                 UIView *b = target;
                 if (!b.hidden) {
                     b.hidden = YES;
-                    cleanLog(@"HIDE mall button idx=%d cls=%@", mi, NSStringFromClass([b class]));
+                    cleanLog(@"HIDE mall button idx=%d cls=%@ items=%lu btns=%lu", idx, NSStringFromClass([b class]), (unsigned long)items.count, (unsigned long)btns.count);
                 }
                 // 剩余按钮重新均分铺满
+                if (b.hidden == NO) b.hidden = YES;
+                if (b.alpha < 1.0) b.alpha = 1.0;
                 NSMutableArray *vis = [NSMutableArray array];
                 for (UIView *x in btns) if (!x.hidden && x.frame.size.width > 0) [vis addObject:x];
                 CGFloat W = bar.bounds.size.width;
@@ -200,6 +215,17 @@ static void mySSTabLayout(id self, SEL _cmd) {
     applyMallHidden();
 }
 
+
+static IMP gOrigBarItems = NULL, gOrigBarItemsAnim = NULL;
+static void myBarSetItems(id self, SEL _cmd, NSArray *items) {
+    ((void(*)(id, SEL, NSArray*))gOrigBarItems)(self, _cmd, items);
+    dispatch_async(dispatch_get_main_queue(), ^{ @autoreleasepool { applyMallHidden(); } });
+}
+static void myBarSetItemsAnim(id self, SEL _cmd, NSArray *items, BOOL anim) {
+    ((void(*)(id, SEL, NSArray*, BOOL))gOrigBarItemsAnim)(self, _cmd, items, anim);
+    dispatch_async(dispatch_get_main_queue(), ^{ @autoreleasepool { applyMallHidden(); } });
+}
+
 static IMP gOrigSetSelIdx = NULL;
 static void mySetSelIdx(id self, SEL _cmd, NSUInteger idx) {
     if (cfgBool(@"RemoveMallTab", YES) && gMallIdx >= 0 && (int)idx == gMallIdx) {
@@ -220,11 +246,30 @@ static void mySetVCsLog(id self, SEL _cmd, NSArray *vcs) {
 }
 
 static void installTabHooks(void) {
-    Class sst = objc_getClass("SSTabBar");
-    if (sst) {
+    // 真类是 UITabBar（日志里按钮 cls=UITabBarButton），SSTabBar 只是子类或无实体
+    const char *barCls[] = {"SSTabBar", "UITabBar"};
+    for (int i = 0; i < 2 && !gOrigSSTabLayout; i++) {
+        Class sst = objc_getClass(barCls[i]);
+        if (!sst) continue;
         Method m = class_getInstanceMethod(sst, @selector(layoutSubviews));
         if (m) { gOrigSSTabLayout = method_setImplementation(m, (IMP)mySSTabLayout);
-                 cleanLog(@"[hook] SSTabBar layoutSubviews"); }
+                 cleanLog(@"[hook] %s layoutSubviews", barCls[i]); }
+    }
+    // 服务端下发后 UIKit 会 setItems: 重建按钮，钩住它立刻压掉商城
+    for (int i = 0; i < 2; i++) {
+        Class sst = objc_getClass(barCls[i]);
+        if (!sst) continue;
+        SEL s1 = @selector(setItems:), s2 = @selector(setItems:animated:);
+        Method m1 = class_getInstanceMethod(sst, s1);
+        if (m1 && !gOrigBarItems) {
+            gOrigBarItems = method_setImplementation(m1, (IMP)myBarSetItems);
+            cleanLog(@"[hook] %s setItems:", barCls[i]);
+        }
+        Method m2 = class_getInstanceMethod(sst, s2);
+        if (m2 && !gOrigBarItemsAnim) {
+            gOrigBarItemsAnim = method_setImplementation(m2, (IMP)myBarSetItemsAnim);
+            cleanLog(@"[hook] %s setItems:animated:", barCls[i]);
+        }
     }
     Class stc = objc_getClass("SSTabBarController");
     if (stc) {
@@ -235,8 +280,8 @@ static void installTabHooks(void) {
         if (m2) { gOrigSetVCsLog = method_setImplementation(m2, (IMP)mySetVCsLog);
                   cleanLog(@"[hook] SSTabBarController setViewControllers: (只记录)"); }
     }
-    for (int i = 1; i <= 16; i++) {
-        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(i * 0.4 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+    for (int i = 1; i <= 240; i++) {
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(i * 0.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
             @autoreleasepool { applyMallHidden(); }
         });
     }
@@ -382,7 +427,7 @@ __attribute__((constructor)) static void initClean(void) {
         gDocs = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject];
         gLogPath = [gDocs stringByAppendingPathComponent:@"Clean.log"];
         loadCfg();
-        cleanLog(@"===== HongguoClean v4 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
+        cleanLog(@"===== HongguoClean v5 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
         installTabHooks();
         installCacheHooks();
         installPopupHooks();
@@ -392,8 +437,8 @@ __attribute__((constructor)) static void initClean(void) {
         });
         static dispatch_source_t timer;
         timer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
-        dispatch_source_set_timer(timer, dispatch_time(DISPATCH_TIME_NOW, 60 * NSEC_PER_SEC),
-                                  60 * NSEC_PER_SEC, 5 * NSEC_PER_SEC);
+        dispatch_source_set_timer(timer, dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC),
+                                  2 * NSEC_PER_SEC, 1 * NSEC_PER_SEC);
         dispatch_source_set_event_handler(timer, ^{ @autoreleasepool { applyMallHidden(); purgeCacheDirs(); } });
         dispatch_resume(timer);
     }
