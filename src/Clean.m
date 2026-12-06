@@ -80,6 +80,13 @@ static void patchVipNumberGetters(void);
 static void installUserVipInfoHook(void);
 static int genericPatchNamed(BOOL log);
 static void installLayoutSwizzles(void);
+static NSArray *replaceMallVCs(NSArray *vcs);
+static void mySetVCsLog(id self, SEL _cmd, NSArray *vcs);
+static void mySetVCsAnim2(id self, SEL _cmd, NSArray *vcs, BOOL animated);
+static BOOL viewIsMallEntry(UIView *v);
+static BOOL vcIsMallEntry(UIViewController *vc);
+static BOOL gLoggedVCS;
+static IMP gOrigSetVCsLog, gOrigSetVCsAnim2;
 
 static BOOL cfgBool(NSString *k, BOOL d) { id v = gCfg[k]; return v ? [v boolValue] : d; }
 static NSArray *cfgArray(NSString *k, NSArray *d) { id v = gCfg[k]; return [v isKindOfClass:[NSArray class]] ? v : d; }
@@ -339,7 +346,7 @@ static void collectEntryButtons(UIView *v, NSMutableArray *out, int depth) {
     // 之前把 "Item"/"Tab" 也算进来，会把 CYLTabBar 里的 SSTabBar 本身当成按钮一起压成 62.5，
     // 于是 SSTabBar 内部的 125 等分被挤在 62.5 宽的裁切框里 —— 这就是“还是不正”的根因。
     BOOL isButton = strstr(cn, "Button") != NULL;
-    BOOL isBarlike = (strstr(cn, "Bar") != NULL);
+    BOOL isBarlike = (strstr(cn, "Bar") != NULL) && !strstr(cn, "Button");
     if (depth > 0 && isBarlike) return;          // 子层条形容器绝不当按钮，也不往里钻
     if (depth > 0 && isButton && v.frame.size.height > 10 && v.frame.size.width > 4) [out addObject:v];
     for (UIView *c in v.subviews) collectEntryButtons(c, out, depth + 1);
@@ -408,13 +415,24 @@ static BOOL reflowContainer(UIView *container) {
     return YES;
 }
 
+// 容器里还套着 tab 容器时，交给内层处理，外层不许压
+static BOOL hasInnerBarContainer(UIView *v, int depth) {
+    if (!v || depth > 4) return NO;
+    for (UIView *c in v.subviews) {
+        if (strstr(class_getName([c class]), "Bar") && ![c isKindOfClass:[UILabel class]] && c.subviews.count >= 2) return YES;
+        if (hasInnerBarContainer(c, depth + 1)) return YES;
+    }
+    return NO;
+}
+
 static BOOL containerLooksLikeTabBar(UIView *v) {
     if (!v) return NO;
     if (v.frame.size.height < 30 || v.frame.size.height > 140) return NO;
     if (v.frame.size.width < 250) return NO;
     NSString *cn = NSStringFromClass([v class]);
-    if ([cn containsString:@"TabBar"] || [cn containsString:@"Tabbar"]) return YES;
-    return NO;
+    if (!([cn containsString:@"TabBar"] || [cn containsString:@"Tabbar"])) return NO;
+    if (hasInnerBarContainer(v, 0)) return NO;   // 交给内层，外层不许压
+    return YES;
 }
 
 // 全窗口扫描：任何“看起来是 tab 条”的容器都重排
@@ -430,6 +448,55 @@ static void reflowAll(void) {
     for (UIWindow *w in app.windows) [wins addObject:w];
     if (app.keyWindow && ![wins containsObject:app.keyWindow]) [wins addObject:app.keyWindow];
     for (UIWindow *w in wins) reflowAllIn(w, 0);
+}
+
+// 商城源头阻断：系统下发几个 VC 就收几个（数量不变，索引字典不会越界），
+// 但把商城那个就地替换成空 VC —— 商城页面根本不会被创建，也就没有下发了。
+// VC 版判定：绝不能拿 UIViewController 当 UIView 用（会 unrecognized selector 崩）
+static BOOL vcIsMallEntry(UIViewController *vc) {
+    if (!vc) return NO;
+    NSString *cn = NSStringFromClass([vc class]);
+    for (NSString *p in cfgArray(@"MallTabClassPatterns", @[])) {
+        if (![p isKindOfClass:[NSString class]] || !p.length) continue;
+        if ([cn rangeOfString:p options:NSCaseInsensitiveSearch].location != NSNotFound) return YES;
+    }
+    NSString *t = vc.title;
+    for (NSString *m in cfgArray(@"MallTabTitles", @[])) {
+        if ([m isKindOfClass:[NSString class]] && t && [t containsString:m]) return YES;
+    }
+    return NO;
+}
+
+static NSArray *replaceMallVCs(NSArray *vcs) {
+    if (!cfgBool(@"RemoveMallTab", YES) || ![vcs isKindOfClass:[NSArray class]] || vcs.count < 2) return vcs;
+    NSMutableArray *m = nil;
+    if (!gLoggedVCS) { gLoggedVCS = YES;
+        NSMutableArray *names = [NSMutableArray array];
+        for (id v in vcs) [names addObject:NSStringFromClass([v class])];
+        cleanLog(@"VCSET n=%lu %@", (unsigned long)vcs.count, [names componentsJoinedByString:@" | "]);
+    }
+    for (NSUInteger i = 0; i < vcs.count; i++) {
+        id v = vcs[i];
+        if (![v isKindOfClass:[UIViewController class]]) continue;
+        if (!vcIsMallEntry((UIViewController *)v)) continue;
+        if (!m) m = [NSMutableArray arrayWithArray:vcs];
+        UIViewController *blank = [[UIViewController alloc] init];
+        blank.view.backgroundColor = [UIColor blackColor];
+        [m replaceObjectAtIndex:i withObject:blank];
+        cleanLog(@"MALLSRC vc[%lu]=%@ -> 空VC(数量仍=%lu)", (unsigned long)i,
+                 NSStringFromClass([v class]), (unsigned long)vcs.count);
+    }
+    return m ?: vcs;
+}
+
+static void mySetVCsLog(id self, SEL _cmd, NSArray *vcs) {
+    NSArray *use = replaceMallVCs(vcs);
+    if (gOrigSetVCsLog) ((void (*)(id, SEL, NSArray *))gOrigSetVCsLog)(self, _cmd, use);
+}
+
+static void mySetVCsAnim2(id self, SEL _cmd, NSArray *vcs, BOOL animated) {
+    NSArray *use = replaceMallVCs(vcs);
+    if (gOrigSetVCsAnim2) ((void (*)(id, SEL, NSArray *, BOOL))gOrigSetVCsAnim2)(self, _cmd, use, animated);
 }
 
 static void reflowBars(void) {
@@ -509,14 +576,7 @@ static void mySetSelIdx(id self, SEL _cmd, NSUInteger idx) {
 }
 
 static IMP gOrigSetVCsLog = NULL;
-static void mySetVCsLog(id self, SEL _cmd, NSArray *vcs) {
-    // 只记录，绝不改数组长度（v3 就是在这里崩的）
-    NSMutableString *s = [NSMutableString stringWithFormat:@"SETVCS n=%lu:", (unsigned long)vcs.count];
-    for (UIViewController *vc in vcs)
-        [s appendFormat:@" [%@/%@]", NSStringFromClass([vc class]), vc.tabBarItem.title ?: @"-"];
-    cleanLogOnce(@"setvcs", @"%@", s);
-    ((void(*)(id, SEL, NSArray*))gOrigSetVCsLog)(self, _cmd, vcs);
-}
+static IMP gOrigSetVCsAnim2 = NULL;
 
 static void installTabHooks(void) {
     // 真类是 UITabBar（日志里按钮 cls=UITabBarButton），SSTabBar 只是子类或无实体
@@ -545,7 +605,10 @@ static void installTabHooks(void) {
                  cleanLog(@"[hook] SSTabBarController setSelectedIndex:"); }
         Method m2 = class_getInstanceMethod(stc, @selector(setViewControllers:));
         if (m2) { gOrigSetVCsLog = method_setImplementation(m2, (IMP)mySetVCsLog);
-                  cleanLog(@"[hook] SSTabBarController setViewControllers: (只记录)"); }
+                  cleanLog(@"[hook] SSTabBarController setViewControllers: (商城VC就地替换)"); }
+        Method m3 = class_getInstanceMethod(stc, @selector(setViewControllers:animated:));
+        if (m3 && !gOrigSetVCsAnim2) { gOrigSetVCsAnim2 = method_setImplementation(m3, (IMP)mySetVCsAnim2);
+                  cleanLog(@"[hook] SSTabBarController setViewControllers:animated:"); }
     }
     for (int i = 1; i <= 240; i++) {
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(i * 0.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
@@ -864,6 +927,7 @@ static id myJSON(id self, SEL _cmd, NSData *data, NSJSONReadingOptions opt, NSEr
     if (!s || (![s containsString:@"vip"] && ![s containsString:@"expire_time"])) return r;
     NSString *patched = jsonPatch(s);
     if (!patched) return r;
+    cleanLogOnce(@"jsonkeys", @"JSONPATCH %@ keys hit", @"vip");
     NSData *nd = [patched dataUsingEncoding:NSUTF8StringEncoding];
     cleanLogOnce(@"jsonpatch", @"JSONPATCH applied (%.1f KB)", data.length / 1024.0);
     return ((id(*)(id, SEL, NSData*, NSJSONReadingOptions, NSError**))gOrigJSON)(self, _cmd, nd, opt, err);
@@ -987,12 +1051,16 @@ static void patchVipObjectGetters(void) {
 static void dumpVipClasses(void) {
     ensureAppClasses();
     int lines = 0;
-    for (NSString *cn in gAppNames) {
+    NSMutableArray *order = [NSMutableArray arrayWithArray:@[@"SSUserVipInfo", @"SSMyUserViewVipModel",
+                                                             @"SSMyUserVipCategoryCellModel", @"SSUser"]];
+    for (NSString *n in gAppNames) if (![order containsObject:n]) [order addObject:n];
+    for (NSString *cn in order) {
         if (lines >= 400) break;
         Class c = objc_getClass(cn.UTF8String);
         if (!c) continue;
         BOOL wantVip = ([cn.lowercaseString rangeOfString:@"vip"].location != NSNotFound);
-        BOOL wantUser = ([cn isEqualToString:@"SSUser"] || [cn isEqualToString:@"SSAccountInfo"]);
+        BOOL wantUser = ([cn isEqualToString:@"SSUser"] || [cn isEqualToString:@"SSAccountInfo"] ||
+                         [cn isEqualToString:@"SSUserVipInfo"] || [cn hasPrefix:@"SSMyUser"]);
         if (!wantVip && !wantUser) continue;
         cleanLog(@"VIPCLS %@", cn); lines++;
         unsigned int mc = 0;
@@ -1018,11 +1086,11 @@ static id myVipNumGetter(id self, SEL _cmd) {
     IMP o = (IMP)[m[[NSString stringWithFormat:@"%@-%@", cls, sel]] pointerValue];
     id r = o ? ((id(*)(id, SEL))o)(self, _cmd) : nil;
     const char *n = sel_getName(_cmd);
-    if (strcasestr(n, "expire") || strcasestr(n, "lefttime")) {
-        if ([r isKindOfClass:[NSNumber class]] && [r longLongValue] > 4102444800LL) return r;
-        return @4102444800LL;
-    }
-    return @YES;                                  // isVip / isUnionVip / isAdVip ... 一律 YES
+    BOOL isTime = (strcasestr(n, "expire") || strcasestr(n, "lefttime"));
+    // 按原返回值类型给，别把 NSString "0" 换成 NSNumber —— 上层若用 isEqualToString: 会直接崩
+    if ([r isKindOfClass:[NSString class]]) return isTime ? @"4102444800" : @"1";
+    if ([r isKindOfClass:[NSNumber class]] && isTime && [r longLongValue] > 4102444800LL) return r;
+    return isTime ? @4102444800LL : @YES;
 }
 
 static void patchVipNumberGetters(void) {
@@ -1044,7 +1112,8 @@ static void patchVipNumberGetters(void) {
         if (!classIsInApp(c)) continue;
         NSString *cn = NSStringFromClass(c);
         BOOL wantVip = ([cn.lowercaseString rangeOfString:@"vip"].location != NSNotFound);
-        BOOL wantUser = ([cn isEqualToString:@"SSUser"] || [cn isEqualToString:@"SSAccountInfo"]);
+        BOOL wantUser = ([cn isEqualToString:@"SSUser"] || [cn isEqualToString:@"SSAccountInfo"] ||
+                         [cn isEqualToString:@"SSUserVipInfo"] || [cn hasPrefix:@"SSMyUser"]);
         if (!wantVip && !wantUser) continue;
         for (NSString *sn in names) {
             Method m = class_getInstanceMethod(c, NSSelectorFromString(sn));
@@ -1114,7 +1183,7 @@ __attribute__((constructor)) static void initClean(void) {
         gDocs = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject];
         gLogPath = [gDocs stringByAppendingPathComponent:@"Clean.log"];
         loadCfg();
-        cleanLog(@"===== HongguoClean v12 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
+        cleanLog(@"===== HongguoClean v13 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
         installTabHooks();
         installVipHooks();
         installCacheHooks();
