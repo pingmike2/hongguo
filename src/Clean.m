@@ -78,7 +78,6 @@ static void patchVipObjectGetters(void);
 static void dumpVipClasses(void);
 static void patchVipNumberGetters(void);
 static void installUserVipInfoHook(void);
-static void installVipProbe(void);
 static int genericPatchNamed(BOOL log);
 static void installLayoutSwizzles(void);
 static NSArray *replaceMallVCs(NSArray *vcs);
@@ -88,6 +87,8 @@ static BOOL viewIsMallEntry(UIView *v);
 static BOOL vcIsMallEntry(UIViewController *vc);
 static BOOL gLoggedVCS;
 static int gMallTabIndex = -1;
+static int gVcCount = 0;
+static const NSInteger kMallTag = 0x4D414C4C;   // 'MALL'，仅用于记住哪个格子是商城
 static IMP gOrigSetVCsLog, gOrigSetVCsAnim2;
 
 static BOOL cfgBool(NSString *k, BOOL d) { id v = gCfg[k]; return v ? [v boolValue] : d; }
@@ -106,7 +107,7 @@ static void loadCfg(void) {
         @"BlockPopupPatterns"   : @[@"SplashAd", @"Interstitial", @"RewardAd", @"BDInstallPopup",
                                     @"InstallPop", @"UpdatePop", @"GuidePop", @"UpgradePop", @"AdPop"],
         @"DumpRuntime"          : @NO,
-        @"DumpVip"              : @YES,
+        @"DumpVip"              : @NO,
         @"JSONPatch"            : @NO,
         @"UnlockVIP"            : @YES,
     } mutableCopy];
@@ -375,27 +376,40 @@ static BOOL reflowContainer(UIView *container) {
     CGFloat W = container.bounds.size.width;
     if (W < 120) return NO;
 
+    // 商城槽位 = 商城 VC 在 viewControllers 里的下标（换成空 VC 后靠文字认不出）。
+    // 注意：被清掉的格子 x=-1000，下一轮会排到第 0 位，所以判定必须在「动手之前」用原始坐标做，
+    // 并给格子打 tag 记住，之后每轮只认 tag —— 否则会把首页误当商城。
+    [btns sortUsingComparator:^NSComparisonResult(UIView *a, UIView *b) {
+        CGFloat ax = (a.tag == kMallTag) ? 1e9 : a.frame.origin.x;      // 已标记的排最后，不参与定位
+        CGFloat bx = (b.tag == kMallTag) ? 1e9 : b.frame.origin.x;
+        if (ax < bx) return NSOrderedAscending;
+        if (ax > bx) return NSOrderedDescending;
+        return NSOrderedSame;
+    }];
+    int slot = -1;                                                     // 未标记格子的位置序
+    for (UIView *b in btns) {
+        if (b.tag == kMallTag) continue;
+        slot++;
+        BOOL byIdx = (gMallTabIndex >= 0 && slot == gMallTabIndex && (int)btns.count == gVcCount);
+        if (!byIdx && !viewIsMallEntry(b)) continue;
+        b.tag = kMallTag;
+        CGRect f = b.frame; f.size.width = 0; f.origin.x = -1000; b.frame = f;
+        b.hidden = YES; b.alpha = 0; b.userInteractionEnabled = NO;
+        cleanLogOnce(@"mallebtn", @"MALLEBTN cleared slot=%d cls=%@ byIdx=%d", slot, NSStringFromClass([b class]), byIdx);
+    }
     NSMutableArray *vis = [NSMutableArray array];
     for (UIView *b in btns) {
-        if (viewIsMallEntry(b)) {
-            if (!b.hidden || b.alpha > 0.01 || b.frame.size.width > 1) {
-                CGRect f = b.frame; f.size.width = 0; f.origin.x = -1000; b.frame = f;
-                b.hidden = YES; b.alpha = 0; b.userInteractionEnabled = NO;
-                cleanLogOnce([NSString stringWithFormat:@"hidemall-%p", b],
-                             @"MALLEBTN cleared cls=%@", NSStringFromClass([b class]));
-            }
-            continue;
-        }
+        if (b.tag == kMallTag) continue;
         if (b.hidden || b.alpha < 0.05 || b.frame.size.height < 10) continue;
         [vis addObject:b];
     }
-    if (vis.count < 2) return NO;
     [vis sortUsingComparator:^NSComparisonResult(UIView *a, UIView *b) {
         CGFloat ax = a.frame.origin.x, bx = b.frame.origin.x;
         if (ax < bx) return NSOrderedAscending;
         if (ax > bx) return NSOrderedDescending;
         return NSOrderedSame;
     }];
+    if (vis.count < 1) return NO;
     CGFloat nw = W / vis.count;
     BOOL changed = NO;
     for (NSUInteger i = 0; i < vis.count; i++) {
@@ -478,6 +492,7 @@ static NSArray *replaceMallVCs(NSArray *vcs) {
     if (!gLoggedVCS) { gLoggedVCS = YES;
         NSMutableArray *names = [NSMutableArray array];
         for (id v in vcs) [names addObject:NSStringFromClass([v class])];
+        gVcCount = (int)vcs.count;
         cleanLog(@"VCSET n=%lu %@", (unsigned long)vcs.count, [names componentsJoinedByString:@" | "]);
     }
     for (NSUInteger i = 0; i < vcs.count; i++) {
@@ -807,10 +822,18 @@ static void ensureAppClasses(void) {
 
 // 红果内嵌番茄小说阅读 SDK；对它做 VIP 改写会触发“番茄小说会员”弹提示，直接隔离
 static BOOL classNameIsReaderModule(NSString *cn) {
-    if (!cn.length) return NO;
-    return ([cn rangeOfString:@"Reader" options:NSCaseInsensitiveSearch].location != NSNotFound ||
-            [cn rangeOfString:@"Novel"  options:NSCaseInsensitiveSearch].location != NSNotFound ||
-            [cn rangeOfString:@"Book"   options:NSCaseInsensitiveSearch].location != NSNotFound);
+    // 红果内嵌了番茄阅读 / 抖音直播 / 微信音乐等 SDK，各有自己的会员体系。
+    // 把它们的 vip getter 掰成 YES 就会弹各自的会员提示（“番茄小说会员”弹窗的来源）。
+    // 只改红果自家的 SS* 类，其余一律不碰。
+    if (!cn.length) return YES;
+    if (![cn hasPrefix:@"SS"]) return YES;                      // 非 SS 前缀 = 内嵌 SDK
+    static NSSet *skip;
+    if (!skip) skip = [NSSet setWithArray:@[@"SSAudio", @"SSMVIPPrivilege", @"SSVIPPrivilege",
+                                            @"SSVIPEntrance", @"SSVipEntrance", @"SSVipFloat",
+                                            @"SSBizVip", @"SSCommunitySub", @"SSCategorySub",
+                                            @"SSCustomSearchSub", @"SSCyberStudioMember"]];
+    for (NSString *k in skip) if ([cn hasPrefix:k]) return YES;
+    return NO;
 }
 
 static BOOL classIsInApp(Class c) {
@@ -825,7 +848,6 @@ static int genericPatchNamed(BOOL log) {
     for (NSString *cname in gAppNames) {
         if ([cname hasPrefix:@"Clean"] || [cname containsString:@"KAlert"]) continue;
         if (classNameIsReaderModule(cname)) continue;
-        if (classNameIsReaderModule(cname)) continue;
         Class c = objc_getClass(cname.UTF8String);
         if (!c) continue;
         unsigned int mc = 0;
@@ -838,8 +860,18 @@ static int genericPatchNamed(BOOL log) {
             const char *enc = method_getTypeEncoding(ms[k]);
             if (!enc || (enc[0] != 'B' && enc[0] != 'c')) continue;
             NSString *low = [[NSString stringWithUTF8String:nm] lowercaseString];
-            BOOL wantYes = containsAny(low, vipYesKeys());
-            BOOL wantNo = containsAny(low, adNoKeys());
+            // 只认精确名单。之前子串匹配（“hasany”“svip”）会命中阅读/直播 SDK 的入口方法
+            static NSSet *yesSet, *noSet;
+            if (!yesSet) {
+                yesSet = [NSSet setWithArray:@[@"isvip", @"is_vip", @"isvipmember", @"isvipvalid", @"nowisvip",
+                                              @"hasanyvip", @"hasanysubvip", @"isunionvip", @"isadvip",
+                                              @"isvipuser", @"isadfreebyvip", @"hasuservipinfo", @"ownfreepubvipcard",
+                                              @"ispublisvip", @"nowispublisvip"]];
+                noSet  = [NSSet setWithArray:@[@"ismodeldisable", @"shouldshowad", @"canshowad", @"isadshow",
+                                              @"shouldrequestad", @"needshowad", @"isplayad"]];
+            }
+            BOOL wantYes = [yesSet containsObject:low];
+            BOOL wantNo  = [noSet  containsObject:low];
             if (!wantYes && !wantNo) continue;
             IMP cur = method_getImplementation(ms[k]);
             if (cur == (IMP)impRetYES2 || cur == (IMP)impRetNO) continue;
@@ -871,6 +903,23 @@ static void specificVipHooks(void) {
                 method_setImplementation(m, (IMP)impRetYES2);
         }
     }
+    // SSUser 上真实存在的 BOOL 状态源（“我的”页会员入口就看这些）
+    static const char *userYes[] = {"nowIsVip", "hasAnyVip", "hasAnySubVip", "hasUserVipInfo", "isPublisVip",
+                                    "nowIsPublisVip", "isVipMember", "isVipValid", "isVipUser", NULL};
+    Class u = objc_getClass("SSUser");
+    for (int k = 0; u && userYes[k]; k++) {
+        Method um = class_getInstanceMethod(u, sel_registerName(userYes[k]));
+        if (!um) continue;
+        const char *enc = method_getTypeEncoding(um);
+        if (enc && enc[0] == 'B') {
+            method_setImplementation(um, (IMP)impRetYES2);
+            cleanLog(@"VIPSTATE SSUser.%s -> YES", userYes[k]);
+        }
+    }
+    // “我的”页 tab 上的会员感知提示（气泡/感知卡）直接掐掉
+    Class pc = objc_getClass("SSMyUser637ViewController");
+    Method pm = pc ? class_getInstanceMethod(pc, sel_registerName("tryShowMyTabisVipPerception")) : nil;
+    if (pm) method_setImplementation(pm, (IMP)impRetVoid);
     forceReturnKind("SSUserCenterVIPSectionViewModel", "isModelDisable", RetBoolNO);
     forceReturnKind("SSAudioPlayInspireAdManager", "isEnable", RetBoolNO);
     forceReturnKind("SSAdVideoPatchAdapterImpl", "isAdFreeByVip", RetBoolYES);
@@ -882,8 +931,8 @@ static IMP gOrigBoolForKey = NULL;
 static BOOL myBoolForKey(id self, SEL _cmd, NSString *key) {
     if (gOrigBoolForKey && cfgBool(@"UnlockVIP", YES) && [key isKindOfClass:[NSString class]]) {
         NSString *k = [key lowercaseString];
-        if (containsAny(k, @[@"isvip", @"is_vip", @"svip", @"unionvip", @"adfree", @"ad_free", @"free_ad"])) return YES;
-        if (containsAny(k, @[@"showad", @"needad", @"enablead", @"adopen", @"ad_switch"])) return NO;
+        if (containsAny(k, @[@"isvip", @"is_vip", @"unionvip"])) return YES;
+        if (containsAny(k, @[@"showad", @"needad", @"enablead"])) return NO;
     }
     if (!gOrigBoolForKey) return NO;
     return ((BOOL(*)(id, SEL, NSString*))gOrigBoolForKey)(self, _cmd, key);
@@ -974,10 +1023,9 @@ static void installVipHooks(void) {
             patchVipObjectGetters();
             patchVipNumberGetters();
             installUserVipInfoHook();
-            installVipProbe();
             int n = genericPatchNamed(YES);
             cleanLog(@"VIP install done, generic=%d", n);
-            if (cfgBool(@"DumpVip", YES)) dumpVipClasses();
+            if (cfgBool(@"DumpVip", NO)) dumpVipClasses();
         }
     });
 }
@@ -995,22 +1043,13 @@ static void installVipHooks(void) {
     dispatch_once(&once, ^{ d = [CleanDummy new]; });
     return d;
 }
-- (BOOL)respondsToSelector:(SEL)s { return YES; }
-- (NSMethodSignature *)methodSignatureForSelector:(SEL)s {
-    const char *n = sel_getName(s);
-    if (!strncmp(n, "is", 2) || !strncmp(n, "has", 3) || !strncmp(n, "should", 6) || !strncmp(n, "can", 3))
-        return [NSMethodSignature signatureWithObjCTypes:"B@:"];
-    if (strstr(n, "Count") || strstr(n, "Time") || strstr(n, "Type") || strstr(n, "Status") || strstr(n, "Level"))
-        return [NSMethodSignature signatureWithObjCTypes:"q@:"];
-    return [NSMethodSignature signatureWithObjCTypes:"@@:"];
-}
-- (void)forwardInvocation:(NSInvocation *)inv {
-    const char *rt = [[inv methodSignature] methodReturnType];
-    if (rt[0] == 'B' || rt[0] == 'c') { BOOL y = YES; [inv setReturnValue:&y]; }
-    else if (rt[0] == 'q' || rt[0] == 'i' || rt[0] == 'l') { long long v = 1; [inv setReturnValue:&v]; }
-    else if (rt[0] == 'd') { double v = 1; [inv setReturnValue:&v]; }
-    else if (rt[0] == '@') { id o = [CleanDummy shared]; [inv setReturnValue:&o]; }
-}
+// v14 崩溃根因：respondsToSelector 一律 YES + forwardInvocation 把「类对象」当实例返回，
+// App 拿去 objc_retain 直接 SIGSEGV。哑对象不许万能转发，只做「非 nil 占位」。
+- (BOOL)respondsToSelector:(SEL)s { return NO; }
+- (NSMethodSignature *)methodSignatureForSelector:(SEL)s { return nil; }
+- (void)forwardInvocation:(NSInvocation *)inv { }
+- (NSUInteger)count { return 0; }
+- (NSString *)description { return @"<CleanPlaceholder>"; }
 @end
 
 // 名字带 vip 的对象 getter：nil 时给个哑对象，免得 UI 直接短路
@@ -1020,8 +1059,7 @@ static id myVipObjGetter(id self, SEL _cmd) {
     NSValue *v = gOrigObjGetters[key];
     id r = v ? ((id(*)(id, SEL))[v pointerValue])(self, _cmd) : nil;
     if (!r) {
-        cleanLogOnce([@"vipnil-" stringByAppendingString:key], @"VIPOBJ nil -> dummy  %@", key);
-        return [CleanDummy shared];
+        return nil;
     }
     return r;
 }
@@ -1050,7 +1088,7 @@ static void patchVipObjectGetters(void) {
             NSArray *wl = @[@"vipinfo", @"vip_info", @"vipmodel", @"vipuserinfo", @"vipentity",
                             @"vipdata", @"vip_status_model", @"vipcardinfo", @"vipprofileshow",
                             @"vipinfolist", @"vipbadge", @"viptag"];
-            if (![wl containsObject:lsn]) continue;
+            if (![lsn isEqualToString:@"vipinfo"]) continue;
             const char *enc = method_getTypeEncoding(ms[k]);
             if (!enc || enc[0] != '@' || enc[1] == '?') continue;
             NSString *key = [NSString stringWithFormat:@"%@-%s", NSStringFromClass(c), sn];
@@ -1132,9 +1170,8 @@ static void patchVipNumberGetters(void) {
         if (!classIsInApp(c)) continue;
         NSString *cn = NSStringFromClass(c);
         BOOL wantVip = ([cn.lowercaseString rangeOfString:@"vip"].location != NSNotFound);
-        BOOL wantUser = ([cn isEqualToString:@"SSUser"] || [cn isEqualToString:@"SSAccountInfo"] ||
-                         [cn isEqualToString:@"SSUserVipInfo"] || [cn hasPrefix:@"SSMyUser"]);
-        if (!wantVip && !wantUser) continue;
+        if (classNameIsReaderModule(cn)) continue;
+        if (!(wantVip || [cn isEqualToString:@"SSUser"] || [cn isEqualToString:@"SSAccountInfo"])) continue;
         for (NSString *sn in names) {
             Method m = class_getInstanceMethod(c, NSSelectorFromString(sn));
             if (!m) continue;
@@ -1162,7 +1199,7 @@ static id myUserVipInfo(id self, SEL _cmd) {
                  r ? NSStringFromClass([r class]) : @"nil", r == nil);
     if (r) return r;
     Class vc = objc_getClass("SSVipInfo");
-    if (!vc) return [CleanDummy shared];
+    if (!vc) return nil;
     static id fake = nil;
     if (!fake) {
         @try {
@@ -1179,24 +1216,10 @@ static id myUserVipInfo(id self, SEL _cmd) {
             cleanLog(@"VIPFAKE SSVipInfo built ok");
         } @catch (NSException *e) {
             cleanLog(@"VIPFAKE KVC failed: %@", e.reason);
-            if (!fake) fake = [CleanDummy shared];
+            fake = nil;
         }
     }
-    return fake ?: [CleanDummy shared];
-}
-
-static void installVipProbe(void) {
-    Class u = objc_getClass("SSUser");
-    if (u) {
-        const char *sels[] = {"isVip", "hasAnyVip", "vipProfileShow", "vipInfoList"};
-        for (int i = 0; i < 4; i++) {
-            SEL sel = NSSelectorFromString([NSString stringWithUTF8String:sels[i]]);
-            Method m = class_getInstanceMethod(u, sel);
-            if (!m) continue;
-            const char *enc = method_getTypeEncoding(m);
-            NSLog(@"[Clean] SSUser %s enc=%s", sels[i], enc ?: "");
-        }
-    }
+    return fake;
 }
 
 static void installUserVipInfoHook(void) {
@@ -1217,7 +1240,7 @@ __attribute__((constructor)) static void initClean(void) {
         gDocs = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject];
         gLogPath = [gDocs stringByAppendingPathComponent:@"Clean.log"];
         loadCfg();
-        cleanLog(@"===== HongguoClean v14 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
+        cleanLog(@"===== HongguoClean v15 start (bundle=%@) =====", [[NSBundle mainBundle] bundleIdentifier]);
         installTabHooks();
         installVipHooks();
         installCacheHooks();
