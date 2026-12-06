@@ -1,608 +1,857 @@
-[12-07 03:25:29] ===== HongguoClean v8 start (bundle=com.phoenix.video) =====
-[12-07 03:25:29] [hook] SSTabBar layoutSubviews
-[12-07 03:25:29] [hook] SSTabBar setItems:
-[12-07 03:25:29] [hook] SSTabBar setItems:animated:
-[12-07 03:25:29] [hook] SSTabBarController setSelectedIndex:
-[12-07 03:25:29] [hook] SSTabBarController setViewControllers: (只记录)
-[12-07 03:25:29] [hook] VePlayerSettingManager getSettingValueWithKey:
-[12-07 03:25:29] [hook] -[TTVideoCacheManager setMaxSize:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoCacheManager setTotalSize:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheSize:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheAge:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineLocalServerConfigure setCacheDirMaxCacheSize:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineLocalServerConfigure setPreloadParallelNum:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineLocalServerConfigure setMaxFileMemCacheSize:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineLocalServerConfigure setSessionCacheIntervalMs:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineOwnPlayer setCacheMaxSeconds:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineOwnPlayer setCacheFileMode:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineOwnPlayer setEnableRangeCacheDuration:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineOwnPlayer setPrepareMaxCachesMs:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineLoadCacheInfo setCacheSize:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineLoadCacheInfo setPreloadSize:] -> fixed
-[12-07 03:25:29] [hook] -[_TTVideoEnginePreloadTrackItem setCacheSize:] -> fixed
-[12-07 03:25:29] [hook] -[_TTVideoEnginePreloadTrackItem setPreloadSize:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineLocalServerTaskInfo setPreloadSize:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineStrategyMedia setPreloadSize:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineStrategyMediaUrlItem setPreloadSize:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineURLInfo setPreloadSize:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEnginePreloaderURLItem setPreloadSize:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEnginePreloaderVideoModelItem setPreloadSize:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEnginePreloaderVidItem setPreloadSize:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadAllTs:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadFirstTs:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineOwnPlayer setEnableIndexCache:] -> fixed
-[12-07 03:25:29] [hook] -[TTVideoEngineOwnPlayer setEnablePlayerPreloadGear:] -> fixed
-[12-07 03:25:29] [hook] TTVideoCacheManager setCacheParameter:maxSize: -> 0
-[12-07 03:25:29] [hook] presentViewController:animated:completion:
-[12-07 03:25:29] [hook] -[SSReadingAdSplashService shouldShowSplashAd] -> fixed
-[12-07 03:25:29] [hook] -[SSReadingAdSplashService shouldShowSplashAdAtHotLaunchByThirdParty] -> fixed
-[12-07 03:25:29] ===== hooks installed =====
-[12-07 03:25:30] LAYOUTHOOK fired cls=UITransitionView
-[12-07 03:25:30] REFLOW no tab controller
-[12-07 03:25:32] SETVCS n=3: [SSVideoSeriesFeedViewController/-] [FQTheaterViewController/-] [SSMyUser637ViewController/-]
-[12-07 03:25:32] VCS n=3: [0 SSVideoSeriesFeedViewController/首页] [1 FQTheaterViewController/剧场] [2 SSMyUser637ViewController/我的]
-[12-07 03:25:32] REFLOW enter bar=CYLTabBar W=375
-[12-07 03:25:32] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#1)
-[12-07 03:25:32] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#2)
-[12-07 03:25:32] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#3)
-[12-07 03:25:32] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#4)
-[12-07 03:25:32] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#5)
-[12-07 03:25:32] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#6)
-[12-07 03:25:32] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#7)
-[12-07 03:25:32] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#8)
-[12-07 03:25:32] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#9)
-[12-07 03:25:32] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#10)
-[12-07 03:25:32] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#11)
-[12-07 03:25:32] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#12)
-[12-07 03:25:32] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#13)
-[12-07 03:25:32] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#14)
-[12-07 03:25:32] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#15)
-[12-07 03:25:32] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#16)
-[12-07 03:25:32] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#17)
-[12-07 03:25:44] ===== HongguoClean v8 start (bundle=com.phoenix.video) =====
-[12-07 03:25:44] [hook] SSTabBar layoutSubviews
-[12-07 03:25:44] [hook] SSTabBar setItems:
-[12-07 03:25:44] [hook] SSTabBar setItems:animated:
-[12-07 03:25:44] [hook] SSTabBarController setSelectedIndex:
-[12-07 03:25:44] [hook] SSTabBarController setViewControllers: (只记录)
-[12-07 03:25:44] [hook] VePlayerSettingManager getSettingValueWithKey:
-[12-07 03:25:44] [hook] -[TTVideoCacheManager setMaxSize:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoCacheManager setTotalSize:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheSize:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheAge:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineLocalServerConfigure setCacheDirMaxCacheSize:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineLocalServerConfigure setPreloadParallelNum:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineLocalServerConfigure setMaxFileMemCacheSize:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineLocalServerConfigure setSessionCacheIntervalMs:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineOwnPlayer setCacheMaxSeconds:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineOwnPlayer setCacheFileMode:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineOwnPlayer setEnableRangeCacheDuration:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineOwnPlayer setPrepareMaxCachesMs:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineLoadCacheInfo setCacheSize:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineLoadCacheInfo setPreloadSize:] -> fixed
-[12-07 03:25:44] [hook] -[_TTVideoEnginePreloadTrackItem setCacheSize:] -> fixed
-[12-07 03:25:44] [hook] -[_TTVideoEnginePreloadTrackItem setPreloadSize:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineLocalServerTaskInfo setPreloadSize:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineStrategyMedia setPreloadSize:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineStrategyMediaUrlItem setPreloadSize:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineURLInfo setPreloadSize:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEnginePreloaderURLItem setPreloadSize:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEnginePreloaderVideoModelItem setPreloadSize:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEnginePreloaderVidItem setPreloadSize:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadAllTs:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadFirstTs:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineOwnPlayer setEnableIndexCache:] -> fixed
-[12-07 03:25:44] [hook] -[TTVideoEngineOwnPlayer setEnablePlayerPreloadGear:] -> fixed
-[12-07 03:25:44] [hook] TTVideoCacheManager setCacheParameter:maxSize: -> 0
-[12-07 03:25:44] [hook] presentViewController:animated:completion:
-[12-07 03:25:44] [hook] -[SSReadingAdSplashService shouldShowSplashAd] -> fixed
-[12-07 03:25:44] [hook] -[SSReadingAdSplashService shouldShowSplashAdAtHotLaunchByThirdParty] -> fixed
-[12-07 03:25:44] ===== hooks installed =====
-[12-07 03:25:44] SETVCS n=3: [SSVideoSeriesFeedViewController/-] [FQTheaterViewController/-] [SSMyUser637ViewController/-]
-[12-07 03:25:44] LAYOUTHOOK fired cls=SSTabBar
-[12-07 03:25:44] REFLOW no tab controller
-[12-07 03:25:44] VCS n=3: [0 SSVideoSeriesFeedViewController/首页] [1 FQTheaterViewController/剧场] [2 SSMyUser637ViewController/我的]
-[12-07 03:25:44] REFLOW enter bar=CYLTabBar W=375
-[12-07 03:25:44] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#1)
-[12-07 03:25:44] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#2)
-[12-07 03:25:44] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#3)
-[12-07 03:25:44] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#4)
-[12-07 03:25:44] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#5)
-[12-07 03:25:44] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#6)
-[12-07 03:25:44] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#7)
-[12-07 03:25:44] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#8)
-[12-07 03:25:44] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#9)
-[12-07 03:25:44] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#10)
-[12-07 03:25:44] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#11)
-[12-07 03:25:44] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#12)
-[12-07 03:25:44] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#13)
-[12-07 03:25:44] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#14)
-[12-07 03:25:44] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#15)
-[12-07 03:25:44] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#16)
-[12-07 03:25:44] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#17)
-[12-07 03:25:45] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#18)
-[12-07 03:25:46] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#19)
-[12-07 03:25:46] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#20)
-[12-07 03:25:46] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#21)
-[12-07 03:25:46] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#22)
-[12-07 03:25:46] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#23)
-[12-07 03:25:46] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#24)
-[12-07 03:25:47] TABBUTTONS n=3 cls=UITabBarButton
-[12-07 03:25:47] ITEMS n=3:首页|剧场|我的
-[12-07 03:25:47] HIDE mall button idx=2 cls=UITabBarButton items=3 btns=3
-[12-07 03:25:47] HIDE mall entry SSTabBarTextButton frame={{189.5, 0}, {91, 49.5}} chain= <- SSTabBarTextButton <- UIView <- SSTabBar <- UILayoutContainerView
-[12-07 03:25:47] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#25)
-[12-07 03:25:47] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#26)
-[12-07 03:25:47] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#27)
-[12-07 03:25:47] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#28)
-[12-07 03:25:47] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#29)
-[12-07 03:25:47] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#30)
-[12-07 03:25:50] JANITOR purged cronet (14.3 MB)
-[12-07 03:25:50] JANITOR total freed 14.3 MB
-[12-07 03:25:55] ===== HongguoClean v8 start (bundle=com.phoenix.video) =====
-[12-07 03:25:55] [hook] SSTabBar layoutSubviews
-[12-07 03:25:55] [hook] SSTabBar setItems:
-[12-07 03:25:55] [hook] SSTabBar setItems:animated:
-[12-07 03:25:55] [hook] SSTabBarController setSelectedIndex:
-[12-07 03:25:55] [hook] SSTabBarController setViewControllers: (只记录)
-[12-07 03:25:55] [hook] VePlayerSettingManager getSettingValueWithKey:
-[12-07 03:25:55] [hook] -[TTVideoCacheManager setMaxSize:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoCacheManager setTotalSize:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheSize:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheAge:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineLocalServerConfigure setCacheDirMaxCacheSize:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineLocalServerConfigure setPreloadParallelNum:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineLocalServerConfigure setMaxFileMemCacheSize:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineLocalServerConfigure setSessionCacheIntervalMs:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineOwnPlayer setCacheMaxSeconds:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineOwnPlayer setCacheFileMode:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineOwnPlayer setEnableRangeCacheDuration:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineOwnPlayer setPrepareMaxCachesMs:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineLoadCacheInfo setCacheSize:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineLoadCacheInfo setPreloadSize:] -> fixed
-[12-07 03:25:55] [hook] -[_TTVideoEnginePreloadTrackItem setCacheSize:] -> fixed
-[12-07 03:25:55] [hook] -[_TTVideoEnginePreloadTrackItem setPreloadSize:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineLocalServerTaskInfo setPreloadSize:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineStrategyMedia setPreloadSize:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineStrategyMediaUrlItem setPreloadSize:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineURLInfo setPreloadSize:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEnginePreloaderURLItem setPreloadSize:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEnginePreloaderVideoModelItem setPreloadSize:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEnginePreloaderVidItem setPreloadSize:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadAllTs:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadFirstTs:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineOwnPlayer setEnableIndexCache:] -> fixed
-[12-07 03:25:55] [hook] -[TTVideoEngineOwnPlayer setEnablePlayerPreloadGear:] -> fixed
-[12-07 03:25:55] [hook] TTVideoCacheManager setCacheParameter:maxSize: -> 0
-[12-07 03:25:55] [hook] presentViewController:animated:completion:
-[12-07 03:25:55] [hook] -[SSReadingAdSplashService shouldShowSplashAd] -> fixed
-[12-07 03:25:55] [hook] -[SSReadingAdSplashService shouldShowSplashAdAtHotLaunchByThirdParty] -> fixed
-[12-07 03:25:55] ===== hooks installed =====
-[12-07 03:25:56] SETVCS n=4: [SSVideoSeriesFeedViewController/-] [FQTheaterViewController/-] [FQMSEcomXTabMallViewController/-] [SSMyUser637ViewController/-]
-[12-07 03:25:56] LAYOUTHOOK fired cls=SSTabBar
-[12-07 03:25:56] REFLOW no tab controller
-[12-07 03:25:56] VCS n=4: [0 SSVideoSeriesFeedViewController/首页] [1 FQTheaterViewController/剧场] [2 FQMSEcomXTabMallViewController/商城] [3 SSMyUser637ViewController/我的]
-[12-07 03:25:56] TABBUTTONS n=4 cls=UITabBarButton
-[12-07 03:25:56] ITEMS n=4:首页|剧场|商城|我的
-[12-07 03:25:56] HIDE mall button idx=2 cls=UITabBarButton items=4 btns=4
-[12-07 03:25:56] REFLOW enter bar=CYLTabBar W=375
-[12-07 03:25:56] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#1)
-[12-07 03:25:56] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#2)
-[12-07 03:25:56] HIDE mall entry SSTabBarTextButton frame={{189.5, 0}, {91, 49.5}} chain= <- SSTabBarTextButton <- UIView <- SSTabBar <- UILayoutContainerView
-[12-07 03:25:56] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#3)
-[12-07 03:25:56] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#4)
-[12-07 03:25:56] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#5)
-[12-07 03:25:56] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#6)
-[12-07 03:25:56] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#7)
-[12-07 03:25:56] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#8)
-[12-07 03:25:56] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#9)
-[12-07 03:25:56] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#10)
-[12-07 03:25:56] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#11)
-[12-07 03:25:56] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#12)
-[12-07 03:25:56] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#13)
-[12-07 03:25:56] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#14)
-[12-07 03:25:56] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#15)
-[12-07 03:25:56] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#16)
-[12-07 03:26:01] JANITOR purged IESWebCache (25.7 MB)
-[12-07 03:26:01] JANITOR purged cronet (13.7 MB)
-[12-07 03:26:01] JANITOR total freed 39.5 MB
-[12-07 03:26:03] JANITOR purged IESWebCache (13.9 MB)
-[12-07 03:26:03] JANITOR total freed 13.9 MB
-[12-07 03:26:05] BOTTOMDUMP[10s] n=66
-[12-07 03:26:05] BOT d=0 UIWindow frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=1 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=2 UIDropShadowView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=3 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=4 UINavigationTransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=5 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=6 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=7 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=8 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=9 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=11 FQRJXCategoryListContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=12 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
-[12-07 03:26:05] BOT d=7 CYLTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=0
-[12-07 03:26:05] BOT d=8 _UIBarBackground frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=9 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
-[12-07 03:26:05] BOT d=10 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=8 UITabBarButton frame={{0, 755}, {125, 49}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=9 UIImageView frame={{0, 756}, {125, 46}} hidden=0 alpha=0.1500000059604645
-[12-07 03:26:05] BOT d=9 UITabBarButtonLabel frame={{93.75, 775}, {93.75, 12}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=8 UITabBarButton frame={{125, 755}, {125, 49}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=9 UITabBarButtonLabel frame={{312.5, 775}, {93.75, 12}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=8 UITabBarButton frame={{190, 755}, {89, 49}} hidden=1 alpha=1
-[12-07 03:26:05] BOT d=9 UITabBarButtonLabel frame={{190, 775}, {93.75, 12}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=8 UITabBarButton frame={{250, 755}, {125, 49}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=9 UITabBarButtonLabel frame={{531.25, 775}, {93.75, 12}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=7 SSTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
-[12-07 03:26:05] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=8 UIImageView frame={{0, 754.5}, {375, 57.5}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=8 UIView frame={{0, 754.5}, {375, 49.5}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=9 SSTabBarTextButton frame={{0, 754.5}, {91, 49.5}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=10 UIView frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=11 UILabel frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=10 LOTAnimationView frame={{35.5, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 03:26:05] BOT d=10 CYLLabel frame={{89, 750.5}, {8, 8}} hidden=1 alpha=1
-[12-07 03:26:05] BOT d=9 SSTabBarTextButton frame={{95, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=10 UIView frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=11 UILabel frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=10 LOTAnimationView frame={{130, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 03:26:05] BOT d=10 CYLLabel frame={{183.5, 750.5}, {8, 8}} hidden=1 alpha=1
-[12-07 03:26:05] BOT d=9 SSTabBarTextButton frame={{189.5, 754.5}, {91, 49.5}} hidden=1 alpha=1
-[12-07 03:26:05] BOT d=10 UIView frame={{219, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=11 UILabel frame={{219, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=10 LOTAnimationView frame={{225, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 03:26:05] BOT d=10 CYLLabel frame={{278.5, 750.5}, {8, 8}} hidden=1 alpha=1
-[12-07 03:26:05] BOT d=9 SSTabBarTextButton frame={{284.5, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=10 UIView frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=11 UILabel frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=10 LOTAnimationView frame={{319.5, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 03:26:05] BOT d=10 CYLLabel frame={{340.5, 768}, {10, 10}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
-[12-07 03:26:05] BOT d=7 UIView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=8 FQReaderSaaSBaseImageView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=9 UICollectionView frame={{-300, 72}, {300, 740}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=10 SSVideoSeriesFeedSideBarFunctionEntryListCell frame={{-288, 598}, {276, 136}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=11 UIView frame={{-288, 598}, {276, 136}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=12 UICollectionView frame={{-276, 638}, {252, 88}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=9 UIView frame={{-300, 0}, {300, 812}} hidden=1 alpha=1
-[12-07 03:26:05] BOT d=1 MBProgressHUD frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:05] BOT d=2 MBBackgroundView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
-[12-07 03:26:11] JANITOR purged IESWebCache (25.7 MB)
-[12-07 03:26:11] JANITOR total freed 25.7 MB
-[12-07 03:26:23] JANITOR purged IESWebCache (16.9 MB)
-[12-07 03:26:23] JANITOR total freed 16.9 MB
-[12-07 03:26:25] BOTTOMDUMP[30s] n=64
-[12-07 03:26:25] BOT d=0 UIWindow frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=1 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=2 UIDropShadowView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=3 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=4 UINavigationTransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=5 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=6 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=7 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=8 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=9 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=11 FQRJXCategoryListContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=12 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
-[12-07 03:26:25] BOT d=7 CYLTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=0
-[12-07 03:26:25] BOT d=8 _UIBarBackground frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=9 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
-[12-07 03:26:25] BOT d=10 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=8 UITabBarButton frame={{0, 755}, {125, 49}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=9 UIImageView frame={{0, 756}, {125, 46}} hidden=0 alpha=0.1500000059604645
-[12-07 03:26:25] BOT d=9 UITabBarButtonLabel frame={{93.75, 775}, {93.75, 12}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=8 UITabBarButton frame={{125, 755}, {125, 49}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=9 UITabBarButtonLabel frame={{312.5, 775}, {93.75, 12}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=8 UITabBarButton frame={{190, 755}, {89, 49}} hidden=1 alpha=1
-[12-07 03:26:25] BOT d=9 UITabBarButtonLabel frame={{190, 775}, {93.75, 12}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=8 UITabBarButton frame={{250, 755}, {125, 49}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=9 UITabBarButtonLabel frame={{531.25, 775}, {93.75, 12}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=7 SSTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
-[12-07 03:26:25] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=8 UIImageView frame={{0, 754.5}, {375, 57.5}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=8 UIView frame={{0, 754.5}, {375, 49.5}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=9 SSTabBarTextButton frame={{0, 754.5}, {91, 49.5}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=10 UIView frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=11 UILabel frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=10 LOTAnimationView frame={{35.5, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 03:26:25] BOT d=10 CYLLabel frame={{89, 750.5}, {8, 8}} hidden=1 alpha=1
-[12-07 03:26:25] BOT d=9 SSTabBarTextButton frame={{95, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=10 UIView frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=11 UILabel frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=10 LOTAnimationView frame={{130, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 03:26:25] BOT d=10 CYLLabel frame={{183.5, 750.5}, {8, 8}} hidden=1 alpha=1
-[12-07 03:26:25] BOT d=9 SSTabBarTextButton frame={{189.5, 754.5}, {91, 49.5}} hidden=1 alpha=1
-[12-07 03:26:25] BOT d=10 UIView frame={{219, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=11 UILabel frame={{219, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=10 LOTAnimationView frame={{225, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 03:26:25] BOT d=10 CYLLabel frame={{278.5, 750.5}, {8, 8}} hidden=1 alpha=1
-[12-07 03:26:25] BOT d=9 SSTabBarTextButton frame={{284.5, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=10 UIView frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=11 UILabel frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=10 LOTAnimationView frame={{319.5, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 03:26:25] BOT d=10 CYLLabel frame={{340.5, 768}, {10, 10}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
-[12-07 03:26:25] BOT d=7 UIView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=8 FQReaderSaaSBaseImageView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=9 UICollectionView frame={{-300, 72}, {300, 740}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=10 SSVideoSeriesFeedSideBarFunctionEntryListCell frame={{-288, 598}, {276, 136}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=11 UIView frame={{-288, 598}, {276, 136}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=12 UICollectionView frame={{-276, 638}, {252, 88}} hidden=0 alpha=1
-[12-07 03:26:25] BOT d=9 UIView frame={{-300, 0}, {300, 812}} hidden=1 alpha=1
-[12-07 03:26:25] JANITOR purged IESWebCache (17.7 MB)
-[12-07 03:26:25] JANITOR total freed 17.7 MB
-[12-07 03:26:27] JANITOR purged IESWebCache (14.7 MB)
-[12-07 03:26:27] JANITOR total freed 14.7 MB
-[12-07 03:26:29] JANITOR purged IESWebCache (20.3 MB)
-[12-07 03:26:29] JANITOR total freed 20.3 MB
-[12-07 03:26:33] JANITOR purged IESWebCache (16.4 MB)
-[12-07 03:26:33] JANITOR total freed 16.4 MB
-[12-07 03:26:35] JANITOR purged IESWebCache (11.0 MB)
-[12-07 03:26:35] JANITOR total freed 11.0 MB
-[12-07 03:26:37] JANITOR purged IESWebCache (11.4 MB)
-[12-07 03:26:37] JANITOR total freed 11.4 MB
-[12-07 03:26:41] JANITOR purged IESWebCache (17.2 MB)
-[12-07 03:26:41] JANITOR total freed 17.2 MB
-[12-07 03:26:45] JANITOR purged IESWebCache (17.5 MB)
-[12-07 03:26:45] JANITOR total freed 17.5 MB
-[12-07 03:26:49] JANITOR purged IESWebCache (13.6 MB)
-[12-07 03:26:49] JANITOR total freed 13.6 MB
-[12-07 03:26:51] JANITOR purged IESWebCache (12.9 MB)
-[12-07 03:26:51] JANITOR total freed 12.9 MB
-[12-07 03:26:55] JANITOR purged IESWebCache (25.6 MB)
-[12-07 03:26:55] JANITOR total freed 25.6 MB
-[12-07 03:26:59] JANITOR purged IESWebCache (10.2 MB)
-[12-07 03:26:59] JANITOR total freed 10.2 MB
-[12-07 03:27:15] JANITOR purged IESWebCache (14.7 MB)
-[12-07 03:27:15] JANITOR total freed 14.7 MB
-[12-07 03:27:17] JANITOR purged IESWebCache (15.0 MB)
-[12-07 03:27:17] JANITOR total freed 15.0 MB
-[12-07 03:27:19] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#17)
-[12-07 03:27:19] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#18)
-[12-07 03:27:19] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#19)
-[12-07 03:27:19] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#20)
-[12-07 03:27:19] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#21)
-[12-07 03:27:19] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#22)
-[12-07 03:27:19] JANITOR purged IESWebCache (10.2 MB)
-[12-07 03:27:19] JANITOR total freed 10.2 MB
-[12-07 03:27:23] JANITOR purged IESWebCache (16.0 MB)
-[12-07 03:27:23] JANITOR total freed 16.0 MB
-[12-07 03:27:25] BOTTOMDUMP[90s] n=64
-[12-07 03:27:25] BOT d=0 UIWindow frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=1 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=2 UIDropShadowView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=3 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=4 UINavigationTransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=5 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=6 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=7 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=8 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=9 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=11 FQRJXCategoryListContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=12 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
-[12-07 03:27:25] BOT d=7 CYLTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=0
-[12-07 03:27:25] BOT d=8 _UIBarBackground frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=9 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
-[12-07 03:27:25] BOT d=10 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=8 UITabBarButton frame={{0, 755}, {125, 49}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=9 UIImageView frame={{0, 756}, {125, 46}} hidden=0 alpha=0.1500000059604645
-[12-07 03:27:25] BOT d=9 UITabBarButtonLabel frame={{93.75, 775}, {93.75, 12}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=8 UITabBarButton frame={{125, 755}, {125, 49}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=9 UITabBarButtonLabel frame={{312.5, 775}, {93.75, 12}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=8 UITabBarButton frame={{190, 755}, {89, 49}} hidden=1 alpha=1
-[12-07 03:27:25] BOT d=9 UITabBarButtonLabel frame={{190, 775}, {93.75, 12}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=8 UITabBarButton frame={{250, 755}, {125, 49}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=9 UITabBarButtonLabel frame={{531.25, 775}, {93.75, 12}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=7 SSTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
-[12-07 03:27:25] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=8 UIImageView frame={{0, 754.5}, {375, 57.5}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=8 UIView frame={{0, 754.5}, {375, 49.5}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=9 SSTabBarTextButton frame={{0, 754.5}, {91, 49.5}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=10 UIView frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=11 UILabel frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=10 LOTAnimationView frame={{35.5, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 03:27:25] BOT d=10 CYLLabel frame={{89, 750.5}, {8, 8}} hidden=1 alpha=1
-[12-07 03:27:25] BOT d=9 SSTabBarTextButton frame={{95, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=10 UIView frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=11 UILabel frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=10 LOTAnimationView frame={{130, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 03:27:25] BOT d=10 CYLLabel frame={{183.5, 750.5}, {8, 8}} hidden=1 alpha=1
-[12-07 03:27:25] BOT d=9 SSTabBarTextButton frame={{189.5, 754.5}, {91, 49.5}} hidden=1 alpha=1
-[12-07 03:27:25] BOT d=10 UIView frame={{219, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=11 UILabel frame={{219, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=10 LOTAnimationView frame={{225, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 03:27:25] BOT d=10 CYLLabel frame={{278.5, 750.5}, {8, 8}} hidden=1 alpha=1
-[12-07 03:27:25] BOT d=9 SSTabBarTextButton frame={{284.5, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=10 UIView frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=11 UILabel frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=10 LOTAnimationView frame={{319.5, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 03:27:25] BOT d=10 CYLLabel frame={{340.5, 768}, {10, 10}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
-[12-07 03:27:25] BOT d=7 UIView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=8 FQReaderSaaSBaseImageView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=9 UICollectionView frame={{-300, 72}, {300, 740}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=10 SSVideoSeriesFeedSideBarFunctionEntryListCell frame={{-288, 598}, {276, 136}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=11 UIView frame={{-288, 598}, {276, 136}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=12 UICollectionView frame={{-276, 638}, {252, 88}} hidden=0 alpha=1
-[12-07 03:27:25] BOT d=9 UIView frame={{-300, 0}, {300, 812}} hidden=1 alpha=1
-[12-07 03:27:27] JANITOR purged IESWebCache (16.2 MB)
-[12-07 03:27:27] JANITOR total freed 16.2 MB
-[12-07 03:27:45] ===== HongguoClean v8 start (bundle=com.phoenix.video) =====
-[12-07 03:27:45] [hook] SSTabBar layoutSubviews
-[12-07 03:27:45] [hook] SSTabBar setItems:
-[12-07 03:27:45] [hook] SSTabBar setItems:animated:
-[12-07 03:27:45] [hook] SSTabBarController setSelectedIndex:
-[12-07 03:27:45] [hook] SSTabBarController setViewControllers: (只记录)
-[12-07 03:27:45] [hook] VePlayerSettingManager getSettingValueWithKey:
-[12-07 03:27:45] [hook] -[TTVideoCacheManager setMaxSize:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoCacheManager setTotalSize:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheSize:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheAge:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineLocalServerConfigure setCacheDirMaxCacheSize:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineLocalServerConfigure setPreloadParallelNum:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineLocalServerConfigure setMaxFileMemCacheSize:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineLocalServerConfigure setSessionCacheIntervalMs:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineOwnPlayer setCacheMaxSeconds:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineOwnPlayer setCacheFileMode:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineOwnPlayer setEnableRangeCacheDuration:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineOwnPlayer setPrepareMaxCachesMs:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineLoadCacheInfo setCacheSize:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineLoadCacheInfo setPreloadSize:] -> fixed
-[12-07 03:27:45] [hook] -[_TTVideoEnginePreloadTrackItem setCacheSize:] -> fixed
-[12-07 03:27:45] [hook] -[_TTVideoEnginePreloadTrackItem setPreloadSize:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineLocalServerTaskInfo setPreloadSize:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineStrategyMedia setPreloadSize:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineStrategyMediaUrlItem setPreloadSize:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineURLInfo setPreloadSize:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEnginePreloaderURLItem setPreloadSize:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEnginePreloaderVideoModelItem setPreloadSize:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEnginePreloaderVidItem setPreloadSize:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadAllTs:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadFirstTs:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineOwnPlayer setEnableIndexCache:] -> fixed
-[12-07 03:27:45] [hook] -[TTVideoEngineOwnPlayer setEnablePlayerPreloadGear:] -> fixed
-[12-07 03:27:45] [hook] TTVideoCacheManager setCacheParameter:maxSize: -> 0
-[12-07 03:27:45] [hook] presentViewController:animated:completion:
-[12-07 03:27:45] [hook] -[SSReadingAdSplashService shouldShowSplashAd] -> fixed
-[12-07 03:27:45] [hook] -[SSReadingAdSplashService shouldShowSplashAdAtHotLaunchByThirdParty] -> fixed
-[12-07 03:27:45] ===== hooks installed =====
-[12-07 03:27:46] SETVCS n=4: [SSVideoSeriesFeedViewController/-] [FQTheaterViewController/-] [FQMSEcomXTabMallViewController/-] [SSMyUser637ViewController/-]
-[12-07 03:27:46] LAYOUTHOOK fired cls=SSTabBar
-[12-07 03:27:46] REFLOW no tab controller
-[12-07 03:27:46] VCS n=4: [0 SSVideoSeriesFeedViewController/首页] [1 FQTheaterViewController/剧场] [2 FQMSEcomXTabMallViewController/商城] [3 SSMyUser637ViewController/我的]
-[12-07 03:27:46] TABBUTTONS n=4 cls=UITabBarButton
-[12-07 03:27:46] ITEMS n=4:首页|剧场|商城|我的
-[12-07 03:27:46] HIDE mall button idx=2 cls=UITabBarButton items=4 btns=4
-[12-07 03:27:46] REFLOW enter bar=CYLTabBar W=375
-[12-07 03:27:46] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#1)
-[12-07 03:27:46] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#2)
-[12-07 03:27:46] HIDE mall entry SSTabBarTextButton frame={{189.5, 0}, {91, 49.5}} chain= <- SSTabBarTextButton <- UIView <- SSTabBar <- UILayoutContainerView
-[12-07 03:27:46] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#3)
-[12-07 03:27:46] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#4)
-[12-07 03:27:46] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#5)
-[12-07 03:27:46] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#6)
-[12-07 03:27:46] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#7)
-[12-07 03:27:46] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#8)
-[12-07 03:27:46] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#9)
-[12-07 03:27:46] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#10)
-[12-07 03:27:46] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#11)
-[12-07 03:27:46] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#12)
-[12-07 03:27:46] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#13)
-[12-07 03:27:46] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#14)
-[12-07 03:27:46] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#15)
-[12-07 03:27:46] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#16)
-[12-07 03:27:52] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#17)
-[12-07 03:27:52] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#18)
-[12-07 03:27:52] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#19)
-[12-07 03:27:52] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#20)
-[12-07 03:27:52] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#21)
-[12-07 03:27:52] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#22)
-[12-07 03:27:52] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#23)
-[12-07 03:27:52] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#24)
-[12-07 03:27:52] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#25)
-[12-07 03:27:52] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#26)
-[12-07 03:27:53] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#27)
-[12-07 03:27:53] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#28)
-[12-07 03:27:53] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#29)
-[12-07 03:27:53] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#30)
-[12-07 03:27:54] JANITOR purged IESWebCache (11.8 MB)
-[12-07 03:27:54] JANITOR total freed 11.8 MB
-[12-07 03:27:55] BOTTOMDUMP[10s] n=64
-[12-07 03:27:55] BOT d=0 UIWindow frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=1 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=2 UIDropShadowView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=3 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=4 UINavigationTransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=5 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=6 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=7 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=8 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=9 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=11 FQRJXCategoryListContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=12 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
-[12-07 03:27:55] BOT d=7 CYLTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=0
-[12-07 03:27:55] BOT d=8 _UIBarBackground frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=9 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
-[12-07 03:27:55] BOT d=10 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=8 UITabBarButton frame={{0, 755}, {125, 49}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=9 UIImageView frame={{0, 756}, {125, 46}} hidden=0 alpha=0.1500000059604645
-[12-07 03:27:55] BOT d=9 UITabBarButtonLabel frame={{93.75, 775}, {93.75, 12}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=8 UITabBarButton frame={{125, 755}, {125, 49}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=9 UITabBarButtonLabel frame={{312.5, 775}, {93.75, 12}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=8 UITabBarButton frame={{190, 755}, {89, 49}} hidden=1 alpha=1
-[12-07 03:27:55] BOT d=9 UITabBarButtonLabel frame={{190, 775}, {93.75, 12}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=8 UITabBarButton frame={{250, 755}, {125, 49}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=9 UITabBarButtonLabel frame={{531.25, 775}, {93.75, 12}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=7 SSTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
-[12-07 03:27:55] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=8 UIImageView frame={{0, 754.5}, {375, 57.5}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=8 UIView frame={{0, 754.5}, {375, 49.5}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=9 SSTabBarTextButton frame={{0, 754.5}, {91, 49.5}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=10 UIView frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=11 UILabel frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=10 LOTAnimationView frame={{35.5, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 03:27:55] BOT d=10 CYLLabel frame={{89, 750.5}, {8, 8}} hidden=1 alpha=1
-[12-07 03:27:55] BOT d=9 SSTabBarTextButton frame={{95, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=10 UIView frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=11 UILabel frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=10 LOTAnimationView frame={{130, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 03:27:55] BOT d=10 CYLLabel frame={{183.5, 750.5}, {8, 8}} hidden=1 alpha=1
-[12-07 03:27:55] BOT d=9 SSTabBarTextButton frame={{189.5, 754.5}, {91, 49.5}} hidden=1 alpha=1
-[12-07 03:27:55] BOT d=10 UIView frame={{219, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=11 UILabel frame={{219, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=10 LOTAnimationView frame={{225, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 03:27:55] BOT d=10 CYLLabel frame={{278.5, 750.5}, {8, 8}} hidden=1 alpha=1
-[12-07 03:27:55] BOT d=9 SSTabBarTextButton frame={{284.5, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=10 UIView frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=11 UILabel frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=10 LOTAnimationView frame={{319.5, 769.5}, {20, 20}} hidden=1 alpha=1
-[12-07 03:27:55] BOT d=10 CYLLabel frame={{340.5, 768}, {10, 10}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
-[12-07 03:27:55] BOT d=7 UIView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=8 FQReaderSaaSBaseImageView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=9 UICollectionView frame={{-300, 72}, {300, 740}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=10 SSVideoSeriesFeedSideBarFunctionEntryListCell frame={{-288, 598}, {276, 136}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=11 UIView frame={{-288, 598}, {276, 136}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=12 UICollectionView frame={{-276, 638}, {252, 88}} hidden=0 alpha=1
-[12-07 03:27:55] BOT d=9 UIView frame={{-300, 0}, {300, 812}} hidden=1 alpha=1
-[12-07 03:27:58] JANITOR purged IESWebCache (10.5 MB)
-[12-07 03:27:58] JANITOR purged cronet (11.3 MB)
-[12-07 03:27:58] JANITOR total freed 21.7 MB
-[12-07 03:27:59] JANITOR purged IESWebCache (17.3 MB)
-[12-07 03:28:00] JANITOR total freed 17.3 MB
-[12-07 03:28:03] JANITOR purged IESWebCache (20.0 MB)
-[12-07 03:28:04] JANITOR total freed 20.0 MB
-[12-07 03:28:09] JANITOR purged IESWebCache (37.3 MB)
-[12-07 03:28:09] JANITOR total freed 37.3 MB
-[12-07 03:28:11] JANITOR purged IESWebCache (12.7 MB)
-[12-07 03:28:11] JANITOR total freed 12.7 MB
-[12-07 03:28:15] BOTTOMDUMP[30s] n=64
+[12-07 03:37:15] ===== HongguoClean v9 start (bundle=com.phoenix.video) =====
+[12-07 03:37:15] [hook] SSTabBar layoutSubviews
+[12-07 03:37:15] [hook] SSTabBar setItems:
+[12-07 03:37:15] [hook] SSTabBar setItems:animated:
+[12-07 03:37:15] [hook] SSTabBarController setSelectedIndex:
+[12-07 03:37:15] [hook] SSTabBarController setViewControllers: (只记录)
+[12-07 03:37:15] [hook] -[SSAdVideoPatchAdapterImpl isAdFreeByVip] -> fixed
+[12-07 03:37:15] [hook] -[SSAdTopViewManager isAdFreeByVip] -> fixed
+[12-07 03:37:15] [hook] NSUserDefaults boolForKey:
+[12-07 03:37:15] [hook] NSJSONSerialization JSONObjectWithData:options:error:
+[12-07 03:37:16] VIPGEN -[BDPInterstitialAdvertisementImpl _enableAdvertisement] -> NO
+[12-07 03:37:16] VIPGEN -[BDPGameInterstitialAdvertisementImplHg _enableAdvertisement] -> NO
+[12-07 03:37:16] VIPGEN -[BDPAppVideoAdvertisementImpl isAdShowing] -> NO
+[12-07 03:37:16] VIPGEN -[TTVideoEnginePlayBaseSource enableAdaptive] -> NO
+[12-07 03:37:16] VIPGEN -[TTVideoEngineInfoModel enableAdaptive] -> NO
+[12-07 03:37:16] VIPGEN -[TTDownloadTncConfigManager tncEnableAddConfig] -> NO
+[12-07 03:37:16] VIPGEN -[TTAdSplashUDPManager shouldShowAdWithUDPResult] -> NO
+[12-07 03:37:16] VIPGEN -[TTAdSplashBanResponseModel shouldShowAd] -> NO
+[12-07 03:37:16] VIPGEN -[TIMXDispatchQueueElapsedTimeManager enableAddDispatchQueueLog] -> NO
+[12-07 03:37:16] VIPGEN -[SSUserTitleV2 isVipTitle] -> YES
+[12-07 03:37:16] VIPGEN -[SSUserTag isVip] -> YES
+[12-07 03:37:16] VIPGEN -[SSUserTag isAdFreeVip] -> YES
+[12-07 03:37:16] VIPGEN -[SSVipInfo isUnionVip] -> YES
+[12-07 03:37:16] VIPGEN -[SSChannelInfoV2 needAddLink] -> NO
+[12-07 03:37:16] VIPGEN -[SSChannelInfo needAddLink] -> NO
+[12-07 03:37:16] VIPGEN -[SSInteractivationMessage isVip] -> YES
+[12-07 03:37:16] VIPGEN -[SSInteractivationMessage replyIsVip] -> YES
+[12-07 03:37:16] VIPGEN -[SSInteractivationMessage replyToReplyUserIsVip] -> YES
+[12-07 03:37:16] VIPGEN -[SSAccountInfo isVip] -> YES
+[12-07 03:37:16] VIPGEN -[SSAccountInfo isAdFreeVip] -> YES
+[12-07 03:37:16] VIPGEN -[SSReaderBannerResource showAdTag] -> NO
+[12-07 03:37:16] VIPGEN -[SSInteractiveChoice needAdPlay] -> NO
+[12-07 03:37:16] VIPGEN -[SSActivityCommonResource showAdLogo] -> NO
+[12-07 03:37:16] VIPGEN -[SSEcomSelectItem filterTagHadShow] -> NO
+[12-07 03:37:16] VIPGEN -[SSCommentUserStrInfo isVip] -> YES
+[12-07 03:37:16] VIPGEN -[SSCommentUserStrInfo isAdFreeVip] -> YES
+[12-07 03:37:16] VIPGEN -[SSBookstoreTabData recentTabShowAddShelf] -> NO
+[12-07 03:37:16] VIPGEN -[FQRRpcUserTag isVip] -> YES
+[12-07 03:37:16] VIPGEN -[FQRRpcUserTitleV2 isVipTitle] -> YES
+[12-07 03:37:16] VIPGEN -[FQRRpcCommentUserStrInfo isVip] -> YES
+[12-07 03:37:16] VIPGEN -[FQRRpcCommentUserStrInfo isAdFreeVip] -> YES
+[12-07 03:37:16] VIPGEN -[FQRRpcInteractivationMessage isVip] -> YES
+[12-07 03:37:16] VIPGEN -[FQRRpcInteractivationMessage replyIsVip] -> YES
+[12-07 03:37:16] VIPGEN -[FQRRpcInteractivationMessage replyToReplyUserIsVip] -> YES
+[12-07 03:37:16] VIPGEN -[FQRRpcAccountInfo isVip] -> YES
+[12-07 03:37:16] VIPGEN -[FQRRpcAccountInfo isAdFreeVip] -> YES
+[12-07 03:37:16] VIPGEN -[SSUGSignInDetailData isVip] -> YES
+[12-07 03:37:16] VIPGEN -[SSUGGoldBoxUserInfo enableAdFreeTask] -> YES
+[12-07 03:37:16] VIPGEN -[SSWelfareKmpPlatformFissionServiceImpl isOpeningScreenAdShown] -> NO
+[12-07 03:37:16] VIPGEN -[SSWalfareTaskRecordByDID isReadExchangeAdfreeGuideDialogClosedManually] -> YES
+[12-07 03:37:20] VIPGEN total=475
+[12-07 03:37:20] VIP install done, generic=475
+[12-07 03:37:20] [hook] VePlayerSettingManager getSettingValueWithKey:
+[12-07 03:37:20] [hook] -[TTVideoCacheManager setMaxSize:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoCacheManager setTotalSize:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheSize:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheAge:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineLocalServerConfigure setCacheDirMaxCacheSize:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineLocalServerConfigure setPreloadParallelNum:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineLocalServerConfigure setMaxFileMemCacheSize:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineLocalServerConfigure setSessionCacheIntervalMs:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineOwnPlayer setCacheMaxSeconds:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineOwnPlayer setCacheFileMode:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineOwnPlayer setEnableRangeCacheDuration:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineOwnPlayer setPrepareMaxCachesMs:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineLoadCacheInfo setCacheSize:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineLoadCacheInfo setPreloadSize:] -> fixed
+[12-07 03:37:20] [hook] -[_TTVideoEnginePreloadTrackItem setCacheSize:] -> fixed
+[12-07 03:37:20] [hook] -[_TTVideoEnginePreloadTrackItem setPreloadSize:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineLocalServerTaskInfo setPreloadSize:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineStrategyMedia setPreloadSize:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineStrategyMediaUrlItem setPreloadSize:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineURLInfo setPreloadSize:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEnginePreloaderURLItem setPreloadSize:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEnginePreloaderVideoModelItem setPreloadSize:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEnginePreloaderVidItem setPreloadSize:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadAllTs:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadFirstTs:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineOwnPlayer setEnableIndexCache:] -> fixed
+[12-07 03:37:20] [hook] -[TTVideoEngineOwnPlayer setEnablePlayerPreloadGear:] -> fixed
+[12-07 03:37:20] [hook] TTVideoCacheManager setCacheParameter:maxSize: -> 0
+[12-07 03:37:20] [hook] presentViewController:animated:completion:
+[12-07 03:37:20] [hook] -[SSReadingAdSplashService shouldShowSplashAd] -> fixed
+[12-07 03:37:20] [hook] -[SSReadingAdSplashService shouldShowSplashAdAtHotLaunchByThirdParty] -> fixed
+[12-07 03:37:20] ===== hooks installed =====
+[12-07 03:37:21] LAYOUTHOOK fired cls=UITransitionView
+[12-07 03:37:21] REFLOW no tab controller
+[12-07 03:37:23] SETVCS n=3: [SSVideoSeriesFeedViewController/-] [FQTheaterViewController/-] [SSMyUser637ViewController/-]
+[12-07 03:37:23] VCS n=3: [0 SSVideoSeriesFeedViewController/首页] [1 FQTheaterViewController/剧场] [2 SSMyUser637ViewController/我的]
+[12-07 03:37:23] REFLOW enter bar=CYLTabBar W=375
+[12-07 03:37:23] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#1)
+[12-07 03:37:23] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#2)
+[12-07 03:37:23] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#3)
+[12-07 03:37:23] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#4)
+[12-07 03:37:23] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#5)
+[12-07 03:37:23] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#6)
+[12-07 03:37:23] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#7)
+[12-07 03:37:23] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#8)
+[12-07 03:37:23] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#9)
+[12-07 03:37:23] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#10)
+[12-07 03:37:23] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#11)
+[12-07 03:37:23] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#12)
+[12-07 03:37:23] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#13)
+[12-07 03:37:23] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#14)
+[12-07 03:37:23] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#15)
+[12-07 03:37:23] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#16)
+[12-07 03:37:23] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#17)
+[12-07 03:37:25] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#18)
+[12-07 03:37:25] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#19)
+[12-07 03:37:25] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#20)
+[12-07 03:37:25] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#21)
+[12-07 03:37:25] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#22)
+[12-07 03:37:25] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#23)
+[12-07 03:37:38] ===== HongguoClean v9 start (bundle=com.phoenix.video) =====
+[12-07 03:37:38] [hook] SSTabBar layoutSubviews
+[12-07 03:37:38] [hook] SSTabBar setItems:
+[12-07 03:37:38] [hook] SSTabBar setItems:animated:
+[12-07 03:37:38] [hook] SSTabBarController setSelectedIndex:
+[12-07 03:37:38] [hook] SSTabBarController setViewControllers: (只记录)
+[12-07 03:37:38] [hook] -[SSAdVideoPatchAdapterImpl isAdFreeByVip] -> fixed
+[12-07 03:37:38] [hook] -[SSAdTopViewManager isAdFreeByVip] -> fixed
+[12-07 03:37:38] [hook] NSUserDefaults boolForKey:
+[12-07 03:37:38] [hook] NSJSONSerialization JSONObjectWithData:options:error:
+[12-07 03:37:38] VIPGEN -[BDPInterstitialAdvertisementImpl _enableAdvertisement] -> NO
+[12-07 03:37:38] VIPGEN -[BDPGameInterstitialAdvertisementImplHg _enableAdvertisement] -> NO
+[12-07 03:37:38] VIPGEN -[BDPAppVideoAdvertisementImpl isAdShowing] -> NO
+[12-07 03:37:38] VIPGEN -[TTVideoEnginePlayBaseSource enableAdaptive] -> NO
+[12-07 03:37:38] VIPGEN -[TTVideoEngineInfoModel enableAdaptive] -> NO
+[12-07 03:37:38] VIPGEN -[TTDownloadTncConfigManager tncEnableAddConfig] -> NO
+[12-07 03:37:38] VIPGEN -[TTAdSplashUDPManager shouldShowAdWithUDPResult] -> NO
+[12-07 03:37:38] VIPGEN -[TTAdSplashBanResponseModel shouldShowAd] -> NO
+[12-07 03:37:38] VIPGEN -[TIMXDispatchQueueElapsedTimeManager enableAddDispatchQueueLog] -> NO
+[12-07 03:37:38] VIPGEN -[SSUserTitleV2 isVipTitle] -> YES
+[12-07 03:37:38] VIPGEN -[SSUserTag isVip] -> YES
+[12-07 03:37:38] VIPGEN -[SSUserTag isAdFreeVip] -> YES
+[12-07 03:37:38] VIPGEN -[SSVipInfo isUnionVip] -> YES
+[12-07 03:37:38] VIPGEN -[SSChannelInfoV2 needAddLink] -> NO
+[12-07 03:37:38] VIPGEN -[SSChannelInfo needAddLink] -> NO
+[12-07 03:37:38] VIPGEN -[SSInteractivationMessage isVip] -> YES
+[12-07 03:37:38] VIPGEN -[SSInteractivationMessage replyIsVip] -> YES
+[12-07 03:37:38] VIPGEN -[SSInteractivationMessage replyToReplyUserIsVip] -> YES
+[12-07 03:37:38] VIPGEN -[SSAccountInfo isVip] -> YES
+[12-07 03:37:38] VIPGEN -[SSAccountInfo isAdFreeVip] -> YES
+[12-07 03:37:38] VIPGEN -[SSReaderBannerResource showAdTag] -> NO
+[12-07 03:37:38] VIPGEN -[SSInteractiveChoice needAdPlay] -> NO
+[12-07 03:37:38] VIPGEN -[SSActivityCommonResource showAdLogo] -> NO
+[12-07 03:37:39] VIPGEN -[SSEcomSelectItem filterTagHadShow] -> NO
+[12-07 03:37:39] VIPGEN -[SSCommentUserStrInfo isVip] -> YES
+[12-07 03:37:39] VIPGEN -[SSCommentUserStrInfo isAdFreeVip] -> YES
+[12-07 03:37:39] VIPGEN -[SSBookstoreTabData recentTabShowAddShelf] -> NO
+[12-07 03:37:39] VIPGEN -[FQRRpcUserTag isVip] -> YES
+[12-07 03:37:39] VIPGEN -[FQRRpcUserTitleV2 isVipTitle] -> YES
+[12-07 03:37:39] VIPGEN -[FQRRpcCommentUserStrInfo isVip] -> YES
+[12-07 03:37:39] VIPGEN -[FQRRpcCommentUserStrInfo isAdFreeVip] -> YES
+[12-07 03:37:39] VIPGEN -[FQRRpcInteractivationMessage isVip] -> YES
+[12-07 03:37:39] VIPGEN -[FQRRpcInteractivationMessage replyIsVip] -> YES
+[12-07 03:37:39] VIPGEN -[FQRRpcInteractivationMessage replyToReplyUserIsVip] -> YES
+[12-07 03:37:39] VIPGEN -[FQRRpcAccountInfo isVip] -> YES
+[12-07 03:37:39] VIPGEN -[FQRRpcAccountInfo isAdFreeVip] -> YES
+[12-07 03:37:39] VIPGEN -[SSUGSignInDetailData isVip] -> YES
+[12-07 03:37:39] VIPGEN -[SSUGGoldBoxUserInfo enableAdFreeTask] -> YES
+[12-07 03:37:39] VIPGEN -[SSWelfareKmpPlatformFissionServiceImpl isOpeningScreenAdShown] -> NO
+[12-07 03:37:39] VIPGEN -[SSWalfareTaskRecordByDID isReadExchangeAdfreeGuideDialogClosedManually] -> YES
+[12-07 03:37:43] VIPGEN total=475
+[12-07 03:37:43] VIP install done, generic=475
+[12-07 03:37:43] [hook] VePlayerSettingManager getSettingValueWithKey:
+[12-07 03:37:43] [hook] -[TTVideoCacheManager setMaxSize:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoCacheManager setTotalSize:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheSize:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheAge:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineLocalServerConfigure setCacheDirMaxCacheSize:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineLocalServerConfigure setPreloadParallelNum:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineLocalServerConfigure setMaxFileMemCacheSize:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineLocalServerConfigure setSessionCacheIntervalMs:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineOwnPlayer setCacheMaxSeconds:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineOwnPlayer setCacheFileMode:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineOwnPlayer setEnableRangeCacheDuration:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineOwnPlayer setPrepareMaxCachesMs:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineLoadCacheInfo setCacheSize:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineLoadCacheInfo setPreloadSize:] -> fixed
+[12-07 03:37:43] [hook] -[_TTVideoEnginePreloadTrackItem setCacheSize:] -> fixed
+[12-07 03:37:43] [hook] -[_TTVideoEnginePreloadTrackItem setPreloadSize:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineLocalServerTaskInfo setPreloadSize:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineStrategyMedia setPreloadSize:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineStrategyMediaUrlItem setPreloadSize:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineURLInfo setPreloadSize:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEnginePreloaderURLItem setPreloadSize:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEnginePreloaderVideoModelItem setPreloadSize:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEnginePreloaderVidItem setPreloadSize:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadAllTs:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadFirstTs:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineOwnPlayer setEnableIndexCache:] -> fixed
+[12-07 03:37:43] [hook] -[TTVideoEngineOwnPlayer setEnablePlayerPreloadGear:] -> fixed
+[12-07 03:37:43] [hook] TTVideoCacheManager setCacheParameter:maxSize: -> 0
+[12-07 03:37:43] [hook] presentViewController:animated:completion:
+[12-07 03:37:43] [hook] -[SSReadingAdSplashService shouldShowSplashAd] -> fixed
+[12-07 03:37:43] [hook] -[SSReadingAdSplashService shouldShowSplashAdAtHotLaunchByThirdParty] -> fixed
+[12-07 03:37:43] ===== hooks installed =====
+[12-07 03:37:44] SETVCS n=3: [SSVideoSeriesFeedViewController/-] [FQTheaterViewController/-] [SSMyUser637ViewController/-]
+[12-07 03:37:45] LAYOUTHOOK fired cls=SSTabBar
+[12-07 03:37:45] REFLOW no tab controller
+[12-07 03:37:45] VCS n=3: [0 SSVideoSeriesFeedViewController/首页] [1 FQTheaterViewController/剧场] [2 SSMyUser637ViewController/我的]
+[12-07 03:37:45] REFLOW enter bar=CYLTabBar W=375
+[12-07 03:37:45] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#1)
+[12-07 03:37:45] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#2)
+[12-07 03:37:45] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#3)
+[12-07 03:37:45] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#4)
+[12-07 03:37:45] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#5)
+[12-07 03:37:45] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#6)
+[12-07 03:37:45] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#7)
+[12-07 03:37:45] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#8)
+[12-07 03:37:45] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#9)
+[12-07 03:37:45] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#10)
+[12-07 03:37:45] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#11)
+[12-07 03:37:45] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#12)
+[12-07 03:37:45] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#13)
+[12-07 03:37:45] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#14)
+[12-07 03:37:45] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#15)
+[12-07 03:37:45] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#16)
+[12-07 03:37:45] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#17)
+[12-07 03:37:45] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#18)
+[12-07 03:37:47] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#19)
+[12-07 03:37:47] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#20)
+[12-07 03:37:47] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#21)
+[12-07 03:37:47] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#22)
+[12-07 03:37:47] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#23)
+[12-07 03:37:47] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#24)
+[12-07 03:37:47] JSONPATCH applied (11.3 KB)
+[12-07 03:37:47] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#25)
+[12-07 03:37:47] REFLOW UITabBarButton n=3 W=375 -> 125.0 each (#26)
+[12-07 03:37:47] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#27)
+[12-07 03:37:47] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#28)
+[12-07 03:37:47] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#29)
+[12-07 03:37:47] REFLOW UITabBarButtonLabel n=3 W=375 -> 125.0 each (#30)
+[12-07 03:37:48] TABBUTTONS n=3 cls=UITabBarButton
+[12-07 03:37:48] ITEMS n=3:首页|剧场|我的
+[12-07 03:37:48] HIDE mall button idx=2 cls=UITabBarButton items=3 btns=3
+[12-07 03:37:48] HIDE mall entry SSTabBarTextButton frame={{189.5, 0}, {91, 49.5}} chain= <- SSTabBarTextButton <- UIView <- SSTabBar <- UILayoutContainerView
+[12-07 03:37:51] JANITOR purged cronet (19.6 MB)
+[12-07 03:37:51] JANITOR total freed 19.6 MB
+[12-07 03:37:53] BOTTOMDUMP[10s] n=70
+[12-07 03:37:53] BOT d=0 UIWindow frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=1 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=2 UIDropShadowView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=3 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=4 UINavigationTransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=5 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=6 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=7 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=8 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=9 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=10 SSMyUser637NestedContainerScrollView frame={{0, 0}, {375, 754}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=11 SSMyUser637NestedContainerScrollContentView frame={{0, 0}, {375, 754}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=12 SSMyUser637TabsView frame={{0, 291}, {375, 666}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 03:37:53] BOT d=7 CYLTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 03:37:53] BOT d=8 _UIBarBackground frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=9 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 03:37:53] BOT d=10 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=8 UITabBarButton frame={{0, 755}, {187.5, 49}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=9 UITabBarButtonLabel frame={{125, 775}, {125, 12}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=8 UITabBarButton frame={{187.5, 755}, {187.5, 49}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=9 UITabBarButtonLabel frame={{437.5, 775}, {125, 12}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=8 UITabBarButton frame={{252, 755}, {121, 49}} hidden=1 alpha=1
+[12-07 03:37:53] BOT d=9 UIImageView frame={{252, 756}, {121, 46}} hidden=0 alpha=0.1500000059604645
+[12-07 03:37:53] BOT d=9 UITabBarButtonLabel frame={{252, 775}, {125, 12}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=7 SSTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 03:37:53] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=8 UIImageView frame={{0, 754.5}, {375, 57.5}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=8 UIView frame={{0, 754.5}, {375, 49.5}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=9 SSTabBarTextButton frame={{0, 754.5}, {91, 49.5}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=10 UIView frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=11 UILabel frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=10 LOTAnimationView frame={{35.5, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 03:37:53] BOT d=10 CYLLabel frame={{89, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 03:37:53] BOT d=9 SSTabBarTextButton frame={{95, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=10 UIView frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=11 UILabel frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=10 LOTAnimationView frame={{130, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 03:37:53] BOT d=10 CYLLabel frame={{183.5, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 03:37:53] BOT d=9 SSTabBarTextButton frame={{189.5, 754.5}, {91, 49.5}} hidden=1 alpha=1
+[12-07 03:37:53] BOT d=10 UIView frame={{219, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=11 UILabel frame={{219, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=10 LOTAnimationView frame={{225, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 03:37:53] BOT d=10 CYLLabel frame={{278.5, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 03:37:53] BOT d=9 SSTabBarTextButton frame={{284.5, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=10 UIView frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=11 UILabel frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=10 LOTAnimationView frame={{319.5, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 03:37:53] BOT d=10 CYLLabel frame={{340.5, 768}, {10, 10}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=7 FQVShortVideoBottomFastPlayTipView frame={{0, 738}, {375, 58}} hidden=0 alpha=0
+[12-07 03:37:53] BOT d=8 UIView frame={{157.5, 749}, {60, 36}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=8 LOTAnimationView frame={{169.5, 751}, {32, 32}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
+[12-07 03:37:53] BOT d=7 UIView frame={{375, 0}, {243.75, 812}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=8 UIView frame={{375, 0}, {243.75, 812}} hidden=1 alpha=1
+[12-07 03:37:53] BOT d=8 UIView frame={{375, 772}, {243.75, 16}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=9 UIButton frame={{388.875, 772}, {96, 16}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=10 UIButtonLabel frame={{388.875, 771.5}, {96, 17}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=9 UIButton frame={{484.875, 772}, {120, 16}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=10 UIButtonLabel frame={{484.875, 771.5}, {120, 17}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=8 UITableView frame={{375, 37}, {243.75, 735}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=9 _UIScrollViewScrollIndicator frame={{612.75, 762}, {3, 7}} hidden=0 alpha=0
+[12-07 03:37:53] BOT d=10 UIView frame={{612.75, 762}, {3, 7}} hidden=0 alpha=1
+[12-07 03:37:53] BOT d=9 _UIScrollViewScrollIndicator frame={{608.75, 766}, {7, 3}} hidden=0 alpha=0
+[12-07 03:37:53] BOT d=10 UIView frame={{608.75, 766}, {7, 3}} hidden=0 alpha=1
+[12-07 03:38:13] BOTTOMDUMP[30s] n=70
+[12-07 03:38:13] BOT d=0 UIWindow frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=1 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=2 UIDropShadowView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=3 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=4 UINavigationTransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=5 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=6 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=7 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=8 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=9 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=10 SSMyUser637NestedContainerScrollView frame={{0, 0}, {375, 754}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=11 SSMyUser637NestedContainerScrollContentView frame={{0, 0}, {375, 754}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=12 SSMyUser637TabsView frame={{0, 320}, {375, 666}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 03:38:13] BOT d=7 CYLTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 03:38:13] BOT d=8 _UIBarBackground frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=9 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 03:38:13] BOT d=10 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=8 UITabBarButton frame={{0, 755}, {187.5, 49}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=9 UITabBarButtonLabel frame={{125, 775}, {125, 12}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=8 UITabBarButton frame={{187.5, 755}, {187.5, 49}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=9 UITabBarButtonLabel frame={{437.5, 775}, {125, 12}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=8 UITabBarButton frame={{252, 755}, {121, 49}} hidden=1 alpha=1
+[12-07 03:38:13] BOT d=9 UIImageView frame={{252, 756}, {121, 46}} hidden=0 alpha=0.1500000059604645
+[12-07 03:38:13] BOT d=9 UITabBarButtonLabel frame={{252, 775}, {125, 12}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=7 SSTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 03:38:13] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=8 UIImageView frame={{0, 754.5}, {375, 57.5}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=8 UIView frame={{0, 754.5}, {375, 49.5}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=9 SSTabBarTextButton frame={{0, 754.5}, {91, 49.5}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=10 UIView frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=11 UILabel frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=10 LOTAnimationView frame={{35.5, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 03:38:13] BOT d=10 CYLLabel frame={{89, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 03:38:13] BOT d=9 SSTabBarTextButton frame={{95, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=10 UIView frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=11 UILabel frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=10 LOTAnimationView frame={{130, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 03:38:13] BOT d=10 CYLLabel frame={{183.5, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 03:38:13] BOT d=9 SSTabBarTextButton frame={{189.5, 754.5}, {91, 49.5}} hidden=1 alpha=1
+[12-07 03:38:13] BOT d=10 UIView frame={{219, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=11 UILabel frame={{219, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=10 LOTAnimationView frame={{225, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 03:38:13] BOT d=10 CYLLabel frame={{278.5, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 03:38:13] BOT d=9 SSTabBarTextButton frame={{284.5, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=10 UIView frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=11 UILabel frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=10 LOTAnimationView frame={{319.5, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 03:38:13] BOT d=10 CYLLabel frame={{340.5, 768}, {10, 10}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=7 FQVShortVideoBottomFastPlayTipView frame={{0, 738}, {375, 58}} hidden=0 alpha=0
+[12-07 03:38:13] BOT d=8 UIView frame={{157.5, 749}, {60, 36}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=8 LOTAnimationView frame={{169.5, 751}, {32, 32}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
+[12-07 03:38:13] BOT d=7 UIView frame={{375, 0}, {243.75, 812}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=8 UIView frame={{375, 0}, {243.75, 812}} hidden=1 alpha=1
+[12-07 03:38:13] BOT d=8 UIView frame={{375, 772}, {243.75, 16}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=9 UIButton frame={{388.875, 772}, {96, 16}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=10 UIButtonLabel frame={{388.875, 771.5}, {96, 17}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=9 UIButton frame={{484.875, 772}, {120, 16}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=10 UIButtonLabel frame={{484.875, 771.5}, {120, 17}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=8 UITableView frame={{375, 37}, {243.75, 735}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=9 _UIScrollViewScrollIndicator frame={{612.75, 762}, {3, 7}} hidden=0 alpha=0
+[12-07 03:38:13] BOT d=10 UIView frame={{612.75, 762}, {3, 7}} hidden=0 alpha=1
+[12-07 03:38:13] BOT d=9 _UIScrollViewScrollIndicator frame={{608.75, 766}, {7, 3}} hidden=0 alpha=0
+[12-07 03:38:13] BOT d=10 UIView frame={{608.75, 766}, {7, 3}} hidden=0 alpha=1
+[12-07 03:38:20] ===== HongguoClean v9 start (bundle=com.phoenix.video) =====
+[12-07 03:38:20] [hook] SSTabBar layoutSubviews
+[12-07 03:38:20] [hook] SSTabBar setItems:
+[12-07 03:38:20] [hook] SSTabBar setItems:animated:
+[12-07 03:38:20] [hook] SSTabBarController setSelectedIndex:
+[12-07 03:38:20] [hook] SSTabBarController setViewControllers: (只记录)
+[12-07 03:38:20] [hook] -[SSAdVideoPatchAdapterImpl isAdFreeByVip] -> fixed
+[12-07 03:38:20] [hook] -[SSAdTopViewManager isAdFreeByVip] -> fixed
+[12-07 03:38:20] [hook] NSUserDefaults boolForKey:
+[12-07 03:38:20] [hook] NSJSONSerialization JSONObjectWithData:options:error:
+[12-07 03:38:20] VIPGEN -[BDPInterstitialAdvertisementImpl _enableAdvertisement] -> NO
+[12-07 03:38:20] VIPGEN -[BDPGameInterstitialAdvertisementImplHg _enableAdvertisement] -> NO
+[12-07 03:38:20] VIPGEN -[BDPAppVideoAdvertisementImpl isAdShowing] -> NO
+[12-07 03:38:20] VIPGEN -[TTVideoEnginePlayBaseSource enableAdaptive] -> NO
+[12-07 03:38:20] VIPGEN -[TTVideoEngineInfoModel enableAdaptive] -> NO
+[12-07 03:38:20] VIPGEN -[TTDownloadTncConfigManager tncEnableAddConfig] -> NO
+[12-07 03:38:20] VIPGEN -[TTAdSplashUDPManager shouldShowAdWithUDPResult] -> NO
+[12-07 03:38:20] VIPGEN -[TTAdSplashBanResponseModel shouldShowAd] -> NO
+[12-07 03:38:20] VIPGEN -[TIMXDispatchQueueElapsedTimeManager enableAddDispatchQueueLog] -> NO
+[12-07 03:38:20] VIPGEN -[SSUserTitleV2 isVipTitle] -> YES
+[12-07 03:38:20] VIPGEN -[SSUserTag isVip] -> YES
+[12-07 03:38:20] VIPGEN -[SSUserTag isAdFreeVip] -> YES
+[12-07 03:38:20] VIPGEN -[SSVipInfo isUnionVip] -> YES
+[12-07 03:38:21] VIPGEN -[SSChannelInfoV2 needAddLink] -> NO
+[12-07 03:38:21] VIPGEN -[SSChannelInfo needAddLink] -> NO
+[12-07 03:38:21] VIPGEN -[SSInteractivationMessage isVip] -> YES
+[12-07 03:38:21] VIPGEN -[SSInteractivationMessage replyIsVip] -> YES
+[12-07 03:38:21] VIPGEN -[SSInteractivationMessage replyToReplyUserIsVip] -> YES
+[12-07 03:38:21] VIPGEN -[SSAccountInfo isVip] -> YES
+[12-07 03:38:21] VIPGEN -[SSAccountInfo isAdFreeVip] -> YES
+[12-07 03:38:21] VIPGEN -[SSReaderBannerResource showAdTag] -> NO
+[12-07 03:38:21] VIPGEN -[SSInteractiveChoice needAdPlay] -> NO
+[12-07 03:38:21] VIPGEN -[SSActivityCommonResource showAdLogo] -> NO
+[12-07 03:38:21] VIPGEN -[SSEcomSelectItem filterTagHadShow] -> NO
+[12-07 03:38:21] VIPGEN -[SSCommentUserStrInfo isVip] -> YES
+[12-07 03:38:21] VIPGEN -[SSCommentUserStrInfo isAdFreeVip] -> YES
+[12-07 03:38:21] VIPGEN -[SSBookstoreTabData recentTabShowAddShelf] -> NO
+[12-07 03:38:21] VIPGEN -[FQRRpcUserTag isVip] -> YES
+[12-07 03:38:21] VIPGEN -[FQRRpcUserTitleV2 isVipTitle] -> YES
+[12-07 03:38:21] VIPGEN -[FQRRpcCommentUserStrInfo isVip] -> YES
+[12-07 03:38:21] VIPGEN -[FQRRpcCommentUserStrInfo isAdFreeVip] -> YES
+[12-07 03:38:21] VIPGEN -[FQRRpcInteractivationMessage isVip] -> YES
+[12-07 03:38:21] VIPGEN -[FQRRpcInteractivationMessage replyIsVip] -> YES
+[12-07 03:38:21] VIPGEN -[FQRRpcInteractivationMessage replyToReplyUserIsVip] -> YES
+[12-07 03:38:21] VIPGEN -[FQRRpcAccountInfo isVip] -> YES
+[12-07 03:38:21] VIPGEN -[FQRRpcAccountInfo isAdFreeVip] -> YES
+[12-07 03:38:21] VIPGEN -[SSUGSignInDetailData isVip] -> YES
+[12-07 03:38:21] VIPGEN -[SSUGGoldBoxUserInfo enableAdFreeTask] -> YES
+[12-07 03:38:21] VIPGEN -[SSWelfareKmpPlatformFissionServiceImpl isOpeningScreenAdShown] -> NO
+[12-07 03:38:21] VIPGEN -[SSWalfareTaskRecordByDID isReadExchangeAdfreeGuideDialogClosedManually] -> YES
+[12-07 03:38:25] VIPGEN total=475
+[12-07 03:38:25] VIP install done, generic=475
+[12-07 03:38:25] [hook] VePlayerSettingManager getSettingValueWithKey:
+[12-07 03:38:25] [hook] -[TTVideoCacheManager setMaxSize:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoCacheManager setTotalSize:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheSize:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheAge:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineLocalServerConfigure setCacheDirMaxCacheSize:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineLocalServerConfigure setPreloadParallelNum:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineLocalServerConfigure setMaxFileMemCacheSize:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineLocalServerConfigure setSessionCacheIntervalMs:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineOwnPlayer setCacheMaxSeconds:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineOwnPlayer setCacheFileMode:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineOwnPlayer setEnableRangeCacheDuration:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineOwnPlayer setPrepareMaxCachesMs:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineLoadCacheInfo setCacheSize:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineLoadCacheInfo setPreloadSize:] -> fixed
+[12-07 03:38:25] [hook] -[_TTVideoEnginePreloadTrackItem setCacheSize:] -> fixed
+[12-07 03:38:25] [hook] -[_TTVideoEnginePreloadTrackItem setPreloadSize:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineLocalServerTaskInfo setPreloadSize:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineStrategyMedia setPreloadSize:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineStrategyMediaUrlItem setPreloadSize:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineURLInfo setPreloadSize:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEnginePreloaderURLItem setPreloadSize:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEnginePreloaderVideoModelItem setPreloadSize:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEnginePreloaderVidItem setPreloadSize:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadAllTs:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadFirstTs:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineOwnPlayer setEnableIndexCache:] -> fixed
+[12-07 03:38:25] [hook] -[TTVideoEngineOwnPlayer setEnablePlayerPreloadGear:] -> fixed
+[12-07 03:38:25] [hook] TTVideoCacheManager setCacheParameter:maxSize: -> 0
+[12-07 03:38:25] [hook] presentViewController:animated:completion:
+[12-07 03:38:25] [hook] -[SSReadingAdSplashService shouldShowSplashAd] -> fixed
+[12-07 03:38:25] [hook] -[SSReadingAdSplashService shouldShowSplashAdAtHotLaunchByThirdParty] -> fixed
+[12-07 03:38:25] ===== hooks installed =====
+[12-07 03:38:25] JSONPATCH applied (83.0 KB)
+[12-07 03:38:26] SETVCS n=4: [SSVideoSeriesFeedViewController/-] [FQTheaterViewController/-] [FQMSEcomXTabMallViewController/-] [SSMyUser637ViewController/-]
+[12-07 03:38:26] LAYOUTHOOK fired cls=SSTabBar
+[12-07 03:38:26] REFLOW no tab controller
+[12-07 03:38:26] VCS n=4: [0 SSVideoSeriesFeedViewController/首页] [1 FQTheaterViewController/剧场] [2 FQMSEcomXTabMallViewController/商城] [3 SSMyUser637ViewController/我的]
+[12-07 03:38:26] TABBUTTONS n=4 cls=UITabBarButton
+[12-07 03:38:26] ITEMS n=4:首页|剧场|商城|我的
+[12-07 03:38:26] HIDE mall button idx=2 cls=UITabBarButton items=4 btns=4
+[12-07 03:38:26] REFLOW enter bar=CYLTabBar W=375
+[12-07 03:38:26] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#1)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#2)
+[12-07 03:38:27] HIDE mall entry SSTabBarTextButton frame={{189.5, 0}, {91, 49.5}} chain= <- SSTabBarTextButton <- UIView <- SSTabBar <- UILayoutContainerView
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#3)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#4)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#5)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#6)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#7)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#8)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#9)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#10)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#11)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#12)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#13)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#14)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#15)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#16)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#17)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#18)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#19)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#20)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#21)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#22)
+[12-07 03:38:27] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#23)
+[12-07 03:38:31] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#24)
+[12-07 03:38:31] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#25)
+[12-07 03:38:31] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#26)
+[12-07 03:38:35] BOTTOMDUMP[10s] n=74
+[12-07 03:38:35] BOT d=0 UIWindow frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=1 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=2 UIDropShadowView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=3 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=4 UINavigationTransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=5 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=6 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=7 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=8 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=9 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=10 SSMyUser637NestedContainerScrollView frame={{0, 0}, {375, 754}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=11 SSMyUser637NestedContainerScrollContentView frame={{0, 0}, {375, 754}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=12 SSMyUser637TabsView frame={{0, 308}, {375, 666}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 03:38:35] BOT d=7 CYLTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 03:38:35] BOT d=8 _UIBarBackground frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=9 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 03:38:35] BOT d=10 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=8 UITabBarButton frame={{0, 755}, {125, 49}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=9 UITabBarButtonLabel frame={{93.75, 775}, {93.75, 12}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=8 UITabBarButton frame={{125, 755}, {125, 49}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=9 UITabBarButtonLabel frame={{406.25, 775}, {93.75, 12}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=8 UITabBarButton frame={{190, 755}, {89, 49}} hidden=1 alpha=1
+[12-07 03:38:35] BOT d=9 UITabBarButtonLabel frame={{190, 775}, {93.75, 12}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=8 UITabBarButton frame={{250, 755}, {125, 49}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=9 UIImageView frame={{250, 756}, {125, 46}} hidden=0 alpha=0.1500000059604645
+[12-07 03:38:35] BOT d=9 UITabBarButtonLabel frame={{437.5, 775}, {93.75, 12}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=7 SSTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 03:38:35] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=8 UIImageView frame={{0, 754.5}, {375, 57.5}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=8 UIView frame={{0, 754.5}, {375, 49.5}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=9 SSTabBarTextButton frame={{0, 754.5}, {91, 49.5}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=10 UIView frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=11 UILabel frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=10 LOTAnimationView frame={{35.5, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 03:38:35] BOT d=10 CYLLabel frame={{89, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 03:38:35] BOT d=9 SSTabBarTextButton frame={{95, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=10 UIView frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=11 UILabel frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=10 LOTAnimationView frame={{130, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 03:38:35] BOT d=10 CYLLabel frame={{183.5, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 03:38:35] BOT d=9 SSTabBarTextButton frame={{189.5, 754.5}, {91, 49.5}} hidden=1 alpha=1
+[12-07 03:38:35] BOT d=10 UIView frame={{219, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=11 UILabel frame={{219, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=10 LOTAnimationView frame={{225, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 03:38:35] BOT d=10 CYLLabel frame={{278.5, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 03:38:35] BOT d=9 SSTabBarTextButton frame={{284.5, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=10 UIView frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=11 UILabel frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=10 LOTAnimationView frame={{319.5, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 03:38:35] BOT d=10 CYLLabel frame={{340.5, 768}, {10, 10}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
+[12-07 03:38:35] BOT d=7 UIView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=8 FQReaderSaaSBaseImageView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=9 UICollectionView frame={{-300, 72}, {300, 740}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=9 UIView frame={{-300, 0}, {300, 812}} hidden=1 alpha=1
+[12-07 03:38:35] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
+[12-07 03:38:35] BOT d=7 UIView frame={{375, 0}, {243.75, 812}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=8 UIView frame={{375, 0}, {243.75, 812}} hidden=1 alpha=1
+[12-07 03:38:35] BOT d=8 UIView frame={{375, 772}, {243.75, 16}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=9 UIButton frame={{388.875, 772}, {96, 16}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=10 UIButtonLabel frame={{388.875, 771.5}, {96, 17}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=9 UIButton frame={{484.875, 772}, {120, 16}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=10 UIButtonLabel frame={{484.875, 771.5}, {120, 17}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=8 UITableView frame={{375, 37}, {243.75, 735}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=9 _UIScrollViewScrollIndicator frame={{612.75, 762}, {3, 7}} hidden=0 alpha=0
+[12-07 03:38:35] BOT d=10 UIView frame={{612.75, 762}, {3, 7}} hidden=0 alpha=1
+[12-07 03:38:35] BOT d=9 _UIScrollViewScrollIndicator frame={{608.75, 766}, {7, 3}} hidden=0 alpha=0
+[12-07 03:38:35] BOT d=10 UIView frame={{608.75, 766}, {7, 3}} hidden=0 alpha=1
+[12-07 03:38:39] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#27)
+[12-07 03:38:39] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#28)
+[12-07 03:38:39] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#29)
+[12-07 03:38:39] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#30)
+[12-07 03:38:50] PRESENT SSUGLuckyServiceNavigationController
+[12-07 03:38:55] BOTTOMDUMP[30s] n=27
+[12-07 03:38:55] BOT d=0 UIWindow frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=1 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=2 UIDropShadowView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=3 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=4 UINavigationTransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=5 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=6 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=6 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=7 BDXView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=8 BDXLynxView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=9 LynxView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=10 UILynxView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=11 UILynxView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=12 UILynxView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 03:38:55] BOT d=1 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=2 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=3 UINavigationTransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=4 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=5 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=6 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=6 BDXPopupViewContainer frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=7 BDXView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=8 BDXLynxView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=9 LynxView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=8 FQReaderSaaSCustomErrorView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:38:55] BOT d=8 FQReaderSaaSCustomErrorView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:02] ===== HongguoClean v9 start (bundle=com.phoenix.video) =====
+[12-07 03:39:02] [hook] SSTabBar layoutSubviews
+[12-07 03:39:02] [hook] SSTabBar setItems:
+[12-07 03:39:02] [hook] SSTabBar setItems:animated:
+[12-07 03:39:02] [hook] SSTabBarController setSelectedIndex:
+[12-07 03:39:02] [hook] SSTabBarController setViewControllers: (只记录)
+[12-07 03:39:02] [hook] -[SSAdVideoPatchAdapterImpl isAdFreeByVip] -> fixed
+[12-07 03:39:02] [hook] -[SSAdTopViewManager isAdFreeByVip] -> fixed
+[12-07 03:39:02] [hook] NSUserDefaults boolForKey:
+[12-07 03:39:02] [hook] NSJSONSerialization JSONObjectWithData:options:error:
+[12-07 03:39:02] VIPGEN -[BDPInterstitialAdvertisementImpl _enableAdvertisement] -> NO
+[12-07 03:39:02] VIPGEN -[BDPGameInterstitialAdvertisementImplHg _enableAdvertisement] -> NO
+[12-07 03:39:02] VIPGEN -[BDPAppVideoAdvertisementImpl isAdShowing] -> NO
+[12-07 03:39:02] VIPGEN -[TTVideoEnginePlayBaseSource enableAdaptive] -> NO
+[12-07 03:39:02] VIPGEN -[TTVideoEngineInfoModel enableAdaptive] -> NO
+[12-07 03:39:03] VIPGEN -[TTDownloadTncConfigManager tncEnableAddConfig] -> NO
+[12-07 03:39:03] VIPGEN -[TTAdSplashUDPManager shouldShowAdWithUDPResult] -> NO
+[12-07 03:39:03] VIPGEN -[TTAdSplashBanResponseModel shouldShowAd] -> NO
+[12-07 03:39:03] VIPGEN -[TIMXDispatchQueueElapsedTimeManager enableAddDispatchQueueLog] -> NO
+[12-07 03:39:03] VIPGEN -[SSUserTitleV2 isVipTitle] -> YES
+[12-07 03:39:03] VIPGEN -[SSUserTag isVip] -> YES
+[12-07 03:39:03] VIPGEN -[SSUserTag isAdFreeVip] -> YES
+[12-07 03:39:03] VIPGEN -[SSVipInfo isUnionVip] -> YES
+[12-07 03:39:03] VIPGEN -[SSChannelInfoV2 needAddLink] -> NO
+[12-07 03:39:03] VIPGEN -[SSChannelInfo needAddLink] -> NO
+[12-07 03:39:03] VIPGEN -[SSInteractivationMessage isVip] -> YES
+[12-07 03:39:03] VIPGEN -[SSInteractivationMessage replyIsVip] -> YES
+[12-07 03:39:03] VIPGEN -[SSInteractivationMessage replyToReplyUserIsVip] -> YES
+[12-07 03:39:03] VIPGEN -[SSAccountInfo isVip] -> YES
+[12-07 03:39:03] VIPGEN -[SSAccountInfo isAdFreeVip] -> YES
+[12-07 03:39:03] VIPGEN -[SSReaderBannerResource showAdTag] -> NO
+[12-07 03:39:03] VIPGEN -[SSInteractiveChoice needAdPlay] -> NO
+[12-07 03:39:03] VIPGEN -[SSActivityCommonResource showAdLogo] -> NO
+[12-07 03:39:03] VIPGEN -[SSEcomSelectItem filterTagHadShow] -> NO
+[12-07 03:39:03] VIPGEN -[SSCommentUserStrInfo isVip] -> YES
+[12-07 03:39:03] VIPGEN -[SSCommentUserStrInfo isAdFreeVip] -> YES
+[12-07 03:39:03] VIPGEN -[SSBookstoreTabData recentTabShowAddShelf] -> NO
+[12-07 03:39:03] VIPGEN -[FQRRpcUserTag isVip] -> YES
+[12-07 03:39:03] VIPGEN -[FQRRpcUserTitleV2 isVipTitle] -> YES
+[12-07 03:39:03] VIPGEN -[FQRRpcCommentUserStrInfo isVip] -> YES
+[12-07 03:39:03] VIPGEN -[FQRRpcCommentUserStrInfo isAdFreeVip] -> YES
+[12-07 03:39:03] VIPGEN -[FQRRpcInteractivationMessage isVip] -> YES
+[12-07 03:39:03] VIPGEN -[FQRRpcInteractivationMessage replyIsVip] -> YES
+[12-07 03:39:03] VIPGEN -[FQRRpcInteractivationMessage replyToReplyUserIsVip] -> YES
+[12-07 03:39:03] VIPGEN -[FQRRpcAccountInfo isVip] -> YES
+[12-07 03:39:03] VIPGEN -[FQRRpcAccountInfo isAdFreeVip] -> YES
+[12-07 03:39:03] VIPGEN -[SSUGSignInDetailData isVip] -> YES
+[12-07 03:39:03] VIPGEN -[SSUGGoldBoxUserInfo enableAdFreeTask] -> YES
+[12-07 03:39:03] VIPGEN -[SSWelfareKmpPlatformFissionServiceImpl isOpeningScreenAdShown] -> NO
+[12-07 03:39:03] VIPGEN -[SSWalfareTaskRecordByDID isReadExchangeAdfreeGuideDialogClosedManually] -> YES
+[12-07 03:39:06] VIPGEN total=475
+[12-07 03:39:06] VIP install done, generic=475
+[12-07 03:39:06] [hook] VePlayerSettingManager getSettingValueWithKey:
+[12-07 03:39:06] [hook] -[TTVideoCacheManager setMaxSize:] -> fixed
+[12-07 03:39:06] [hook] -[TTVideoCacheManager setTotalSize:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheSize:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineLocalServerConfigure setMaxCacheAge:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineLocalServerConfigure setCacheDirMaxCacheSize:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineLocalServerConfigure setPreloadParallelNum:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineLocalServerConfigure setMaxFileMemCacheSize:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineLocalServerConfigure setSessionCacheIntervalMs:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineOwnPlayer setCacheMaxSeconds:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineOwnPlayer setCacheFileMode:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineOwnPlayer setEnableRangeCacheDuration:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineOwnPlayer setPrepareMaxCachesMs:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineLoadCacheInfo setCacheSize:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineLoadCacheInfo setPreloadSize:] -> fixed
+[12-07 03:39:07] [hook] -[_TTVideoEnginePreloadTrackItem setCacheSize:] -> fixed
+[12-07 03:39:07] [hook] -[_TTVideoEnginePreloadTrackItem setPreloadSize:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineLocalServerTaskInfo setPreloadSize:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineStrategyMedia setPreloadSize:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineStrategyMediaUrlItem setPreloadSize:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineURLInfo setPreloadSize:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEnginePreloaderURLItem setPreloadSize:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEnginePreloaderVideoModelItem setPreloadSize:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEnginePreloaderVidItem setPreloadSize:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadAllTs:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineLocalServerConfigure setIsEnableHLSProxyPreloadFirstTs:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineOwnPlayer setEnableIndexCache:] -> fixed
+[12-07 03:39:07] [hook] -[TTVideoEngineOwnPlayer setEnablePlayerPreloadGear:] -> fixed
+[12-07 03:39:07] [hook] TTVideoCacheManager setCacheParameter:maxSize: -> 0
+[12-07 03:39:07] [hook] presentViewController:animated:completion:
+[12-07 03:39:07] [hook] -[SSReadingAdSplashService shouldShowSplashAd] -> fixed
+[12-07 03:39:07] [hook] -[SSReadingAdSplashService shouldShowSplashAdAtHotLaunchByThirdParty] -> fixed
+[12-07 03:39:07] ===== hooks installed =====
+[12-07 03:39:07] JSONPATCH applied (83.0 KB)
+[12-07 03:39:08] SETVCS n=4: [SSVideoSeriesFeedViewController/-] [FQTheaterViewController/-] [FQMSEcomXTabMallViewController/-] [SSMyUser637ViewController/-]
+[12-07 03:39:08] LAYOUTHOOK fired cls=SSTabBar
+[12-07 03:39:08] REFLOW no tab controller
+[12-07 03:39:08] VCS n=4: [0 SSVideoSeriesFeedViewController/首页] [1 FQTheaterViewController/剧场] [2 FQMSEcomXTabMallViewController/商城] [3 SSMyUser637ViewController/我的]
+[12-07 03:39:08] TABBUTTONS n=4 cls=UITabBarButton
+[12-07 03:39:08] ITEMS n=4:首页|剧场|商城|我的
+[12-07 03:39:08] HIDE mall button idx=2 cls=UITabBarButton items=4 btns=4
+[12-07 03:39:08] REFLOW enter bar=CYLTabBar W=375
+[12-07 03:39:08] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#1)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#2)
+[12-07 03:39:09] HIDE mall entry SSTabBarTextButton frame={{189.5, 0}, {91, 49.5}} chain= <- SSTabBarTextButton <- UIView <- SSTabBar <- UILayoutContainerView
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#3)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#4)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#5)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#6)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#7)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#8)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#9)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#10)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#11)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#12)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#13)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#14)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#15)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#16)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#17)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#18)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#19)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#20)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#21)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#22)
+[12-07 03:39:09] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#23)
+[12-07 03:39:12] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#24)
+[12-07 03:39:12] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#25)
+[12-07 03:39:12] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#26)
+[12-07 03:39:17] BOTTOMDUMP[10s] n=45
+[12-07 03:39:17] BOT d=0 UIWindow frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=1 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=2 UIDropShadowView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=3 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=4 UINavigationTransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=5 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=6 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=6 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=7 UITableView frame={{16, 104}, {343, 708}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=8 SSSettingTableViewCell frame={{16, 770}, {343, 50}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=9 UITableViewCellContentView frame={{16, 770}, {343, 50}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=10 UILabel frame={{36, 786}, {259, 18}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=10 FQReaderSaaSBaseImageView frame={{323, 787}, {16, 16}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=11 UIView frame={{323, 787}, {16, 16}} hidden=1 alpha=1
+[12-07 03:39:17] BOT d=10 SSMaterialSwitch frame={{303, 785}, {36, 20}} hidden=1 alpha=1
+[12-07 03:39:17] BOT d=11 UIView frame={{303, 785}, {36, 20}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=11 UIView frame={{305, 787}, {16, 16}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=8 SSSettingTableViewCell frame={{16, 720}, {343, 50}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=9 UITableViewCellContentView frame={{16, 720}, {343, 50}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=10 UILabel frame={{36, 736}, {259, 18}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=10 FQReaderSaaSBaseImageView frame={{323, 737}, {16, 16}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=11 UIView frame={{323, 737}, {16, 16}} hidden=1 alpha=1
+[12-07 03:39:17] BOT d=10 SSMaterialSwitch frame={{303, 735}, {36, 20}} hidden=1 alpha=1
+[12-07 03:39:17] BOT d=11 UIView frame={{303, 735}, {36, 20}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=11 UIView frame={{305, 737}, {16, 16}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=8 SSSettingTableViewCell frame={{16, 662}, {343, 50}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=9 UITableViewCellContentView frame={{16, 662}, {343, 50}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=10 UILabel frame={{36, 678}, {259, 18}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=10 FQReaderSaaSBaseImageView frame={{323, 679}, {16, 16}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=11 UIView frame={{323, 679}, {16, 16}} hidden=1 alpha=1
+[12-07 03:39:17] BOT d=10 SSMaterialSwitch frame={{303, 677}, {36, 20}} hidden=1 alpha=1
+[12-07 03:39:17] BOT d=11 UIView frame={{303, 677}, {36, 20}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=11 UIView frame={{305, 679}, {16, 16}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=8 SSSettingTableViewCell frame={{16, 612}, {343, 50}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=9 UITableViewCellContentView frame={{16, 612}, {343, 50}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=10 UILabel frame={{36, 628}, {234, 18}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=10 UILabel frame={{278, 628}, {46, 18}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=10 FQReaderSaaSBaseImageView frame={{323, 629}, {16, 16}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=11 UIView frame={{323, 629}, {16, 16}} hidden=1 alpha=1
+[12-07 03:39:17] BOT d=10 SSMaterialSwitch frame={{303, 627}, {36, 20}} hidden=1 alpha=1
+[12-07 03:39:17] BOT d=11 UIView frame={{303, 627}, {36, 20}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=11 UIView frame={{305, 629}, {16, 16}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=8 UIView frame={{16, 712}, {343, 8}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=8 UIView frame={{16, 796}, {343, 8}} hidden=0 alpha=1
+[12-07 03:39:17] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 03:39:25] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#27)
+[12-07 03:39:25] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#28)
+[12-07 03:39:25] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#29)
+[12-07 03:39:25] REFLOW UITabBarButtonLabel n=4 W=375 -> 93.8 each (#30)
+[12-07 03:39:37] BOTTOMDUMP[30s] n=74
+[12-07 03:39:37] BOT d=0 UIWindow frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=1 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=2 UIDropShadowView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=3 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=4 UINavigationTransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=5 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=6 UILayoutContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=7 UITransitionView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=8 UIViewControllerWrapperView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=9 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=11 FQRJXCategoryListContainerView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=12 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=10 UIView frame={{0, 0}, {375, 812}} hidden=1 alpha=1
+[12-07 03:39:37] BOT d=7 CYLTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 03:39:37] BOT d=8 _UIBarBackground frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=9 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 03:39:37] BOT d=10 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=8 UITabBarButton frame={{0, 755}, {125, 49}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=9 UIImageView frame={{0, 756}, {125, 46}} hidden=0 alpha=0.1500000059604645
+[12-07 03:39:37] BOT d=9 UITabBarButtonLabel frame={{187.5, 775}, {93.75, 12}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=8 UITabBarButton frame={{125, 755}, {125, 49}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=9 UITabBarButtonLabel frame={{218.75, 775}, {93.75, 12}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=8 UITabBarButton frame={{190, 755}, {89, 49}} hidden=1 alpha=1
+[12-07 03:39:37] BOT d=9 UITabBarButtonLabel frame={{190, 775}, {93.75, 12}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=8 UITabBarButton frame={{250, 755}, {125, 49}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=9 UITabBarButtonLabel frame={{531.25, 775}, {93.75, 12}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=7 SSTabBar frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=0
+[12-07 03:39:37] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=8 UIVisualEffectView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=9 _UIVisualEffectBackdropView frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=9 _UIVisualEffectSubview frame={{0, 754}, {375, 58}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=8 UIImageView frame={{0, 754.5}, {375, 57.5}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=8 UIView frame={{0, 754.5}, {375, 49.5}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=9 SSTabBarTextButton frame={{0, 754.5}, {91, 49.5}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=10 UIView frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=11 UILabel frame={{29.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=10 LOTAnimationView frame={{35.5, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 03:39:37] BOT d=10 CYLLabel frame={{89, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 03:39:37] BOT d=9 SSTabBarTextButton frame={{95, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=10 UIView frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=11 UILabel frame={{124, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=10 LOTAnimationView frame={{130, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 03:39:37] BOT d=10 CYLLabel frame={{183.5, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 03:39:37] BOT d=9 SSTabBarTextButton frame={{189.5, 754.5}, {91, 49.5}} hidden=1 alpha=1
+[12-07 03:39:37] BOT d=10 UIView frame={{219, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=11 UILabel frame={{219, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=10 LOTAnimationView frame={{225, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 03:39:37] BOT d=10 CYLLabel frame={{278.5, 750.5}, {8, 8}} hidden=1 alpha=1
+[12-07 03:39:37] BOT d=9 SSTabBarTextButton frame={{284.5, 754.5}, {90.5, 49.5}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=10 UIView frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=11 UILabel frame={{313.5, 768}, {32, 22.5}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=10 LOTAnimationView frame={{319.5, 769.5}, {20, 20}} hidden=1 alpha=1
+[12-07 03:39:37] BOT d=10 CYLLabel frame={{340.5, 768}, {10, 10}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
+[12-07 03:39:37] BOT d=7 UIView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=8 FQReaderSaaSBaseImageView frame={{-300, 0}, {300, 812}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=9 UICollectionView frame={{-300, 72}, {300, 740}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=9 UIView frame={{-300, 0}, {300, 812}} hidden=1 alpha=1
+[12-07 03:39:37] BOT d=7 UIView frame={{0, 0}, {375, 812}} hidden=0 alpha=0
+[12-07 03:39:37] BOT d=7 UIView frame={{375, 0}, {243.75, 812}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=8 UIView frame={{375, 0}, {243.75, 812}} hidden=1 alpha=1
+[12-07 03:39:37] BOT d=8 UIView frame={{375, 772}, {243.75, 16}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=9 UIButton frame={{388.875, 772}, {96, 16}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=10 UIButtonLabel frame={{388.875, 771.5}, {96, 17}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=9 UIButton frame={{484.875, 772}, {120, 16}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=10 UIButtonLabel frame={{484.875, 771.5}, {120, 17}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=8 UITableView frame={{375, 37}, {243.75, 735}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=9 _UIScrollViewScrollIndicator frame={{612.75, 762}, {3, 7}} hidden=0 alpha=0
+[12-07 03:39:37] BOT d=10 UIView frame={{612.75, 762}, {3, 7}} hidden=0 alpha=1
+[12-07 03:39:37] BOT d=9 _UIScrollViewScrollIndicator frame={{608.75, 766}, {7, 3}} hidden=0 alpha=0
+[12-07 03:39:37] BOT d=10 UIView frame={{608.75, 766}, {7, 3}} hidden=0 alpha=1
